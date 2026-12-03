@@ -1,0 +1,64 @@
+/* =====================================================================
+   DENKKICK – Denkprofil (gemeinsamer Kern, ohne Oberfläche)
+   Denkfähigkeiten aus den Denkspielen (games/) beurteilen. Genutzt von:
+     - games/kern/faehigkeiten.js  (Messen im Spiel, Training)
+     - seiten/portal-denkprofil.js (Anzeige im Elternportal)
+   Daten liegen im Kinderprofil unter p.dk.faehigkeiten = { spielId: { faehigkeit: [Werte 0–100, …] } }
+   Wert einer Fähigkeit = Mittel der letzten FENSTER Messungen, erst ab MIN_RUNDEN Messungen.
+   ===================================================================== */
+(function () {
+  'use strict';
+  const ZZ = window.ZZ = window.ZZ || {};
+  const FENSTER = 20, MIN_RUNDEN = 3;
+
+  /* Alle Denkfähigkeiten (spielübergreifend). Neue Fähigkeit: hier eintragen. */
+  const FAEHIGKEITEN = {
+    planen: { name: 'Vorausplanen', text: 'Den Weg erst im Kopf durchgehen und dann den kürzesten finden.' },
+    schleifen: { name: 'Muster & Schleifen', text: 'Wiederholungen erkennen und zusammenfassen.' },
+    orientierung: { name: 'Räumliches Denken', text: 'Links und rechts aus Sicht des Roboters, auch wenn er auf dich zuschaut.' },
+    fehlersuche: { name: 'Fehler finden', text: 'Ein Programm prüfen, den Fehler entdecken und reparieren.' }
+  };
+  /* Spiele mit Namen (für Anzeigen außerhalb von games/, z. B. Elternportal) */
+  const SPIELE = { 'robo-labor': 'Robo-Labor' };
+
+  const istObjekt = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const speicher = dk => { if (!istObjekt(dk.faehigkeiten)) dk.faehigkeiten = {}; return dk.faehigkeiten; };
+
+  /* Messwerte 0…1 einer Runde eintragen (unbekannte Fähigkeiten und ungültige Werte werden übergangen) */
+  function eintragen(dk, spiel, werte) {
+    const s = speicher(dk), sp = s[spiel] = istObjekt(s[spiel]) ? s[spiel] : {};
+    Object.keys(werte || {}).forEach(k => {
+      const w = werte[k];
+      if (!FAEHIGKEITEN[k] || typeof w !== 'number' || !isFinite(w)) return;
+      const l = sp[k] = Array.isArray(sp[k]) ? sp[k] : [];
+      l.push(Math.round(Math.max(0, Math.min(1, w)) * 100));
+      if (l.length > FENSTER) l.splice(0, l.length - FENSTER);
+    });
+  }
+
+  /* Profil eines Spiels oder (ohne spiel) aller Spiele: { faehigkeit: { wert: 0–100 | null, runden } } */
+  function profil(dk, spiel) {
+    const s = dk && istObjekt(dk.faehigkeiten) ? dk.faehigkeiten : {}, erg = {};
+    Object.keys(FAEHIGKEITEN).forEach(k => {
+      let l = [];
+      Object.keys(s).forEach(id => { if ((!spiel || id === spiel) && istObjekt(s[id]) && Array.isArray(s[id][k])) l = l.concat(s[id][k]); });
+      erg[k] = { wert: l.length >= MIN_RUNDEN ? Math.round(l.reduce((a, b) => a + b, 0) / l.length) : null, runden: l.length };
+    });
+    return erg;
+  }
+
+  /* Empfehlung fürs Training: schwächste bewertete Fähigkeit, sonst die mit den wenigsten Messungen */
+  function empfehlung(dk, spiel, schluessel) {
+    const p = profil(dk, spiel);
+    return schluessel.slice().sort((a, b) => {
+      const wa = p[a].wert, wb = p[b].wert;
+      if (wa === null || wb === null) return wa === null && wb === null ? p[a].runden - p[b].runden : wa === null ? -1 : 1;
+      return wa - wb;
+    })[0];
+  }
+
+  /* Hat das Kind schon Denkspiele gespielt? */
+  const hatDaten = dk => !!dk && istObjekt(dk.faehigkeiten) && Object.keys(dk.faehigkeiten).length > 0;
+
+  ZZ.denkprofil = { FAEHIGKEITEN, SPIELE, FENSTER, MIN_RUNDEN, eintragen, profil, empfehlung, hatDaten };
+})();

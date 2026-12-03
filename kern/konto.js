@@ -75,7 +75,7 @@
     const a = await anfrage('/auth/v1/token?grant_type=password', { methode: 'POST', daten: { email, password: passwort } });
     sitzungSetzen(ausAntwort(a)); K.status = 'bereit';
     await abgleichen('anmeldung');
-    if (G.spielzeiten) G.spielzeiten.holen();      // Plus-Spielzeiten des Kontos
+    if (G.spielzeiten && G.spielzeiten.holen) G.spielzeiten.holen();      // Plus-Spielzeiten des Kontos
   }
   async function registrieren(email, passwort) {
     const a = await anfrage('/auth/v1/signup?redirect_to=' + encodeURIComponent(zurueckAdresse()), { methode: 'POST', daten: { email, password: passwort } });

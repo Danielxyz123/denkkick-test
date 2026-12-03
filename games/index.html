@@ -11,29 +11,99 @@
 <body>
 <div class="seite">
 
-  <!-- Menü -->
-  <section id="s-menue">
+  <!-- Spielerwahl (Kennung s-profile erwartet der Konto-Abgleich) -->
+  <section class="screen" id="s-profile" hidden>
     <header class="kopf">
       <h1 class="marke">Denk<span>kick</span><small>GAMES</small></h1>
       <a class="klein-knopf rechts" href="../">← Denkkick</a>
     </header>
-    <p class="leise">Knifflige Rätsel aus Logik und Technik. Wähle deine Stufe – die Spiele passen sich dir an.</p>
-    <div class="gruppen" id="gruppen" role="radiogroup" aria-label="Altersgruppe"></div>
+    <p class="leise">Wer spielt? Knifflige Rätsel aus Logik und Technik – sie passen sich dir an.</p>
+    <div class="spielerliste" id="spieler"></div>
+    <div class="konto-zeile leise" id="konto-zeile"></div>
+    <div class="fuss"><button class="klein-knopf" id="pw-eltern">Für Eltern</button></div>
+  </section>
+
+  <!-- Neuer Spieler -->
+  <section class="screen" id="s-erstellen" hidden>
+    <div class="panel schmal">
+      <h2>Neuer Spieler</h2>
+      <div class="e-vorschau" id="e-emblem"></div>
+      <label class="feldname" for="e-name">Name</label>
+      <input id="e-name" class="eingabefeld" maxlength="16" autocomplete="off" placeholder="Vorname oder Spitzname">
+      <span class="feldname">Klasse</span>
+      <div class="wahlreihe" id="e-klasse"></div>
+      <span class="feldname">Farbe</span>
+      <div class="wahlreihe" id="e-farbe"></div>
+      <div class="knoepfe"><button class="knopf" id="e-ok">Los geht's</button><button class="knopf zweit" id="e-zurueck">Zurück</button></div>
+    </div>
+  </section>
+
+  <!-- Spielauswahl (Kennung s-karte erwartet der Konto-Abgleich) -->
+  <section class="screen" id="s-karte" hidden>
+    <header class="kopf">
+      <h1 class="marke">Denk<span>kick</span><small>GAMES</small></h1>
+      <div class="spieler-kopf rechts" id="spieler-kopf"></div>
+    </header>
     <div class="karten" id="karten"></div>
+    <div class="fuss"><button class="klein-knopf" id="nav-spieler">Spieler wechseln</button><button class="klein-knopf" id="nav-eltern">Für Eltern</button><a class="klein-knopf" href="../">Denkkick</a></div>
   </section>
 
   <!-- Spiel -->
-  <section id="s-spiel" hidden></section>
+  <section class="screen" id="s-spiel" hidden></section>
+
+  <!-- Elternbereich (Kennungen el-konto-* erwartet kern/konto.js) -->
+  <section class="screen" id="s-eltern" hidden>
+    <div class="panel">
+      <div class="knoepfe"><button class="klein-knopf" id="el-zurueck">← Zurück</button><button class="klein-knopf" id="el-spieler">Spieler wechseln</button></div>
+      <h2>Elternbereich</h2>
+      <div id="el-kind">
+        <h3>Einstellungen für <span id="el-name"></span></h3>
+        <span class="feldname">Altersgruppe (bestimmt Start- und Höchststufe)</span>
+        <div class="wahlreihe" id="el-gruppe"></div>
+        <span class="feldname">Klasse</span>
+        <div class="wahlreihe" id="el-klasse"></div>
+        <span class="feldname">Denkprofil</span>
+        <div id="el-profil"></div>
+      </div>
+      <div class="blatt" id="el-konto-blatt" hidden>
+        <h3>Elternkonto</h3>
+        <p class="leise">Dasselbe Elternkonto wie bei Zahlenzauber und Codeknacker: alle Kinder und ihr Fortschritt auf jedem Gerät. Gespeichert werden nur die E-Mail-Adresse und der Spielstand. <a href="../zahlenzauber/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p>
+        <div class="sicherung-status" id="el-konto-status"></div>
+        <div class="knoepfe">
+          <button class="knopf" id="el-konto-an">Anmelden</button>
+          <button class="knopf zweit" id="el-konto-neu">Konto anlegen</button>
+          <button class="knopf" id="el-konto-sync" hidden>Jetzt abgleichen</button>
+          <button class="knopf zweit" id="el-konto-ab" hidden>Abmelden</button>
+          <a class="knopf zweit" id="el-konto-portal" hidden>Elternportal</a>
+          <button class="knopf rot" id="el-konto-loeschen" hidden>Konto löschen</button>
+        </div>
+      </div>
+      <p class="leise">Ausführliche Auswertung aller Spiele: <a id="el-portal" target="_blank" rel="noopener">Elternportal öffnen</a></p>
+    </div>
+  </section>
 
 </div>
 <noscript><p class="panel">Denkkick Games braucht JavaScript.</p></noscript>
 
+<!-- Gemeinsamer Kern (eine Quelle für alle Denkkick-Spiele; online unter /kern/ und /daten/) -->
+<script src="../kern/engine.js"></script>
+<script src="../kern/schema.js"></script>
+<script src="../daten/server.js"></script>
+<script src="../kern/denkprofil.js"></script>
+<!-- Games: Rahmen, Fähigkeiten, Anbindung an den Kern (definiert ZZ.spiel für die Kern-Teile darunter) -->
 <script src="kern/zufall.js"></script>
 <script src="kern/rahmen.js"></script>
 <script src="kern/faehigkeiten.js"></script>
+<script src="kern/spiel.js"></script>
+<script src="../kern/sicherung.js"></script>
+<script src="../kern/konto.js"></script>
 <!-- Spiele (je Ordner: logik.js ohne Oberfläche, ansicht.js mit Oberfläche) -->
 <script src="spiele/robo-labor/logik.js"></script>
 <script src="spiele/robo-labor/ansicht.js"></script>
+<!-- Bildschirme -->
+<script src="bildschirme/spieler.js"></script>
+<script src="bildschirme/eltern.js"></script>
 <script src="kern/menue.js"></script>
+<script src="kern/start.js"></script>
 <div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:#e8590c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92">TESTVERSION</div></body>
 </html>

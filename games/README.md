@@ -2,18 +2,22 @@
 
 Knifflige Denkspiele rund um Logik und Technik für Kinder von 6 bis 16. Spaß zuerst – gelernt wird im Spiel selbst (planen, zerlegen, Schleifen, Hypothesen prüfen). Konzept: Doc „Denkkick Games – Konzept“.
 
-Status: **Prototyp**, nur auf test.denkkick.de/games/ (Workflow-Schalter `GAMES=1` nur für Branch `test`). Speicher bisher nur lokal; Elternkonto, Spielzeiten und Plus-Sperre folgen.
+Status: **Prototyp**, nur auf test.denkkick.de/games/ (Workflow-Schalter `GAMES=1` nur für Branch `test`). Gemeinsame Kinderprofile, Spielstand und Elternkonto wie Zahlenzauber/Codeknacker; Daten im Profil unter `p.dk`, Denkprofil auch im Elternportal. Spielzeiten und Plus-Sperre folgen.
 
 ## Aufbau
 
 ```
 games/
-  index.html                 Menü + Spielfläche, lädt alle Skripte
+  index.html                 Bildschirme (s-profile, s-erstellen, s-karte, s-spiel, s-eltern), lädt Kern + Skripte
+  kern/spiel.js              Anbindung an den gemeinsamen Kern: ZZ.spiel-Vertrag, Profil-Feld dk, Speicher
+  kern/start.js              erster Bildschirm (zuletzt aktives Kind oder Spielerwahl)
+  bildschirme/spieler.js     Spielerwahl, neuer Spieler
+  bildschirme/eltern.js      Elternbereich: Altersgruppe, Klasse, Denkprofil, Elternkonto
   css/games.css              Labor-Look (dunkel, Neon), nur Systemschriften
   kern/zufall.js             Zufall mit Startwert (DK.zufall), DK.heute() für das Rätsel des Tages
   kern/rahmen.js             Spiele anmelden (DK.spiel), Altersgruppen, adaptive Stufe, Speicher
-  kern/faehigkeiten.js       Denkfähigkeiten, Messung (DK.messen), Denkprofil, Trainings-Empfehlung
-  kern/menue.js              Altersgruppe wählen, Spielkarten, Spiel starten (zuletzt geladen)
+  kern/faehigkeiten.js       Messung (DK.messen), Denkprofil, Trainings-Empfehlung – Rechnung in ../kern/denkprofil.js
+  kern/menue.js              Spielauswahl (G.karte): Spielkarten, Denkprofil, Training
   spiele/<spiel>/logik.js    Regeln und Rätsel-Erzeuger, OHNE Oberfläche (voll testbar)
   spiele/<spiel>/ansicht.js  Darstellung und Bedienung, meldet sich mit DK.spiel({...}) an
 ```
@@ -41,7 +45,9 @@ Gleiches Konzept wie Zahlenzauber: Jedes Spiel meldet nach jeder Runde Messwerte
 | Räumliches Denken | Erfolg ohne Fehlstart, wenn der Roboter nicht nach oben schaut | Roboter schaut meist zum Kind, Links und Rechts nötig |
 | Fehler finden | Fehlstarts bis zur Reparatur | „Repariere das Programm“: beste Lösung mit genau einem typischen Fehler |
 
-Offen: Anbindung ans Elternkonto/Elternportal (Profil auf allen Geräten), Wiederholen nach 1, 3, 7 Tagen.
+Die Rechnung (Fähigkeiten, Profil, Empfehlung) liegt im gemeinsamen Kern `kern/denkprofil.js` (`ZZ.denkprofil`); das Elternportal zeigt sie über `seiten/portal-denkprofil.js`. Altersgruppe: automatisch aus der Klasse (1–2 Entdecker, 3–5 Knobler, ab 6 Strategen) oder im Elternbereich fest.
+
+Offen: Wiederholen nach 1, 3, 7 Tagen; Gesamtauswertung über alle Lernbereiche.
 
 ## Robo-Labor
 

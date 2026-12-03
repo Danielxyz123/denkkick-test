@@ -1,10 +1,10 @@
 /* =====================================================================
-   DENKKICK GAMES – Menü: Altersgruppe wählen, Spielkarten mit Denkprofil, Spiel oder Training starten
+   DENKKICK GAMES – Spielauswahl (s-karte): Spielkarten mit Denkprofil, Spiel oder Training starten
+   Kennung s-karte erwartet der Konto-Abgleich; G.karte() zeigt diesen Bildschirm.
    ===================================================================== */
 (function () {
   'use strict';
-  const DK = window.DK;
-  const $ = id => document.getElementById(id);
+  const DK = window.DK, G = ZZ.spiel, Z = G.zustand, { $, esc } = G;
 
   /* Geplante Spiele (Konzept), noch ohne Umsetzung */
   const BALD = [
@@ -14,21 +14,22 @@
     ['Inselbrücken-Duell', 'Strategie', 'Verbinde deine Inseln vor dem Gegner.']
   ];
 
-  function gruppen() {
-    const box = $('gruppen'), akt = DK.gruppe();
-    box.innerHTML = '';
-    Object.keys(DK.GRUPPEN).forEach(k => {
-      const g = DK.GRUPPEN[k], b = document.createElement('button');
-      b.className = 'gruppe' + (k === akt ? ' an' : '');
-      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(k === akt));
-      b.innerHTML = '<b>' + g.name + '</b><span>' + g.alter + ' Jahre</span>';
-      b.onclick = () => { DK.gruppeSetzen(k); zeigeMenue(); };
-      box.appendChild(b);
-    });
+  function kopf() {
+    const gr = DK.GRUPPEN[DK.gruppe()];
+    $('#spieler-kopf').innerHTML = G.emblem(Z.P) + '<div><b>' + esc(Z.P.name) + '</b><span class="leise"> · ' + gr.name + ' (' + gr.alter + ')</span></div>';
+  }
+
+  /* Denkprofil des Spiels + gezieltes Training je Fähigkeit (empfohlen: die schwächste) */
+  function trainingHtml(s) {
+    const tipp = DK.empfehlung(s.id, s.faehigkeiten);
+    return '<details class="training"><summary>Denkprofil &amp; gezielt trainieren</summary>' + DK.profilHtml(s.id, s.faehigkeiten) +
+      '<p class="leise">Training wählen:</p><div class="training-wahl">' + s.faehigkeiten.map(f =>
+        '<button class="knopf zweit' + (f === tipp ? ' empfohlen' : '') + '" data-m="training" data-f="' + f + '">' + DK.FAEHIGKEITEN[f].name +
+        (f === tipp ? ' <small>empfohlen</small>' : '') + '</button>').join('') + '</div></details>';
   }
 
   function karten() {
-    const box = $('karten');
+    const box = $('#karten');
     box.innerHTML = '';
     DK.spiele().forEach(s => {
       const st = DK.stand(s.id), k = document.createElement('article');
@@ -49,29 +50,19 @@
     });
   }
 
-  /* Denkprofil des Spiels + gezieltes Training je Fähigkeit (empfohlen: die schwächste) */
-  function trainingHtml(s) {
-    const tipp = DK.empfehlung(s.id, s.faehigkeiten);
-    return '<details class="training"><summary>Denkprofil &amp; gezielt trainieren</summary>' + DK.profilHtml(s.id, s.faehigkeiten) +
-      '<p class="leise">Training wählen:</p><div class="training-wahl">' + s.faehigkeiten.map(f =>
-        '<button class="knopf zweit' + (f === tipp ? ' empfohlen' : '') + '" data-m="training" data-f="' + f + '">' + DK.FAEHIGKEITEN[f].name +
-        (f === tipp ? ' <small>empfohlen</small>' : '') + '</button>').join('') + '</div></details>';
-  }
-
-  function zeigeMenue() {
-    $('s-spiel').hidden = true; $('s-spiel').innerHTML = '';
-    $('s-menue').hidden = false;
-    gruppen(); karten();
-    window.scrollTo(0, 0);
+  function karte() {
+    if (!Z.P) { G.profilWahl(); return; }
+    $('#s-spiel').innerHTML = '';
+    G.zeige('s-karte');
+    kopf(); karten();
   }
 
   function starte(spiel, modus, opt) {
-    $('s-menue').hidden = true;
-    const el = $('s-spiel'); el.hidden = false;
-    spiel.starte(el, modus, zeigeMenue, opt);
-    window.scrollTo(0, 0);
+    G.zeige('s-spiel');
+    spiel.starte($('#s-spiel'), modus, karte, opt);
   }
 
-  DK.zeigeMenue = zeigeMenue;
-  zeigeMenue();
+  $('#nav-spieler').onclick = () => G.profilWahl();
+  $('#nav-eltern').onclick = () => G.elternTor();
+  G.karte = karte;
 })();
