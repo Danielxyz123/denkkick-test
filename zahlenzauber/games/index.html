@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Denkkick Games – knifflige Denkspiele</title>
+<meta name="description" content="Denkkick Games: knifflige Denkspiele rund um Logik und Technik für Kinder von 6 bis 16. Ohne Werbung.">
+<meta name="theme-color" content="#060a18">
+<link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+<div class="seite">
+
+  <!-- Menü -->
+  <section id="s-menue">
+    <header class="kopf">
+      <h1 class="marke">Denk<span>kick</span><small>GAMES</small></h1>
+      <a class="klein-knopf rechts" href="../">← Denkkick</a>
+    </header>
+    <p class="leise">Knifflige Rätsel aus Logik und Technik. Wähle deine Stufe – die Spiele passen sich dir an.</p>
+    <div class="gruppen" id="gruppen" role="radiogroup" aria-label="Altersgruppe"></div>
+    <div class="karten" id="karten"></div>
+  </section>
+
+  <!-- Spiel -->
+  <section id="s-spiel" hidden></section>
+
+</div>
+<noscript><p class="panel">Denkkick Games braucht JavaScript.</p></noscript>
+
+<script src="kern/zufall.js"></script>
+<script src="kern/rahmen.js"></script>
+<!-- Spiele (je Ordner: logik.js ohne Oberfläche, ansicht.js mit Oberfläche) -->
+<script src="spiele/robo-labor/logik.js"></script>
+<script src="spiele/robo-labor/ansicht.js"></script>
+<script src="kern/menue.js"></script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:#e8590c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92">TESTVERSION</div></body>
+</html>

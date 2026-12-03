@@ -63,6 +63,13 @@
       <p>Mathe als Agenten-Mission: Tresore knacken mit großen Zahlen, Geometrie, Größen und Daten. In Arbeit.</p>
       <span class="knopf" aria-disabled="true">Kommt bald</span>
     </section>
+    <section class="spiel bald" id="games" hidden>
+      <div class="platzhalterbild" aria-hidden="true">🤖</div>
+      <h2>Denkkick Games</h2>
+      <span class="stufe">Logik &amp; Technik · 6–16 Jahre</span>
+      <p>Knifflige Denkspiele: Roboter programmieren, Codes knacken, Schaltungen bauen. Die Rätsel passen sich dem Kind an.</p>
+      <a class="knopf" href="games/">Jetzt knobeln</a>
+    </section>
   </div>
   <ul class="werte">
     <li>✓ keine Werbung</li><li>✓ kein Tracking</li><li>✓ läuft im Browser und offline</li><li>✓ Elternbereich</li>
@@ -79,6 +86,12 @@ fetch('codeknacker/index.html', { method: 'HEAD', cache: 'no-store' }).then(func
   k.classList.remove('bald');
   k.querySelector('p').textContent = 'Mathe als Agenten-Mission: Tresore knacken mit großen Zahlen, Geometrie, Größen und Daten.';
   k.querySelector('.knopf').outerHTML = '<a class="knopf" href="codeknacker/">Mission starten</a>';
+}).catch(function () {});
+/* Denkkick Games zeigen, sobald sie mit veröffentlicht sind (Prototyp zuerst nur auf test.denkkick.de) */
+fetch('games/index.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+  if (!r.ok) return;
+  var g = document.getElementById('games');
+  g.hidden = false; g.classList.remove('bald');
 }).catch(function () {});
 </script>
 <div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:#e8590c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92">TESTVERSION</div></body>

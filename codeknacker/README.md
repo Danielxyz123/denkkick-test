@@ -2,7 +2,7 @@
 
 Agenten-Spiel: Das Kind ist Agent in einer geheimen Zentrale und knackt Tresore. Jede richtige Antwort öffnet ein Schloss (6 pro Tresor). Ränge von Rekrut bis Meister-Hacker. Fehler kosten nichts: Es gibt die Lösung und mit Plus den Lösungsweg.
 
-Läuft vorerst nur auf **test.denkkick.de/codeknacker/** (Workflow: `CODEKNACKER=1` nur für Branch `test`). Lokal: `http://localhost:8765/codeknacker/`.
+Live auf **www.denkkick.de/codeknacker/** (seit 2026-12-03), Testversion auf test.denkkick.de/codeknacker/ (Workflow-Variable `CODEKNACKER=1`). Lokal: `http://localhost:8765/codeknacker/`.
 
 ## Aufbau
 
