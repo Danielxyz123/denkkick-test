@@ -56,6 +56,10 @@
     return wechsel;
   };
 
+  /* Eigener Speicherbereich für Kern-Erweiterungen (z. B. faehigkeiten.js); danach DK.speichern() */
+  DK.bereich = name => { if (!daten[name] || typeof daten[name] !== 'object') daten[name] = {}; return daten[name]; };
+  DK.speichern = speichern;
+
   DK.tagesGeloest = id => DK.stand(id).tages === DK.heute();
   DK.tagesMerken = id => { DK.stand(id).tages = DK.heute(); speichern(); };
 

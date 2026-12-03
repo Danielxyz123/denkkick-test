@@ -5,6 +5,7 @@
    - erzeuge(stufe, rng): Labor mit Mauern und Kristallen; nur lösbare Labore (Breitensuche)
    - loese(labor): kürzester Weg als Befehlsfolge
    - fuehreAus(labor, programm): Schritt-für-Schritt-Ablauf für die Animation und die Auswertung
+   - erzeuge(stufe, rng, fokus): Trainings-Labore je Fähigkeit; messung(labor, verlauf): Werte fürs Denkprofil
    Richtungen: 0 = oben, 1 = rechts, 2 = unten, 3 = links
    ===================================================================== */
 (function () {
@@ -73,27 +74,61 @@
     return b;
   }
 
-  function erzeuge(stufe, rng) {
-    const S = STUFEN[Math.max(1, Math.min(10, stufe))];
-    let bestes = null;
-    for (let versuch = 0; versuch < 300; versuch++) {
+  /* Trainings-Schwerpunkt: Bedingung, die ein Labor erfüllen muss (siehe kern/faehigkeiten.js) */
+  const TRAINING = {
+    planen: (l, weg, S) => weg.length >= S.min + 3,
+    schleifen: l => l.loesung.some(b => b.c === 'v' && b.n >= 3),
+    orientierung: (l, weg) => weg.indexOf('l') >= 0 && weg.indexOf('r') >= 0,
+    fehlersuche: () => true
+  };
+  const FOKUS = Object.keys(TRAINING);
+
+  /* erzeuge(stufe, rng, fokus?) – fokus: eine Fähigkeit aus FOKUS für gezieltes Training */
+  function erzeuge(stufe, rng, fokus) {
+    const S = STUFEN[Math.max(1, Math.min(10, stufe))], pruefe = TRAINING[fokus];
+    const mal = S.mal || fokus === 'schleifen' ? 1 : 0;
+    let bestes = null, bestesPasst = false;
+    for (let versuch = 0; versuch < 400; versuch++) {
       const g = S.g, mauer = new Array(g * g).fill(0), frei = [];
       for (let i = 0; i < g * g; i++) frei.push(i);
       const plaetze = rng.mische(frei);
       const s = plaetze.pop();
-      const l = { stufe, g, mauer, start: { x: s % g, y: Math.floor(s / g), r: rng.zahl(0, 3) }, kristalle: [] };
+      const r = fokus === 'orientierung' ? rng.wahl([2, 2, 1, 3]) : rng.zahl(0, 3);   // Training: Roboter schaut meist zum Kind
+      const l = { stufe, g, mauer, start: { x: s % g, y: Math.floor(s / g), r }, kristalle: [] };
       for (let i = 0; i < S.k; i++) { const p = plaetze.pop(); l.kristalle.push([p % g, Math.floor(p / g)]); }
       for (let i = 0; i < S.m; i++) mauer[plaetze.pop()] = 1;
       const weg = loese(l);
       if (!weg) continue;
       l.optimal = weg.length;
-      l.loesung = alsBloecke(weg, S.mal);
-      l.mal = S.mal;
-      l.grenze = S.grenze ? l.loesung.length + 2 : 0;
-      if (weg.length >= S.min) return l;
-      if (!bestes || weg.length > bestes.optimal) bestes = l;
+      l.loesung = alsBloecke(weg, mal);
+      l.mal = mal;
+      l.grenze = fokus === 'schleifen' ? l.loesung.length + 1 : S.grenze ? l.loesung.length + 2 : 0;
+      if (fokus) l.fokus = fokus;
+      const passt = !pruefe || pruefe(l, weg, S);
+      if (passt && weg.length >= S.min) return fertig(l, rng);
+      if (!bestes || passt && !bestesPasst || passt === bestesPasst && weg.length > bestes.optimal) { bestes = l; bestesPasst = passt; }
     }
-    return bestes;
+    return fertig(bestes, rng);
+  }
+
+  /* Training „Fehler finden“: die beste Lösung mit genau einem typischen Fehler als Startprogramm */
+  function fertig(l, rng) {
+    if (l.fokus === 'fehlersuche') l.kaputt = kaputtMachen(l, rng);
+    return l;
+  }
+  function kaputtMachen(l, rng) {
+    const kopie = () => l.loesung.map(b => ({ c: b.c, n: b.n }));
+    const arten = [
+      p => { const i = p.findIndex(b => b.c !== 'v'); if (i < 0) return false; p[i].c = p[i].c === 'l' ? 'r' : 'l'; return true; },   // links/rechts vertauscht
+      p => { const v = p.filter(b => b.c === 'v'); if (!v.length) return false; const b = rng.wahl(v); b.n = b.n > 1 && rng() < .5 ? b.n - 1 : b.n + 1; return true; },   // verzählt
+      p => { if (p.length < 2) return false; p.splice(rng.zahl(0, p.length - 1), 1); return true; },   // Block vergessen
+      p => { if (p.length < 2) return false; const i = rng.zahl(0, p.length - 2); const t = p[i]; p[i] = p[i + 1]; p[i + 1] = t; return true; }   // Reihenfolge vertauscht
+    ];
+    for (let v = 0; v < 40; v++) {
+      const p = kopie();
+      if (rng.wahl(arten)(p) && p.every(b => b.n <= (l.mal ? MAX_MAL : 1)) && fuehreAus(l, p).ergebnis !== 'geschafft') return p;
+    }
+    const p = kopie(); p.pop(); return p;
   }
 
   /* Programm ausführen: liefert jeden Schritt (für die Animation) und das Ergebnis */
@@ -126,9 +161,22 @@
     return { schritte, ergebnis: 'unfertig', bewegungen, rest: offen.length };
   }
 
+  /* Messung für das Denkprofil (Werte 0…1). v = { starts, fehlStarts, bewegungen, bloecke, geschafft }
+     Ohne einen einzigen Start wird nichts gemessen. */
+  function messung(l, v) {
+    if (!v.starts) return {};
+    const m = {}, f = Math.min(v.fehlStarts, 3);
+    m.planen = v.geschafft ? Math.min(1, l.optimal / v.bewegungen) * [1, .8, .6, .5][f] : 0;
+    if (l.mal && v.geschafft) m.schleifen = Math.min(1, l.loesung.length / v.bloecke);
+    if (l.start.r !== 0) m.orientierung = v.geschafft ? [1, .6, .4, .3][f] : 0;
+    if (l.fokus === 'fehlersuche') m.fehlersuche = v.geschafft ? [1, .7, .4, .3][f] : 0;
+    else if (v.fehlStarts) m.fehlersuche = v.geschafft ? [1, .8, .5, .3][f] : 0;
+    return m;
+  }
+
   /* Sterne: 3 = so kurz wie der beste Weg (Befehle), 2 = bis 3 mehr, sonst 1 */
   const sterne = (l, bewegungen) => bewegungen <= l.optimal ? 3 : bewegungen <= l.optimal + 3 ? 2 : 1;
 
   window.DK = window.DK || {};
-  window.DK.robo = { STUFEN, MAX_MAL, erzeuge, loese, fuehreAus, alsBloecke, sterne };
+  window.DK.robo = { STUFEN, MAX_MAL, FOKUS, erzeuge, loese, fuehreAus, alsBloecke, sterne, messung };
 })();

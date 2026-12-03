@@ -25,24 +25,42 @@
     '<g transform="translate(170 72) scale(.22)">' + KRISTALL.replace(/<\/?svg[^>]*>/g, '') + '</g>' +
     '<g transform="translate(170 20) scale(.22)">' + KRISTALL.replace(/<\/?svg[^>]*>/g, '') + '</g></svg>';
 
-  function starte(el, modus, zurueck) {
+  /* modus: 'frei' (adaptive Stufe), 'tages' (Rätsel des Tages), 'training' (opt.fokus = Fähigkeit) */
+  function starte(el, modus, zurueck, opt) {
     const gr = DK.GRUPPEN[DK.gruppe()];
-    const tages = modus === 'tages';
-    let stufe, labor, programm = [], laeuft = false, tipp = false, versucht = false, gewertet = false, drehung = 0, uhr = null;
+    const tages = modus === 'tages', fokus = modus === 'training' && opt && opt.fokus;
+    let stufe, labor, programm = [], laeuft = false, tipp = false, gewertet = false, drehung = 0, uhr = null;
+    let starts = 0, fehlStarts = 0;
 
     function neuesLabor() {
       stufe = tages ? gr.tages : DK.stand(ID).stufe;
       const rng = DK.zufall(tages ? ID + '|' + DK.heute() + '|' + stufe : Date.now() + '|' + Math.random());
-      labor = R.erzeuge(stufe, rng);
-      programm = []; tipp = false; versucht = false; gewertet = false;
+      labor = R.erzeuge(stufe, rng, fokus);
+      tipp = false; gewertet = false;
+      vonVorn();
+    }
+    /* Programm leeren bzw. beim Training „Fehler finden“ das kaputte Programm laden */
+    function vonVorn() {
+      programm = labor.kaputt ? labor.kaputt.map(b => ({ c: b.c, n: b.n })) : [];
+      starts = 0; fehlStarts = 0;
       aufbauen();
+      if (labor.kaputt) melde('🔧 Dieses Programm hat genau einen Fehler. Starte es, beobachte den Roboter und repariere es.');
+    }
+
+    /* Runde beenden ohne Erfolg: zählt fürs Denkprofil (und im freien Spiel als Abbruch) */
+    function abbrechen() {
+      clearTimeout(uhr);
+      if (starts && !gewertet) {
+        DK.messen(ID, R.messung(labor, { starts, fehlStarts, geschafft: false }));
+        if (modus === 'frei') DK.ergebnis(ID, 'abbruch');
+      }
     }
 
     function aufbauen() {
       const g = labor.g;
       el.innerHTML =
         '<div class="spielkopf"><button class="klein-knopf" data-a="zurueck">← Menü</button><h2>Robo-Labor</h2>' +
-        '<span class="chip">' + (tages ? 'Rätsel des Tages' : 'Stufe ' + stufe) + '</span>' + (labor.mal ? '<span class="chip cyan">Schleifen</span>' : '') + '</div>' +
+        '<span class="chip">' + (tages ? 'Rätsel des Tages' : 'Stufe ' + stufe) + '</span>' + (fokus ? '<span class="chip gruen">Training: ' + DK.FAEHIGKEITEN[fokus].name + '</span>' : '') + (labor.mal ? '<span class="chip cyan">Schleifen</span>' : '') + '</div>' +
         '<div class="spielflaeche"><div>' +
         '<p class="auftrag">Programmiere den Roboter: Er soll alle Energiekristalle einsammeln. <span class="zaehler" id="rl-zaehler"></span></p>' +
         '<div class="labor" id="rl-labor"><div class="raster" id="rl-raster" style="grid-template-columns:repeat(' + g + ',1fr);grid-template-rows:repeat(' + g + ',1fr)"></div>' +
@@ -107,8 +125,8 @@
     function klick(e) {
       const b = e.target.closest('button'); if (!b) return;
       const a = b.dataset.a;
-      if (a === 'zurueck') { clearTimeout(uhr); if (versucht && !tages) DK.ergebnis(ID, 'abbruch'); zurueck(); return; }
-      if (a === 'neu') { if (versucht && !tages) DK.ergebnis(ID, 'abbruch'); clearTimeout(uhr); if (tages) { programm = []; tipp = false; aufbauen(); } else neuesLabor(); return; }
+      if (a === 'zurueck') { abbrechen(); zurueck(); return; }
+      if (a === 'neu') { abbrechen(); if (tages) { tipp = false; vonVorn(); } else neuesLabor(); return; }
       if (laeuft) return;
       if (b.dataset.c) {
         if (labor.grenze && programm.length >= labor.grenze) { melde('Dein Speicher ist voll (' + labor.grenze + ' Blöcke). Nutze ×-Blöcke, um Platz zu sparen.', 'schlecht'); return; }
@@ -138,7 +156,7 @@
     function ausfuehren() {
       if (!programm.length) { melde('Dein Programm ist noch leer.'); return; }
       zuruecksetzen();
-      versucht = true; laeuft = true;
+      starts++; laeuft = true;
       const lauf = R.fuehreAus(labor, programm);
       let i = 0;
       melde('Roboter läuft …');
@@ -163,12 +181,16 @@
     }
 
     function ende(lauf) {
+      if (lauf.ergebnis !== 'geschafft') fehlStarts++;
       if (lauf.ergebnis === 'crash') { melde('💥 Rums! Der Roboter ist gegen eine Wand gefahren. Der rote Block ist schuld – ändere dein Programm.', 'schlecht'); return; }
       if (lauf.ergebnis === 'unfertig') { melde('Programm zu Ende, aber noch ' + lauf.rest + ' Kristall' + (lauf.rest > 1 ? 'e' : '') + ' übrig. Ergänze weitere Blöcke.', 'schlecht'); return; }
       const st = R.sterne(labor, lauf.bewegungen);
       let wechsel = 0;
-      if (tages) DK.tagesMerken(ID); else if (!gewertet) wechsel = DK.ergebnis(ID, !tipp && st >= 2 ? 'gut' : 'geloest');
-      gewertet = true; versucht = false;
+      if (!gewertet) {
+        DK.messen(ID, R.messung(labor, { starts, fehlStarts, bewegungen: lauf.bewegungen, bloecke: programm.length, geschafft: true }));
+        if (tages) DK.tagesMerken(ID); else if (modus === 'frei') wechsel = DK.ergebnis(ID, !tipp && st >= 2 ? 'gut' : 'geloest');
+      }
+      gewertet = true;
       zeigeErfolg(st, lauf, wechsel);
     }
 
@@ -179,6 +201,8 @@
       if (schleife.length) zeilen.push('Stark: Mit ×-Blöcken arbeitest du wie ein echter Programmierer. „' + NAME[schleife[0].c] + ' ×' + schleife[0].n + '“ spart ' + (schleife[0].n - 1) + ' Blöcke.');
       else if (labor.mal) zeilen.push('Profi-Tipp: Wiederholst du einen Befehl, fasse ihn mit ×2, ×3 oder ×4 zusammen.');
       if (st < 3) zeilen.push('Für 3 Sterne: Gibt es einen kürzeren Weg? Plane erst, dann programmiere.');
+      if (fokus) { const w = DK.profil(ID)[fokus].wert; zeilen.push('🎯 Training ' + DK.FAEHIGKEITEN[fokus].name + (w === null ? ': noch ein paar Runden, dann gibt es deinen Wert.' : ': dein Wert ist jetzt ' + w + ' von 100.')); }
+      if (labor.kaputt) zeilen.push('🔧 Fehler gefunden und repariert – genau das machen Programmierer jeden Tag.');
       if (wechsel > 0) zeilen.push('🚀 Stufe aufgestiegen! Jetzt Stufe ' + DK.stand(ID).stufe + '.');
       const o = document.createElement('div');
       o.className = 'erfolg';
@@ -191,7 +215,7 @@
         const b = e.target.closest('button'); if (!b) return;
         o.remove();
         if (b.dataset.e === 'weiter') neuesLabor();
-        else if (b.dataset.e === 'nochmal') { programm = []; aufbauen(); }
+        else if (b.dataset.e === 'nochmal') vonVorn();
         else zurueck();
       };
       document.body.appendChild(o);
@@ -201,6 +225,6 @@
     neuesLabor();
   }
 
-  DK.spiel({ id: ID, titel: 'Robo-Labor', etikett: 'Technik · Programmieren', bild: KARTENBILD,
+  DK.spiel({ id: ID, titel: 'Robo-Labor', etikett: 'Technik · Programmieren', bild: KARTENBILD, faehigkeiten: R.FOKUS,
     text: 'Programmiere einen Roboter mit Befehlsblöcken und sammle alle Energiekristalle ein. Ab Stufe 5 mit Schleifen.', starte });
 })();

@@ -59,10 +59,25 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-
 .knopf:disabled { opacity: .4; cursor: default; }
 .haken { color: var(--gruen); font-weight: 700; }
 
+/* Denkprofil und Training */
+.training { border-top: 1px solid var(--rand); padding-top: 10px; }
+.training summary { cursor: pointer; font-weight: 700; color: var(--cyan); }
+.training .leise { margin: 10px 0 6px; }
+.profil { display: grid; gap: 6px; margin-top: 10px; }
+.profil-zeile { display: grid; grid-template-columns: 9.5em 1fr 2.2em; align-items: center; gap: 8px; font-size: .9rem; }
+.profil-zeile b { text-align: right; }
+.balken { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.balken i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--magenta), var(--cyan)); }
+.training-wahl { display: flex; flex-wrap: wrap; gap: 6px; }
+.training-wahl .knopf { padding: 8px 12px; font-size: .9rem; }
+.training-wahl .empfohlen { border-color: var(--gruen); box-shadow: 0 0 14px rgba(61, 255, 162, .25); }
+.training-wahl small { color: var(--gruen); font-weight: 700; }
+
 /* ---------- Spiel ---------- */
 .spielkopf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .spielkopf h2 { margin: 0; font-size: 1.3rem; }
 .chip { font-size: .85rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255, 79, 216, .14); color: var(--magenta); border: 1px solid rgba(255, 79, 216, .35); }
+.chip.gruen { background: rgba(61, 255, 162, .12); color: var(--gruen); border-color: rgba(61, 255, 162, .35); }
 .chip.cyan { background: rgba(54, 226, 255, .12); color: var(--cyan); border-color: rgba(54, 226, 255, .35); }
 .spielflaeche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 16px; align-items: start; }
 @media (max-width: 760px) { .spielflaeche { grid-template-columns: 1fr; } }

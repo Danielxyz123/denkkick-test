@@ -1,5 +1,5 @@
 /* =====================================================================
-   DENKKICK GAMES – Menü: Altersgruppe wählen, Spielkarten, Spiel starten
+   DENKKICK GAMES – Menü: Altersgruppe wählen, Spielkarten mit Denkprofil, Spiel oder Training starten
    ===================================================================== */
 (function () {
   'use strict';
@@ -36,8 +36,9 @@
       k.innerHTML = '<div class="bildchen">' + s.bild + '</div><span class="etikett">' + s.etikett + '</span><h2>' + s.titel + '</h2><p>' + s.text + '</p>' +
         '<p class="leise">Deine Stufe: <b>' + st.stufe + '</b> · gelöst: ' + st.geloest + '</p>' +
         '<div class="knoepfe"><button class="knopf" data-m="frei">Spielen</button><button class="knopf zweit" data-m="tages">Rätsel des Tages' +
-        (DK.tagesGeloest(s.id) ? ' <span class="haken">✓</span>' : '') + '</button></div>';
-      k.querySelectorAll('button').forEach(b => { b.onclick = () => starte(s, b.dataset.m); });
+        (DK.tagesGeloest(s.id) ? ' <span class="haken">✓</span>' : '') + '</button></div>' +
+        (s.faehigkeiten ? trainingHtml(s) : '');
+      k.querySelectorAll('button[data-m]').forEach(b => { b.onclick = () => starte(s, b.dataset.m, b.dataset.f ? { fokus: b.dataset.f } : undefined); });
       box.appendChild(k);
     });
     BALD.forEach(([t, e, x]) => {
@@ -48,6 +49,15 @@
     });
   }
 
+  /* Denkprofil des Spiels + gezieltes Training je Fähigkeit (empfohlen: die schwächste) */
+  function trainingHtml(s) {
+    const tipp = DK.empfehlung(s.id, s.faehigkeiten);
+    return '<details class="training"><summary>Denkprofil &amp; gezielt trainieren</summary>' + DK.profilHtml(s.id, s.faehigkeiten) +
+      '<p class="leise">Training wählen:</p><div class="training-wahl">' + s.faehigkeiten.map(f =>
+        '<button class="knopf zweit' + (f === tipp ? ' empfohlen' : '') + '" data-m="training" data-f="' + f + '">' + DK.FAEHIGKEITEN[f].name +
+        (f === tipp ? ' <small>empfohlen</small>' : '') + '</button>').join('') + '</div></details>';
+  }
+
   function zeigeMenue() {
     $('s-spiel').hidden = true; $('s-spiel').innerHTML = '';
     $('s-menue').hidden = false;
@@ -55,10 +65,10 @@
     window.scrollTo(0, 0);
   }
 
-  function starte(spiel, modus) {
+  function starte(spiel, modus, opt) {
     $('s-menue').hidden = true;
     const el = $('s-spiel'); el.hidden = false;
-    spiel.starte(el, modus, zeigeMenue);
+    spiel.starte(el, modus, zeigeMenue, opt);
     window.scrollTo(0, 0);
   }
 
