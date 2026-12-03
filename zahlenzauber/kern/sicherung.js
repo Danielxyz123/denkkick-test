@@ -66,7 +66,6 @@
     const q = istObjekt(p.quest) ? p.quest : {};
     const sauber = Object.assign({}, p, {
       name: p.name.trim().slice(0, 16),
-      klasse: [1, 2, 3, 4, 5, 6].indexOf(p.klasse) >= 0 ? p.klasse : 1,   // 5–6: Codeknacker
       avatar: istObjekt(p.avatar) ? p.avatar : {},
       muenzen: zahl(p.muenzen, 0),
       xp: zahl(p.xp, 0),
@@ -84,7 +83,7 @@
     ['statistik', 'haustiere', 'futter'].forEach(k => { if (!istObjekt(sauber[k])) delete sauber[k]; });
     if (!Array.isArray(sauber.abzeichen)) delete sauber.abzeichen;
     if (typeof sauber.begleiter !== 'string') sauber.begleiter = null;
-    return G.migriere(sauber);
+    return G.migriere(sauber);                       // Klasse, Schulform, Schuljahr bereinigt ZZ.schema (wie beim Laden)
   }
 
   /* text = Dateiinhalt. Ergebnis: { ok: true, daten, exportiert } oder { ok: false, fehler } */

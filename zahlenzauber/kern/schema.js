@@ -16,7 +16,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  const VERSION = 2;
+  const VERSION = 3;
 
   const istObjekt = x => !!x && typeof x === 'object' && !Array.isArray(x);
   const TYP = {
@@ -24,15 +24,27 @@
     zahl: v => typeof v === 'number' && isFinite(v) && v >= 0,
     objekt: istObjekt,
     liste: Array.isArray,
-    textOderLeer: v => v === null || typeof v === 'string'
+    textOderLeer: v => v === null || typeof v === 'string',
+    klasse: v => typeof v === 'number' && v % 1 === 0 && v >= 1 && v <= 10,
+    schulform: v => v === null || v === 'gymnasium' || v === 'real-gesamt',
+    jahrOderLeer: v => v === null || (typeof v === 'number' && v % 1 === 0 && v >= 2000 && v <= 2200)
   };
 
+  /* Klasse aus altem/kaputtem Wert retten: Zahl oder Ziffern-Text → gerundet und auf 1–10 begrenzt, sonst undefined */
+  function klasseReparieren(v) {
+    const n = typeof v === 'number' ? v : typeof v === 'string' && /^\s*\d{1,3}\s*$/.test(v) ? Number(v) : NaN;
+    return isFinite(n) ? Math.max(1, Math.min(10, Math.round(n))) : undefined;
+  }
+
   /* Felder eines Kinderprofils. standard() = Wert, wenn das Feld fehlt oder kaputt ist.
+     reparieren(v) = optional: kaputten Wert retten, bevor der Standard greift (Ergebnis wird erneut geprüft).
      ergaenzen: Objekt mit Standardschlüsseln auffüllen (vorhandene Werte bleiben). */
   const FELDER = {
     id:         { typ: 'text', pflicht: true, text: 'Kennung, nie ändern (Konto-Abgleich, Lernstand)' },
     name:       { typ: 'text', pflicht: true, text: 'Vorname, höchstens 16 Zeichen' },
-    klasse:     { typ: 'zahl', standard: () => 1, text: 'Klasse 1–4 (Zahlenzauber), 5–6 (Codeknacker)' },
+    klasse:     { typ: 'klasse', standard: () => 1, reparieren: klasseReparieren, text: 'Klasse 1–10; Wechsel zum 1. August (kern/klasse.js)' },
+    schulform:  { typ: 'schulform', standard: () => null, text: 'ab Klasse 5: gymnasium | real-gesamt, null = noch offen' },
+    schuljahr:  { typ: 'jahrOderLeer', standard: () => null, text: 'Startjahr des Schuljahrs der Klasse (2026 = 2026/27), null = unbekannt' },
     avatar:     { typ: 'objekt', standard: () => ({}), text: 'Aussehen (grafik/kunst.js)' },
     muenzen:    { typ: 'zahl', standard: () => 0 },
     xp:         { typ: 'zahl', standard: () => 0, text: 'Erfahrung, Stufe/Rang daraus berechnet' },
@@ -54,7 +66,9 @@
     { zu: 2, text: 'Schema eingeführt: Brillen/Muster, Statistik, Haustiere, Futter ergänzt; Begleiter ohne Tier entfernt',
       fn: p => {
         if (p.begleiter && !(istObjekt(p.haustiere) && p.haustiere[p.begleiter])) p.begleiter = null;
-      } }
+      } },
+    { zu: 3, text: 'Klasse 1–10 mit Schulform (ab Kl. 5) und Schuljahr; Klasse auf ganze Zahl 1–10 gebracht',
+      fn: () => { /* Klasse bereinigt ergaenzen() über FELDER.klasse.reparieren – für alle Ladewege gleich */ } }
   ];
 
   function feld(name, def) {
@@ -71,7 +85,12 @@
       const def = FELDER[k];
       if (def.pflicht) return;
       const ok = TYP[def.typ](p[k]);
-      if (!ok) { if (p[k] !== undefined) rep.push(k); p[k] = standardWert(def); return; }
+      if (!ok) {
+        if (p[k] !== undefined) rep.push(k);
+        const gerettet = def.reparieren ? def.reparieren(p[k]) : undefined;
+        p[k] = gerettet !== undefined && TYP[def.typ](gerettet) ? gerettet : standardWert(def);
+        return;
+      }
       if (def.ergaenzen) {
         const std = standardWert(def);
         Object.keys(std).forEach(x => { if (p[k][x] === undefined || (Array.isArray(std[x]) && !Array.isArray(p[k][x]))) p[k][x] = std[x]; });
