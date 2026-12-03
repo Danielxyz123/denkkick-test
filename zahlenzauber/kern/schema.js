@@ -32,7 +32,7 @@
   const FELDER = {
     id:         { typ: 'text', pflicht: true, text: 'Kennung, nie ändern (Konto-Abgleich, Lernstand)' },
     name:       { typ: 'text', pflicht: true, text: 'Vorname, höchstens 16 Zeichen' },
-    klasse:     { typ: 'zahl', standard: () => 1, text: 'Klasse 1–4' },
+    klasse:     { typ: 'zahl', standard: () => 1, text: 'Klasse 1–4 (Zahlenzauber), 5–6 (Codeknacker)' },
     avatar:     { typ: 'objekt', standard: () => ({}), text: 'Aussehen (grafik/kunst.js)' },
     muenzen:    { typ: 'zahl', standard: () => 0 },
     xp:         { typ: 'zahl', standard: () => 0, text: 'Erfahrung, Stufe/Rang daraus berechnet' },

@@ -56,11 +56,11 @@
         <a class="knopf zweit" href="zahlenzauber/eltern.html">Elternportal</a>
       </div>
     </section>
-    <section class="spiel bald">
+    <section class="spiel bald" id="codeknacker">
       <div class="platzhalterbild" aria-hidden="true">🔐</div>
       <h2>Codeknacker</h2>
-      <span class="stufe">ab Klasse 5</span>
-      <p>Knobeln, Logik und Mathe für Ältere. In Arbeit.</p>
+      <span class="stufe">Mathe · ab Klasse 5</span>
+      <p>Mathe als Agenten-Mission: Tresore knacken mit großen Zahlen, Geometrie, Größen und Daten. In Arbeit.</p>
       <span class="knopf" aria-disabled="true">Kommt bald</span>
     </section>
   </div>
@@ -71,5 +71,15 @@
 <footer>
   <a href="zahlenzauber/eltern.html">Elternportal</a>·<a href="impressum.html">Impressum</a>·<a href="zahlenzauber/datenschutz.html">Datenschutz</a>
 </footer>
+<script>
+/* Codeknacker freischalten, sobald er mit veröffentlicht ist (zuerst nur auf test.denkkick.de) */
+fetch('codeknacker/index.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+  if (!r.ok) return;
+  var k = document.getElementById('codeknacker');
+  k.classList.remove('bald');
+  k.querySelector('p').textContent = 'Mathe als Agenten-Mission: Tresore knacken mit großen Zahlen, Geometrie, Größen und Daten.';
+  k.querySelector('.knopf').outerHTML = '<a class="knopf" href="codeknacker/">Mission starten</a>';
+}).catch(function () {});
+</script>
 <div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:#e8590c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92">TESTVERSION</div></body>
 </html>

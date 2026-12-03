@@ -207,12 +207,12 @@ window.ZZ = (function () {
   }
   let vorrangHinweis = '';
 
-  function waehleModul(profil, bereiche, letzteId, sicher) {
+  function waehleModul(profil, bereiche, letzteId, sicher, opt) {
     if (!sicher) { const t = vorrangModul(profil, bereiche, letzteId); if (t) { t.__vorrang = true; return t; } }
     const fokus = aktiveModule(profil, bereiche);
     const alle = aktiveModule(profil, null);
-    // 70 % aus dem Gebiet, 30 % gemischt – damit es nie eintönig wird
-    let liste = Math.random() < 0.7 ? fokus : alle;
+    // 70 % aus dem Gebiet, 30 % gemischt – damit es nie eintönig wird (opt.nurBereich: nur aus dem Gebiet, z. B. Codeknacker-Sektoren)
+    let liste = (opt && opt.nurBereich) || Math.random() < 0.7 ? fokus : alle;
     // Abwechslung: die letzten 3 Module meiden, wenn genug andere da sind, sonst nur das letzte
     const meiden = juengst.module.slice(-3).concat(letzteId ? [letzteId] : []);
     const ohne = liste.filter(m => meiden.indexOf(m.id) < 0);
@@ -251,11 +251,12 @@ window.ZZ = (function () {
     return x;
   }
 
-  function neueAufgabe(profil, bereiche, letzteId) {
+  /* opt (optional): { nurBereich: true } = keine Aufgaben aus anderen Bereichen beimischen */
+  function neueAufgabe(profil, bereiche, letzteId, opt) {
     const F = fluss(profil), A = ANPASSUNG;
     const sicher = F.fehler >= A.frustAb;
     for (let v = 0; v < 6; v++) {
-      const m = waehleModul(profil, bereiche, letzteId, sicher);
+      const m = waehleModul(profil, bereiche, letzteId, sicher, opt);
       if (!m) return null;
       const vorrang = !!m.__vorrang; delete m.__vorrang;
       const s = stand(profil, m.id), max = maxStufe(m, profil);

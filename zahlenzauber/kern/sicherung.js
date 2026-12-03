@@ -66,7 +66,7 @@
     const q = istObjekt(p.quest) ? p.quest : {};
     const sauber = Object.assign({}, p, {
       name: p.name.trim().slice(0, 16),
-      klasse: [1, 2, 3, 4].indexOf(p.klasse) >= 0 ? p.klasse : 1,
+      klasse: [1, 2, 3, 4, 5, 6].indexOf(p.klasse) >= 0 ? p.klasse : 1,   // 5–6: Codeknacker
       avatar: istObjekt(p.avatar) ? p.avatar : {},
       muenzen: zahl(p.muenzen, 0),
       xp: zahl(p.xp, 0),

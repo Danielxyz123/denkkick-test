@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Codeknacker – Mathe ab Klasse 5</title>
+<meta name="description" content="Codeknacker: Mathe-Training für Klasse 5 und 6 als Agenten-Mission. Ohne Werbung.">
+<meta name="theme-color" content="#05070d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/codeknacker.css">
+</head>
+<body>
+<div class="raster" aria-hidden="true"></div>
+
+<!-- Agentenwahl (Kennung s-profile erwartet der Konto-Abgleich) -->
+<section class="screen" id="s-profile" hidden>
+  <header class="titel">
+    <div class="logo"><span class="klammer">[</span>CODE<span class="akzent">KNACKER</span><span class="klammer">]</span></div>
+    <p class="unterzeile">&gt; Identifiziere dich, Agent<span class="blink">_</span></p>
+  </header>
+  <div class="agenten" id="agenten"></div>
+  <p class="leise" id="andere" hidden></p>
+  <div class="konto-zeile" id="konto-zeile"></div>
+  <div class="fuss"><button class="klein-knopf" id="pw-eltern">Für Eltern</button></div>
+</section>
+
+<!-- Neuer Agent -->
+<section class="screen" id="s-erstellen" hidden>
+  <div class="panel">
+    <h2 id="e-titel">Neuer Agent</h2>
+    <div class="e-vorschau" id="e-emblem"></div>
+    <label class="feldname" for="e-name">Agentenname</label>
+    <input id="e-name" class="eingabefeld" maxlength="16" autocomplete="off" placeholder="Vorname oder Spitzname">
+    <span class="feldname">Klasse</span>
+    <div class="wahlreihe" id="e-klasse"></div>
+    <span class="feldname">Farbe</span>
+    <div class="wahlreihe" id="e-farbe"></div>
+    <div class="reihe"><button class="knopf" id="e-ok">Zugang anlegen</button><button class="knopf hell" id="e-zurueck">Zurück</button></div>
+  </div>
+</section>
+
+<!-- Zentrale (Kennung s-karte erwartet der Konto-Abgleich) -->
+<section class="screen" id="s-karte" hidden>
+  <header class="kopf" id="kopf"></header>
+  <div class="lagebericht" id="lagebericht"></div>
+  <h2 class="abschnitt">Missionsgebiete</h2>
+  <div class="sektoren" id="sektoren"></div>
+  <div class="fuss"><button class="klein-knopf" id="nav-agent">Agent bearbeiten</button><button class="klein-knopf" id="nav-eltern">Für Eltern</button></div>
+</section>
+
+<!-- Mission -->
+<section class="screen" id="s-mission" hidden>
+  <div class="m-kopf">
+    <button class="klein-knopf" id="m-abbrechen" aria-label="Mission abbrechen">✕</button>
+    <span class="m-sektor" id="m-sektor"></span>
+    <span class="m-serie" id="m-serie"></span>
+  </div>
+  <div class="tresor" id="tresor" aria-label="Tresor-Code"></div>
+  <div class="terminal" id="aufgabe"></div>
+</section>
+
+<!-- Elternbereich (Kennungen el-konto-* erwartet kern/konto.js) -->
+<section class="screen" id="s-eltern" hidden>
+  <div class="panel breit">
+    <div class="reihe links"><button class="klein-knopf" id="el-zurueck">← Zurück</button><button class="klein-knopf" id="el-agenten">Agent wechseln</button></div>
+    <h2>Elternbereich</h2>
+    <div id="el-kind">
+      <h3>Einstellungen für <span id="el-name"></span></h3>
+      <span class="feldname">Klasse</span>
+      <div class="wahlreihe" id="el-klasse"></div>
+      <span class="feldname">Themen</span>
+      <p class="leise">Eingeschaltete Themen kommen in den Missionen dran. Brüche sind in vielen Bundesländern erst in Klasse 6 dran – für Klasse 5 hier einschalten.</p>
+      <table class="themen"><tbody id="el-themen"></tbody></table>
+    </div>
+    <div class="blatt" id="el-konto-blatt" hidden>
+      <h3>Elternkonto</h3>
+      <p class="leise">Dasselbe Elternkonto wie bei Zahlenzauber: Alle Kinder und ihr Fortschritt auf jedem Gerät. Gespeichert werden nur die E-Mail-Adresse und der Spielstand. <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p>
+      <div class="sicherung-status" id="el-konto-status"></div>
+      <div class="reihe links">
+        <button class="knopf" id="el-konto-an">Anmelden</button>
+        <button class="knopf hell" id="el-konto-neu">Konto anlegen</button>
+        <button class="knopf" id="el-konto-sync" hidden>Jetzt abgleichen</button>
+        <button class="knopf hell" id="el-konto-ab" hidden>Abmelden</button>
+        <a class="knopf hell" id="el-konto-portal" hidden>Elternportal</a>
+        <button class="knopf rot" id="el-konto-loeschen" hidden>Konto löschen</button>
+      </div>
+    </div>
+    <p class="leise">Ausführliche Auswertung, Wiederholungsplan und Plus-Einstellungen: <a id="el-portal" target="_blank" rel="noopener">Elternportal öffnen</a></p>
+  </div>
+</section>
+
+<noscript><p class="panel">Codeknacker braucht JavaScript.</p></noscript>
+
+<!-- Gemeinsamer Kern (eine Quelle für alle Denkkick-Spiele; online unter /kern/ und /daten/) -->
+<script src="../kern/engine.js"></script>
+<script src="../kern/schema.js"></script>
+<script src="../daten/server.js"></script>
+<script src="../kern/spielzeiten.js"></script>
+<script src="../kern/lernprotokoll.js"></script>
+<script src="../kern/lernstand.js"></script>
+<!-- Codeknacker: Grafik und Spielrahmen (definiert ZZ.spiel für die Kern-Teile darunter) -->
+<script src="grafik/plot.js"></script>
+<script src="kern/spiel.js"></script>
+<script src="../kern/sicherung.js"></script>
+<script src="../kern/konto.js"></script>
+<script src="../kern/wiederholen.js"></script>
+<script src="../kern/loesungswege.js"></script>
+<script src="daten/loesungswege-k5.js"></script>
+<!-- Aufgaben Klasse 5 -->
+<script src="module/zahlen.js"></script>
+<script src="module/groessen-daten.js"></script>
+<script src="module/geometrie.js"></script>
+<!-- Bildschirme -->
+<script src="bildschirme/zentrale.js"></script>
+<script src="bildschirme/mission.js"></script>
+<script src="bildschirme/eltern.js"></script>
+<script src="kern/start.js"></script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:#e8590c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92">TESTVERSION</div></body>
+</html>
