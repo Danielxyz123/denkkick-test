@@ -20,7 +20,7 @@
     reihenfolge: { name: 'Reihenfolge & Zwischenschritte', text: 'Erkennen, was zuerst aus dem Weg muss, und Teile geschickt zwischenparken.' }
   };
   /* Spiele mit Namen (für Anzeigen außerhalb von games/, z. B. Elternportal) */
-  const SPIELE = { 'robo-labor': 'Robo-Labor', greifarm: 'Greifarm-Werkstatt' };
+  const SPIELE = { 'robo-labor': 'Robo-Labor', greifarm: 'Greifarm-Werkstatt', roboterarm: 'Roboterarm 3D' };
 
   const istObjekt = x => !!x && typeof x === 'object' && !Array.isArray(x);
   const speicher = dk => { if (!istObjekt(dk.faehigkeiten)) dk.faehigkeiten = {}; return dk.faehigkeiten; };

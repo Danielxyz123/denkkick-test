@@ -19,9 +19,19 @@ games/
   kern/faehigkeiten.js       Messung (DK.messen), Denkprofil, Trainings-Empfehlung – Rechnung in ../kern/denkprofil.js
   kern/menue.js              Spielauswahl (G.karte): Spielkarten, Denkprofil, Training
   kern/erfolg.js             Erfolgs-Dialog für alle Spiele (DK.erfolg), Tagebuch-Zeile fürs Training
+  kern/programm.js           Programmier-Baustein (DK.programm): kürzester Weg (Breitensuche / A*), Ausführung,
+                             Blöcke ×n, Tipp, „Fehler finden“, Sterne, Grundmessung – ein Spiel liefert nur seine Regeln
+  kern/steuerpult.js         gemeinsame Oberfläche der Roboter-Programmierspiele (DK.steuerpult): Programm, Tipp,
+                             Ablauf, Fehler, Erfolg, Denkprofil, Stufe – das Spiel liefert nur Logik + Szene
+  kern/drei.js               eigene kleine 3D-Grundlage (DK.drei, WebGL 1): Quader/Zylinder/Kugel, Licht, Kamera
   spiele/<spiel>/logik.js    Regeln und Rätsel-Erzeuger, OHNE Oberfläche (voll testbar)
   spiele/<spiel>/ansicht.js  Darstellung und Bedienung, meldet sich mit DK.spiel({...}) an
+  spiele/<spiel>/modelle.js  (optional) 3D-Modelle eines Spiels
 ```
+
+Jedes Spiel ist ein **eigenständiges Modul** (eigener Ordner) und spricht nur über die Kern-Schnittstellen
+`DK.spiel`, `DK.programm`, `DK.steuerpult`, `DK.drei`, `DK.erfolg`, `DK.messen` mit dem Rest. Ein Spiel hinzufügen oder
+entfernen = Ordner + Skript-Zeilen in `index.html` + Eintrag in `../kern/denkprofil.js`.
 
 Tests: `tests/games.test.js` (läuft mit allen anderen Tests über `tests/index.html` bzw. `npm test`).
 
@@ -66,10 +76,30 @@ Jedes Labor wird per Breitensuche auf Lösbarkeit geprüft; der kürzeste Weg er
 Roboterarm an einer Werkbank mit 3–5 Ablageplätzen. Blöcke: Links, Rechts, Greifer (packt das oberste Teil bzw. legt es oben ab); ab Stufe 5 Schleifen ×2–×4 für Fahrbefehle. Ziel: Die Werkbank sieht genau wie der Bauplan aus, der Greifer ist leer.
 Fehler: Schienenende, ins Leere greifen, Turm zu hoch (Stufe 1–5: 3 Teile, ab 6: 4). Bauplan entsteht durch zufällige Umsetz-Züge vom Start, die Breitensuche liefert den kürzesten Weg. Der Tipp rechnet vom aktuellen Stand des Programms aus weiter, also auch nach Umwegen.
 Darstellung: SVG, Gelenkwinkel per inverser Kinematik (Ellbogen oben, Greifer senkrecht), Animation über `requestAnimationFrame`; `DK.tempo` beschleunigt (Tests).
+Programm, Tipp und Ablauf kommen aus `kern/steuerpult.js`, die Spiel-Datei liefert nur die Szene (`html`, `zuruecksetzen`, `schritt`, `sofort`).
+
+## Roboterarm 3D
+
+Industrieroboter in der Mitte eines runden Tischs, Ablageplätze im Halbkreis davor auf ein oder zwei Ringen (nah, fern).
+Blöcke: Links, Rechts (Roboter drehen – das Kind steht hinter ihm), Aus, Ein (zum fernen/nahen Ring; nur wenn es zwei Ringe gibt),
+Drehen (Handgelenk 90° im Uhrzeigersinn, dreht ein gehaltenes Teil; nur wenn es Teile mit Richtung gibt), Greifer.
+Ab Stufe 4 Teile mit Richtung (Kamera, Laser): Der Bauplan legt fest, wohin sie zeigen (relativ zum Roboter).
+Fehler: Anschlag, Reichweite, ins Leere greifen, Turm voll (3 Teile).
+
+| Fähigkeit | Messung im Roboterarm 3D | Trainings-Aufgabe |
+| --- | --- | --- |
+| Räumliches Denken | Erfolg ohne Fehlstart, wenn ein Teil gedreht werden muss | Bauplan verlangt eine andere Richtung |
+| Reihenfolge, Planen, Schleifen, Fehler finden | wie in der Greifarm-Werkstatt | wie dort |
+
+Suche: A* mit zulässiger Untergrenze (`regeln.untergrenze`: nötige Greifer-Befehle + Weg zum nächsten offenen Platz) – gleich kurz
+wie die Breitensuche, aber viel schneller. Der Suchaufwand je Aufgabe ist fest begrenzt (nicht zeitabhängig), damit das Rätsel des
+Tages auf jedem Gerät gleich ist.
+Darstellung: `modelle.js` (Roboter, Tisch, Teile) + `ansicht.js` mit `DK.drei`; Bauplan-Fenster mit eigener, synchron
+gedrehter Kamera. Ohne WebGL zeigt das Spiel eine Ersatzansicht als Liste und bleibt spielbar.
 
 ## Neues Spiel anlegen
 
-1. Ordner `spiele/<name>/` mit `logik.js` (reine Funktionen unter `DK.<name>`, Erzeuger nur mit lösbaren Rätseln, `erzeuge(stufe, rng, fokus)` und `messung(...)`) und `ansicht.js` (`DK.spiel({ id, titel, etikett, text, bild, faehigkeiten, starte(el, modus, zurueck, opt) })`, Modi `frei`, `tages`, `training`). Neue Fähigkeiten und den Spielnamen im gemeinsamen Kern `../kern/denkprofil.js` eintragen (`FAEHIGKEITEN`, `SPIELE`). Erfolgs-Dialog: `DK.erfolg(...)`.
+1. Ordner `spiele/<name>/` mit `logik.js` (reine Funktionen unter `DK.<name>`, Erzeuger nur mit lösbaren Rätseln, `erzeuge(stufe, rng, fokus)` und `messung(...)`) und `ansicht.js` (`DK.spiel({ id, titel, etikett, text, bild, faehigkeiten, starte(el, modus, zurueck, opt) })`, Modi `frei`, `tages`, `training`). Neue Fähigkeiten und den Spielnamen im gemeinsamen Kern `../kern/denkprofil.js` eintragen (`FAEHIGKEITEN`, `SPIELE`). Erfolgs-Dialog: `DK.erfolg(...)`. Roboter-Programmierspiel: Regeln für `DK.programm`, Oberfläche über `DK.steuerpult` (nur Szene schreiben).
 2. Beide Skripte in `index.html` vor `kern/menue.js` eintragen; Karte aus der Liste `BALD` in `kern/menue.js` entfernen.
 3. Tests in `tests/games.test.js`: viele erzeugte Rätsel je Stufe lösbar, Tagesrätsel gleich, Bedienung im Rahmen.
 4. Safari 15: ES2021, kein `color-mix` ohne `@supports`, `-webkit-backdrop-filter` dazuschreiben.
