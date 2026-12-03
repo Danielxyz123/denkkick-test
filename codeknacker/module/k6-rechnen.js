@@ -36,17 +36,17 @@
       if (stufe === 1) {
         const xi = h.zufall(1001, 19999), x = xi / 1000, auf = h.wahl([10, 100]), e = Math.round(xi / (1000 / auf)) / auf;   // ganzzahlig runden: keine Rundungsfehler
         if (xi % 10 === 0) return this.erzeuge(stufe, { h });
-        return { frage: P.komma(x) + ' ≈ ☐', hinweis: 'Runde auf ' + (auf === 10 ? 'Zehntel' : 'Hundertstel') + '.', antwort: antwortKomma(e), erklaerung: P.komma(x) + ' ≈ ' + P.komma(e), weg: { art: 'dezRunden', x, auf } };
+        return { frage: P.komma(x) + ' ≈ ☐', hinweis: 'Runde auf ' + (auf === 10 ? 'Zehntel' : 'Hundertstel') + '.', komma: true, antwort: antwortKomma(e), erklaerung: P.komma(x) + ' ≈ ' + P.komma(e), weg: { art: 'dezRunden', x, auf } };
       }
       if (stufe === 2) {
         const zwei = h.zufall(0, 1), a = h.zufall(11, 49), b = h.zufall(2, 9), sa = 1, sb = zwei ? 1 : 0;
         const x = a / 10, y = zwei ? b / 10 : b, e = a * b / Math.pow(10, sa + sb);
-        return { frage: P.komma(x) + ' · ' + P.komma(y) + ' = ☐', antwort: antwortKomma(e), erklaerung: a + ' · ' + b + ' = ' + a * b + ', dann ' + (sa + sb) + ' Stelle' + (sa + sb > 1 ? 'n' : '') + ' nach dem Komma: ' + P.komma(e),
+        return { frage: P.komma(x) + ' · ' + P.komma(y) + ' = ☐', komma: true, antwort: antwortKomma(e), erklaerung: a + ' · ' + b + ' = ' + a * b + ', dann ' + (sa + sb) + ' Stelle' + (sa + sb > 1 ? 'n' : '') + ' nach dem Komma: ' + P.komma(e),
           weg: { art: 'dezMal', a, b, stellen: sa + sb } };
       }
       if (h.zufall(0, 1)) {
         const b = h.zufall(2, 9), q = h.zufall(11, 49), a = q * b;     // a Zehntel : b = q Zehntel
-        return { frage: P.komma(a / 10) + ' : ' + b + ' = ☐', antwort: antwortKomma(q / 10), erklaerung: a + ' : ' + b + ' = ' + q + ' (Zehntel) → ' + P.komma(q / 10), weg: { art: 'dezGeteilt', a, b, q, z: 1 } };
+        return { frage: P.komma(a / 10) + ' : ' + b + ' = ☐', komma: true, antwort: antwortKomma(q / 10), erklaerung: a + ' : ' + b + ' = ' + q + ' (Zehntel) → ' + P.komma(q / 10), weg: { art: 'dezGeteilt', a, b, q, z: 1 } };
       }
       const b = h.zufall(2, 9), q = h.zufall(2, 12), a = q * b;           // (a/10) : (b/10) = q
       return { frage: P.komma(a / 10) + ' : ' + P.komma(b / 10) + ' = ☐', antwort: q, hinweis: 'Verschiebe bei beiden Zahlen das Komma gleich weit.', erklaerung: a + ' : ' + b + ' = ' + q, weg: { art: 'dezGeteilt', a, b, q, z: 0 } };
