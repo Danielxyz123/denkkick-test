@@ -154,7 +154,7 @@
   }
 
   /* ---------- Klasse 6 ---------- */
-  const komma = x => fmt(String(Math.round(x * 1000) / 1000)).replace('.', ',');
+  const komma = x => fmt(String(Math.round(x * 1000) / 1000)).replace('.', ',').replace('-', '−');
 
   /* Graph einer Zuordnung. o = { xmax, ymax, xs, ys (Schrittweite der Gitterlinien), xname, yname,
        linien: [[[x,y],…], …], punkte: [{ x, y, name }], klein: true (für Antwort-Knöpfe) } */
@@ -234,6 +234,64 @@
     return svg(2 * c, 2 * c, s, 'Kreisdiagramm');
   }
 
+  /* ---------- Geometrie-Grundbegriffe, Winkelmesser, Kreis ---------- */
+
+  /* Linien auf Kästchenpapier (y nach unten). o = { breite, hoehe, linien: [{ a: [x,y], b: [x,y], art: 'strecke'|'strahl'|'gerade', name }],
+       punkte: [{ x, y, name }] }. Strecke: zwei Endpunkte; Strahl: Anfangspunkt bei a, über b hinaus; Gerade: über beide Enden hinaus. */
+  let clipNr = 0;
+  function linien(o) {
+    const k = o.k || 24, rand = 20, B = o.breite * k + 2 * rand, H = o.hoehe * k + 2 * rand, P = (x, y) => [rand + x * k, rand + y * k], clip = 'ck-clip' + (++clipNr);
+    let s = '<clipPath id="' + clip + '"><rect x="' + rand + '" y="' + rand + '" width="' + o.breite * k + '" height="' + o.hoehe * k + '"/></clipPath>';
+    for (let x = 0; x <= o.breite; x++) s += linie(rand + x * k, rand, rand + x * k, rand + o.hoehe * k, 'ck-gitter');
+    for (let y = 0; y <= o.hoehe; y++) s += linie(rand, rand + y * k, rand + o.breite * k, rand + y * k, 'ck-gitter');
+    (o.linien || []).forEach(l => {
+      // Gerade und Strahl laufen bis zum Rand des Gitters (abgeschnitten), eine Strecke endet an ihren Punkten
+      const dx = l.b[0] - l.a[0], dy = l.b[1] - l.a[1], len = Math.sqrt(dx * dx + dy * dy), ex = dx / len * 30, ey = dy / len * 30;
+      const a = l.art === 'gerade' ? [l.a[0] - ex, l.a[1] - ey] : l.a, b = l.art === 'strecke' ? l.b : [l.b[0] + ex, l.b[1] + ey];
+      s += '<g clip-path="url(#' + clip + ')">' + linie(P(a[0], a[1])[0], P(a[0], a[1])[1], P(b[0], b[1])[0], P(b[0], b[1])[1], 'ck-linie') + '</g>';
+      if (l.art !== 'gerade') s += '<circle class="ck-punkt" cx="' + P(l.a[0], l.a[1])[0] + '" cy="' + P(l.a[0], l.a[1])[1] + '" r="4.5"/>';
+      if (l.art === 'strecke') s += '<circle class="ck-punkt" cx="' + P(l.b[0], l.b[1])[0] + '" cy="' + P(l.b[0], l.b[1])[1] + '" r="4.5"/>';
+      if (l.name) { const m = P(l.a[0] + dx * 0.85, l.a[1] + dy * 0.85); s += text(m[0] + 10, m[1] - 8, l.name, 'ck-text marke', 'start'); }
+    });
+    (o.punkte || []).forEach(p => {
+      s += '<circle class="ck-punkt" cx="' + P(p.x, p.y)[0] + '" cy="' + P(p.x, p.y)[1] + '" r="5"/>';
+      if (p.name) s += text(P(p.x, p.y)[0] + 9, P(p.x, p.y)[1] - 8, p.name, 'ck-text marke', 'start');
+    });
+    if (o.legende) s += text(B - 6, H - 5, o.legende, 'ck-text klein', 'end');
+    return svg(B, H, s, 'Linien');
+  }
+
+  /* Winkelmesser (Halbkreis, 0° rechts) mit einem Winkel: Schenkel auf 0° und auf grad (0–180) */
+  function winkelmesser(grad) {
+    const c = 160, cy = 168, R = 140, B = 2 * c, H = cy + 22, pkt = (g, l) => [c + l * Math.cos(g * Math.PI / 180), cy - l * Math.sin(g * Math.PI / 180)];
+    let s = '<path class="ck-messer" d="M' + (c - R) + ' ' + cy + ' A' + R + ' ' + R + ' 0 0 1 ' + (c + R) + ' ' + cy + 'Z"/>';
+    for (let g = 0; g <= 180; g += 5) {
+      const lang = g % 10 === 0, a = pkt(g, R), b = pkt(g, R - (g % 30 === 0 ? 16 : lang ? 11 : 6));
+      s += linie(a[0], a[1], b[0], b[1], 'ck-skala');
+      if (g % 30 === 0) { const t = pkt(g, R - 28); s += text(t[0], t[1] + 4, g, 'ck-text mini'); }
+    }
+    const e = pkt(grad, R + 8), b0 = pkt(0, R + 8), bg = pkt(grad, 30);
+    s += linie(c, cy, b0[0], b0[1], 'ck-linie') + linie(c, cy, e[0], e[1], 'ck-linie');
+    s += '<path class="ck-bogen" d="M' + (c + 30) + ' ' + cy + ' A30 30 0 0 0 ' + r(bg[0]) + ' ' + r(bg[1]) + '"/>';
+    s += '<circle class="ck-punkt" cx="' + c + '" cy="' + cy + '" r="4"/>';
+    return svg(B, H, s, 'Winkelmesser');
+  }
+
+  /* Kreis mit Mittelpunkt M; o = { linie: 'radius'|'durchmesser', wert: '3 cm', teile: n (gleiche Kreisausschnitte) } */
+  function kreisMass(o) {
+    o = o || {};
+    const c = 100, R = 80;
+    let s = '<circle class="ck-kreislinie" cx="' + c + '" cy="' + c + '" r="' + R + '"/>';
+    for (let i = 0; i < (o.teile || 0); i++) { const w = -Math.PI / 2 + i * 2 * Math.PI / o.teile; s += linie(c, c, c + R * Math.cos(w), c + R * Math.sin(w), 'ck-gitter hell'); }
+    if (o.teile) s += '<path class="ck-bogen" d="M' + c + ' ' + (c - 22) + ' A22 22 0 0 1 ' + r(c + 22 * Math.sin(2 * Math.PI / o.teile)) + ' ' + r(c - 22 * Math.cos(2 * Math.PI / o.teile)) + '"/>' +
+      text(c + 38 * Math.sin(Math.PI / o.teile), c - 38 * Math.cos(Math.PI / o.teile) + 5, '?', 'ck-text marke');
+    if (o.linie === 'radius') s += linie(c, c, c + R, c, 'ck-linie');
+    if (o.linie === 'durchmesser') s += linie(c - R, c, c + R, c, 'ck-linie');
+    if (o.wert) s += text(o.linie === 'radius' ? c + R / 2 : c, c - 16, o.wert, 'ck-text marke');
+    s += '<circle class="ck-punkt" cx="' + c + '" cy="' + c + '" r="4"/>' + text(c - 4, c + 20, 'M', 'ck-text klein', 'end');
+    return svg(2 * c, 2 * c, s, 'Kreis');
+  }
+
   window.ZZ = window.ZZ || {};
-  ZZ.plot = { koordinaten, winkel, nebenwinkel, kaestchen, saeulen, zahlenstrahl, bruch, stellentafel, graph, hundert, quader, netz, kreis, fmt, komma };
+  ZZ.plot = { linien, winkelmesser, kreisMass, koordinaten, winkel, nebenwinkel, kaestchen, saeulen, zahlenstrahl, bruch, stellentafel, graph, hundert, quader, netz, kreis, fmt, komma };
 })();

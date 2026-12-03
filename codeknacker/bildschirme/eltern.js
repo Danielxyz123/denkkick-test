@@ -33,17 +33,21 @@
         b.onclick = () => { P.klasse = k; G.speichern(); eltern(); };
         kl.appendChild(b);
       });
+      G.quartalWahl($('#el-quartal'), P.quartal || null, q => { P.quartal = q; G.speichern(); eltern(); });
+      $('#el-quartal-info').textContent = 'Gerade aktiv: ' + G.quartalText(P) + (P.quartal ? ' (fest eingestellt)' : ' (nach Datum: Aug–Okt 1., Nov–Jan 2., Feb–Apr 3., Mai–Jul 4.)') + '.';
+      const automatisch = m => ZZ.modulAktiv(Object.assign({}, P, { modulWahl: {} }), m);
       const tb = $('#el-themen'); tb.innerHTML = '';
       G.SEKTOREN.forEach(s => {
         const mods = ZZ.module.filter(m => s.bereiche.indexOf(m.bereich) >= 0);
         tb.insertAdjacentHTML('beforeend', '<tr class="gruppe"><th colspan="3">' + esc(s.name) + '</th></tr>');
         mods.forEach(m => {
-          const an = ZZ.modulAktiv(P, m), st = P.stand[m.id];
-          const tr = el('tr', '', '<td>' + esc(m.titel) + (m.optional && m.klassen.indexOf(P.klasse) < 0 ? ' <small>(optional)</small>' : '') + '<br><small>' + esc(m.beschreibung) + '</small></td>' +
+          const an = ZZ.modulAktiv(P, m), st = P.stand[m.id], ab = ZZ.abQuartal(m, P.klasse);
+          const zusatz = m.klassen.indexOf(P.klasse) < 0 ? (m.optional ? ' <small>(optional)</small>' : ' <small>(Klasse ' + m.klassen.join('/') + ')</small>') : ab > ZZ.quartal(P) ? ' <small>(ab ' + ab + '. Quartal)</small>' : '';
+          const tr = el('tr', '', '<td>' + esc(m.titel) + zusatz + '<br><small>' + esc(m.beschreibung) + '</small></td>' +
             '<td class="zahl">' + (st ? 'Stufe ' + st.stufe + ' / ' + ZZ.maxStufe(m, P) + '<br><small>' + st.richtig + ' ✓ · ' + st.falsch + ' ✗</small>' : '–') + '</td>' +
             '<td><label class="schalter"><input type="checkbox"' + (an ? ' checked' : '') + '><span></span></label></td>');
           tr.querySelector('input').onchange = e => {
-            const auto = m.klassen.indexOf(P.klasse) >= 0;
+            const auto = automatisch(m);
             if (e.target.checked === auto) delete P.modulWahl[m.id]; else P.modulWahl[m.id] = e.target.checked;
             G.speichern();
           };

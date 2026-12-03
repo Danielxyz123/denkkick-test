@@ -14,7 +14,7 @@
     const agenten = Z.D.profile.filter(G.istAgent), andere = Z.D.profile.filter(p => !G.istAgent(p));
     agenten.forEach(p => {
       const r = G.rang(p);
-      const b = el('button', 'agentenkarte', G.emblem(p) + '<span class="a-name">' + esc(p.name) + '</span><span class="a-info">' + esc(r.name) + ' · Klasse ' + p.klasse + '</span>');
+      const b = el('button', 'agentenkarte', G.emblem(p) + '<span class="a-name">' + esc(p.name) + '</span><span class="a-info">' + esc(r.name) + ' · Klasse ' + p.klasse + ' · ' + G.quartalText(p) + '</span>');
       b.onclick = () => waehlen(p);
       liste.appendChild(b);
     });
@@ -31,7 +31,7 @@
   /* ---------- Neuer Agent / Agent bearbeiten ---------- */
   function erstellen(profil) {
     G.zeige('s-erstellen');
-    let klasse = profil ? profil.klasse : 5, farbe = profil ? profil.ck.farbe : 'cyan';
+    let klasse = profil ? profil.klasse : 5, farbe = profil ? profil.ck.farbe : 'cyan', quartal = profil ? (profil.quartal || null) : null;
     $('#e-titel').textContent = profil ? 'Agent bearbeiten' : 'Neuer Agent';
     const name = $('#e-name'); name.value = profil ? profil.name : '';
     const vorschau = () => { $('#e-emblem').innerHTML = G.emblem({ name: name.value || '?', ck: { farbe } }, true); };
@@ -42,6 +42,8 @@
       b.onclick = () => { klasse = k; kl.querySelectorAll('.wahl').forEach(x => x.classList.toggle('an', x === b)); };
       kl.appendChild(b);
     });
+    const quartale = () => G.quartalWahl($('#e-quartal'), quartal, q => { quartal = q; quartale(); });
+    quartale();
     const fa = $('#e-farbe'); fa.innerHTML = '';
     Object.keys(G.FARBEN).forEach(f => {
       const b = el('button', 'farbwahl' + (f === farbe ? ' an' : ''), ''); b.style.setProperty('--f', G.FARBEN[f]); b.setAttribute('aria-label', 'Farbe ' + f);
@@ -52,8 +54,8 @@
     $('#e-ok').onclick = () => {
       const n = name.value.trim().slice(0, 16);
       if (!n) { name.focus(); name.classList.add('fehlt'); return; }
-      if (profil) { profil.name = n; profil.klasse = klasse; profil.ck.farbe = farbe; Z.P = profil; }
-      else { Z.P = G.neuesProfil(n, klasse, farbe); Z.D.profile.push(Z.P); }
+      if (profil) { profil.name = n; profil.klasse = klasse; profil.quartal = quartal; profil.ck.farbe = farbe; Z.P = profil; }
+      else { Z.P = G.neuesProfil(n, klasse, farbe); Z.P.quartal = quartal; Z.D.profile.push(Z.P); }
       Z.D.aktiv = Z.P.id; G.speichern(); karte();
     };
     $('#e-zurueck').onclick = () => profil ? karte() : profilWahl();

@@ -21,15 +21,15 @@
      Neuer Sektor: Eintrag hier (bereiche = Engine-Bereiche, farbe = CSS-Klasse). Die Zentrale zeigt nur
      Sektoren, in denen für das Kind Themen aktiv sind (z. B. Signal-Labor erst ab Klasse 6). */
   const SEKTOREN = [
-    { id: 'zahlen', name: 'Zahlen-Tresor', text: 'Große Zahlen, Rechengesetze, Teilbarkeit', bereiche: ['zahlen'], farbe: 'cyan',
+    { id: 'zahlen', name: 'Zahlen-Tresor', text: 'Große Zahlen, Rechnen, Potenzen, Terme, Teilbarkeit', bereiche: ['zahlen'], farbe: 'cyan',
       icon: '<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="5"/><path d="M24 9v5M24 34v5M9 24h5M34 24h5"/>' },
     { id: 'groessen', name: 'Mess-Labor', text: 'Einheiten, Zeit, Geld, Maßstab', bereiche: ['groessen'], farbe: 'gelb',
       icon: '<path d="M8 34l26-26 6 6-26 26z"/><path d="M14 28l3 3M19 23l3 3M24 18l3 3M29 13l3 3"/>' },
-    { id: 'raum', name: 'Geo-Radar', text: 'Koordinaten, Winkel, Flächen', bereiche: ['raum'], farbe: 'gruen',
+    { id: 'raum', name: 'Geo-Radar', text: 'Linien, Vierecke, Winkel, Flächen, Körper', bereiche: ['raum'], farbe: 'gruen',
       icon: '<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><path d="M24 24l11-11"/><circle cx="30" cy="30" r="2"/>' },
     { id: 'signal', name: 'Signal-Labor', text: 'Zuordnungen, Tabellen, Graphen', bereiche: ['muster'], farbe: 'lila',
       icon: '<path d="M6 40L18 26l8 6 16-22"/><path d="M6 8v32h36"/><circle cx="18" cy="26" r="2"/><circle cx="26" cy="32" r="2"/>' },
-    { id: 'daten', name: 'Daten-Archiv', text: 'Diagramme, Häufigkeiten, Mittelwert', bereiche: ['daten'], farbe: 'pink',
+    { id: 'daten', name: 'Daten-Archiv', text: 'Diagramme, Mittelwert, Wahrscheinlichkeit', bereiche: ['daten'], farbe: 'pink',
       icon: '<path d="M10 38V22M19 38V12M28 38V26M37 38V17"/><path d="M6 38h36"/>' }
   ];
   const RAENGE = [
@@ -84,6 +84,17 @@
       '<text x="20" y="26" text-anchor="middle" fill="' + f + '" font-size="16" font-weight="700" font-family="ui-monospace,Menlo,Consolas,monospace">' + esc((p.name || '?').charAt(0).toUpperCase()) + '</text></svg>';
   }
 
+  /* Quartalswahl (Agent anlegen, Elternbereich): null = automatisch nach Datum */
+  function quartalWahl(box, wert, wenn) {
+    box.innerHTML = '';
+    [null, 1, 2, 3, 4].forEach(q => {
+      const b = el('button', 'wahl' + (q === wert ? ' an' : ''), q ? q + '. Quartal' : 'Automatisch (jetzt ' + ZZ.quartalNachDatum() + '.)');
+      b.onclick = () => wenn(q);
+      box.appendChild(b);
+    });
+  }
+  const quartalText = p => ZZ.quartal(p) + '. Quartal';
+
   /* ---------- Speichern (sicherung.js und konto.js hängen sich hier ein) ---------- */
   let gewarnt = false;
   G.speichern = function () {
@@ -106,7 +117,7 @@
   const heute = () => new Date().toISOString().slice(0, 10);
   Object.assign(G, {
     KLASSEN, SEKTOREN, RAENGE, FARBEN, MISSION, $, el, esc, zeige, overlay, schliesseOverlay, sprechToast, vorlesen, emblem,
-    rang, sektorStand, sektorModule, sicherheitsstufe, neuesProfil, istAgent, heute,
+    quartalWahl, quartalText, rang, sektorStand, sektorModule, sicherheitsstufe, neuesProfil, istAgent, heute,
     migriere: p => ZZ.schema.aktualisieren(p),
     spielzeiten: { regelFuer }
   });

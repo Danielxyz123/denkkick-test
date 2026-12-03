@@ -8,8 +8,8 @@
 
   /* ---------------- Geo-Radar ---------------- */
   ZZ.modul({
-    id: 'ck-symmetrie', titel: 'Spiegeln und Symmetrie', klassen: [6], bereich: 'raum', thema: 'Symmetrie', stufen: 3,
-    beschreibung: '1: an senkrechter Achse spiegeln · 2: an waagerechter Achse · 3: Punktspiegelung',
+    id: 'ck-symmetrie', titel: 'Spiegeln und Symmetrie', klassen: [5, 6], stufenFuer: { 5: 2 }, bereich: 'raum', thema: 'Symmetrie', stufen: 3,
+    beschreibung: '1: an senkrechter Achse spiegeln · 2: an waagerechter Achse · 3: Punktspiegelung (ab Klasse 6)',
     erzeuge(stufe, { h }) {
       if (stufe < 3) {
         const senk = stufe === 1, a = h.zufall(3, 7), d = h.zufall(1, Math.min(a, 10 - a)), seite = h.wahl([-1, 1]), q = h.zufall(1, 9);
@@ -46,7 +46,7 @@
   }
 
   ZZ.modul({
-    id: 'ck-koerper', titel: 'Quader und Würfel', klassen: [6], bereich: 'raum', thema: 'Körper', stufen: 3,
+    id: 'ck-koerper', titel: 'Quader und Würfel', klassen: [5, 6], bereich: 'raum', thema: 'Körper', stufen: 3,
     beschreibung: '1: Würfel im Quader zählen (Volumen) · 2: Volumen und Oberfläche · 3: Würfelnetze',
     erzeuge(stufe, { h }) {
       if (stufe === 3) return netzAufgabe(h);
@@ -57,6 +57,26 @@
       if (ober) return { frage: 'Wie groß ist die <b>Oberfläche</b> des Quaders?', einheit: 'cm²', antwort: 2 * (a * b + a * c + b * c), bild: P.quader(a, b, c, m),
         erklaerung: '2 · (' + a * b + ' + ' + a * c + ' + ' + b * c + ') = ' + 2 * (a * b + a * c + b * c) + ' cm²', weg: { art: 'oberflaeche', a, b, c } };
       return { frage: 'Wie groß ist das <b>Volumen</b> des Quaders?', einheit: 'cm³', antwort: a * b * c, bild: P.quader(a, b, c, m), erklaerung: a + ' · ' + b + ' · ' + c + ' = ' + a * b * c + ' cm³', weg: { art: 'volumen', a, b, c, e: 'cm³' } };
+    }
+  });
+  /* ---------------- Kreis und Winkel messen ---------------- */
+  ZZ.modul({
+    id: 'ck-kreis', titel: 'Kreis und Winkel messen', klassen: [6], bereich: 'raum', thema: 'Kreis', stufen: 3,
+    beschreibung: '1: Radius und Durchmesser · 2: Winkel am Winkelmesser ablesen · 3: Kreis in gleiche Teile teilen',
+    erzeuge(stufe, { h }) {
+      if (stufe === 1) {
+        const r = h.zufall(2, 9), zuD = h.zufall(0, 1);
+        return { frage: zuD ? 'Der Radius ist ' + r + ' cm. Wie groß ist der <b>Durchmesser</b>?' : 'Der Durchmesser ist ' + 2 * r + ' cm. Wie groß ist der <b>Radius</b>?', einheit: 'cm', antwort: zuD ? 2 * r : r,
+          bild: P.kreisMass({ linie: zuD ? 'radius' : 'durchmesser', wert: zuD ? 'r = ' + r + ' cm' : 'd = ' + 2 * r + ' cm' }), erklaerung: 'Der Durchmesser ist doppelt so lang wie der Radius.', weg: { art: 'kreisRD', r, zuD: zuD ? 1 : 0 } };
+      }
+      if (stufe === 2) {
+        const g = h.zufall(2, 34) * 5;
+        return { frage: 'Wie groß ist der Winkel?', einheit: '°', antwort: g, bild: P.winkelmesser(g), hinweis: 'Lies auf der Skala ab, die beim unteren Schenkel mit 0 beginnt.',
+          erklaerung: 'Der zweite Schenkel zeigt auf ' + g + '°.', weg: { art: 'messen', g } };
+      }
+      const n = h.wahl([3, 4, 5, 6, 8, 9, 10, 12]);
+      return { frage: 'Der Kreis ist in ' + n + ' gleich große Teile geteilt. Wie groß ist der Winkel eines Teils?', einheit: '°', antwort: 360 / n, bild: P.kreisMass({ teile: n }),
+        erklaerung: '360° : ' + n + ' = ' + 360 / n + '°', weg: { art: 'kreisTeile', n } };
     }
   });
 })();

@@ -97,4 +97,38 @@
     mittelwert: w => ['Mittelwert = Summe aller Werte : Anzahl der Werte.', w.werte + ' = ' + w.sum, w.sum + ' : ' + w.n + ' = ' + w.sum / w.n]
   };
   Object.keys(ARTEN).forEach(k => L.art(k, ARTEN[k]));
+  /* ---------- Ergänzung Lehrplan: Potenzen, Terme, Zahlensysteme, Grundbegriffe, Vierecke ---------- */
+  const kette = (b, e) => Array(e).fill(b).join(' · ');
+  const UM = { '+': '−', '−': '+', '·': ':', ':': '·' }, OPNAME = { '+': 'plus', '−': 'minus', '·': 'mal', ':': 'geteilt' };
+  const VIERECK = {
+    Quadrat: 'Quadrat: vier gleich lange Seiten und vier rechte Winkel.', Rechteck: 'Rechteck: vier rechte Winkel, gegenüberliegende Seiten gleich lang.',
+    Raute: 'Raute: vier gleich lange Seiten, gegenüberliegende Seiten parallel, meist keine rechten Winkel.',
+    Parallelogramm: 'Parallelogramm: zwei Paare paralleler Seiten, gegenüberliegende Seiten gleich lang.', Trapez: 'Trapez: (mindestens) ein Paar paralleler Seiten.'
+  };
+  const ACHSE = { Quadrat: 'Quadrat: zwei Achsen durch die Seitenmitten und zwei durch die Ecken.', Rechteck: 'Rechteck: zwei Achsen durch die Seitenmitten (nicht durch die Ecken).',
+    Raute: 'Raute: zwei Achsen durch die Ecken (die Diagonalen).', Parallelogramm: 'Parallelogramm: keine Achse – es ist nur punktsymmetrisch.', Trapez: 'Gleichschenkliges Trapez: eine Achse durch die Mitten der parallelen Seiten.' };
+  const NEU = {
+    potenz: w => [w.b + ' hoch ' + w.e + ' heißt: ' + w.e + '-mal die ' + w.b + ' malnehmen.', kette(w.b, w.e) + ' = ' + fmt(Math.pow(w.b, w.e))],
+    basis: w => ['Gesucht ist die Zahl, die mal sich selbst ' + w.n * w.n + ' ergibt.', w.n + ' · ' + w.n + ' = ' + w.n * w.n, 'Also ist die Zahl ' + w.n + '.'],
+    exponent: w => ['Nimm ' + w.b + ' so oft mal, bis ' + fmt(Math.pow(w.b, w.e)) + ' herauskommt.', kette(w.b, w.e) + ' = ' + fmt(Math.pow(w.b, w.e)), 'Das sind ' + w.e + ' Faktoren, also ist der Exponent ' + w.e + '.'],
+    potenzTerm: w => ['Reihenfolge: erst die Potenz, dann Punkt-, dann Strichrechnung.', w.b + ' · ' + w.b + ' = ' + w.b * w.b, w.b * w.b + ' · ' + w.c + ' = ' + w.b * w.b * w.c, w.a + ' + ' + w.b * w.b * w.c + ' = ' + (w.a + w.b * w.b * w.c)],
+    termText: w => ['Summe heißt plus, Differenz minus, Produkt mal, Quotient geteilt.', 'Was zuerst gerechnet werden soll, steht in Klammern – außer Punkt vor Strich regelt es schon.', 'Passender Term: ' + w.t],
+    gleichung: w => ['Rechne rückwärts: Die Umkehrung von ' + OPNAME[w.op] + ' ist ' + OPNAME[UM[w.op]] + '.', w.c + ' ' + UM[w.op] + ' ' + w.a + ' = ' + w.x, 'Probe: ' + w.x + ' ' + w.op + ' ' + w.a + ' = ' + w.c],
+    gleichung2: w => ['Rückwärts rechnen: erst „+ ' + w.b + '“ rückgängig machen, dann „· ' + w.a + '“.', w.c + ' − ' + w.b + ' = ' + (w.c - w.b), (w.c - w.b) + ' : ' + w.a + ' = ' + w.x, 'Probe: ' + w.a + ' · ' + w.x + ' + ' + w.b + ' = ' + w.c],
+    roemisch: w => {
+      const bs = ZZ.ckRoemisch.bausteine(w.n), r = ZZ.ckRoemisch.roemisch(w.n);
+      return ['Steht ein kleineres Zeichen vor einem größeren (IV, IX, XL, XC, CD, CM), wird es abgezogen.', 'Bausteine von links: ' + bs.map(b => b[1] + ' = ' + b[0]).join(', ') + '.',
+        bs.length > 1 ? bs.map(b => b[0]).join(' + ') + ' = ' + w.n : 'Nur ein Baustein: ' + w.n, 'Also: ' + r + ' bedeutet ' + w.n + '.'];
+    },
+    zweier: w => {
+      const bits = w.n.toString(2).split(''), werte = bits.map((b, i) => b === '1' ? Math.pow(2, bits.length - 1 - i) : 0).filter(Boolean);
+      return ['Stellenwerte im Zweiersystem von rechts: 1, 2, 4, 8, 16.', 'Wo eine 1 steht, zählt der Stellenwert: ' + werte.join(', ') + '.', werte.length > 1 ? werte.join(' + ') + ' = ' + w.n : 'Ergebnis: ' + w.n];
+    },
+    linienart: w => ['Eine Strecke hat zwei Endpunkte.', 'Ein Strahl hat einen Anfangspunkt und geht in eine Richtung unendlich weiter.', 'Eine Gerade hat weder Anfang noch Ende.', 'Hier: ' + w.l + '.'],
+    lage: w => ['Parallel: überall gleicher Abstand, sie schneiden sich nie.', 'Senkrecht: Sie schneiden sich im rechten Winkel – prüfe mit dem Geodreieck.', 'Hier: ' + w.l + '.'],
+    abstand: w => ['Der Abstand ist der kürzeste Weg von P zur Geraden – er steht senkrecht auf g.', 'Zähle die Kästchen: ' + Math.max(w.p, w.g) + ' − ' + Math.min(w.p, w.g) + ' = ' + Math.abs(w.p - w.g), 'Also ' + Math.abs(w.p - w.g) + ' cm.'],
+    viereck: w => ['Prüfe: Sind alle Seiten gleich lang? Gibt es rechte Winkel? Wie viele Paare paralleler Seiten?', VIERECK[w.n]],
+    achsen: w => ['Eine Symmetrieachse teilt die Figur in zwei Hälften, die beim Falten genau aufeinanderpassen.', ACHSE[w.n], 'Also ' + w.z + ' Symmetrieachse' + (w.z === 1 ? '' : 'n') + '.']
+  };
+  Object.keys(NEU).forEach(k => L.art(k, NEU[k]));
 })();

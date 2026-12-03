@@ -13,7 +13,8 @@ Läuft vorerst nur auf **test.denkkick.de/codeknacker/** (Workflow: `CODEKNACKER
 | `bildschirme/` | `zentrale.js` (Agentenwahl, neuer Agent, Zentrale), `mission.js` (Tresor), `eltern.js` (Elternbereich) |
 | `module/_hilfen.js` | gemeinsame Hilfen für Module (`ZZ.ckHilfen`: ggT, kürzen, Bruch-HTML, Wertetabelle, `antwortKomma`) |
 | `module/k5-*.js`, `module/k6-*.js` | Aufgaben je Klasse und Sektor (`ck-…`). Brüche (Klasse 6) für Klasse 5 optional |
-| `grafik/plot.js` | Visualisierung als SVG (`ZZ.plot`): Koordinatensystem (+ Spiegelachse), Winkel, Nebenwinkel, Kästchenpapier, Säulen- und Kreisdiagramm/Glücksrad, Zahlenstrahl (auch Dezimal), Brüche, Stellentafel, **Graphen von Zuordnungen**, Hunderterfeld, Quader, Würfelnetze |
+| `grafik/plot.js` | Visualisierung als SVG (`ZZ.plot`): Koordinatensystem (+ Spiegelachse), Winkel, Nebenwinkel, Kästchenpapier, Säulen- und Kreisdiagramm/Glücksrad, Zahlenstrahl (auch Dezimal), Brüche, Stellentafel, **Graphen von Zuordnungen**, Hunderterfeld, Quader, Würfelnetze, Strecke/Strahl/Gerade, Winkelmesser, Kreis mit Radius |
+| `daten/lehrplan.js` | **Quartale:** ab welchem Quartal ein Thema je Klasse dran ist (gleiches Format wie Zahlenzauber, ausgewertet von `kern/engine.js`) |
 | `daten/loesungswege-k5.js`, `-k6.js` | Lösungswege (Plus) für den fachneutralen Kern `kern/loesungswege.js` |
 | `css/codeknacker.css` | Neon-/Terminal-Design, keine externen Schriften |
 
@@ -29,14 +30,26 @@ Läuft vorerst nur auf **test.denkkick.de/codeknacker/** (Workflow: `CODEKNACKER
 
 Zahlen-Tresor (`zahlen`), Mess-Labor (`groessen`), Geo-Radar (`raum`), Signal-Labor (`muster`: Zuordnungen, Graphen – ab Klasse 6), Daten-Archiv (`daten`). Definiert in `kern/spiel.js` (`SEKTOREN`). Die Zentrale zeigt nur Sektoren mit aktiven Themen für das Kind.
 
+## Themen und Quartale
+
+Quartal automatisch nach Datum (Aug–Okt 1., Nov–Jan 2., Feb–Apr 3., Mai–Jul 4.) oder fest (Agent bearbeiten / Elternbereich). Neue Themen der eigenen Klasse starten auf Stufe 1, die höchste Stufe wächst mit der Zeit seit dem Start.
+
+| Quartal | Klasse 5 | Klasse 6 |
+|---|---|---|
+| 1. | große Zahlen, Runden, römische Zahlen/Zweiersystem, Strichlisten, Diagramme, Strecke/Gerade/parallel/senkrecht, Koordinaten | große Zahlen, ggT/kgV/Primfaktoren, Brüche erkennen und vergleichen, Größen, Diagramme, Symmetrie |
+| 2. | Kopfrechnen, Rechengesetze, Potenzen, schriftlich rechnen, Größen, Achsensymmetrie | Bruchrechnen, Dezimalzahlen, Kreis und Winkel messen |
+| 3. | Terme und Gleichungen, Vierecke, Sachrechnen, Fläche und Umfang, Teilbarkeit | Dezimalzahlen mal/geteilt, Zuordnungen, negative Zahlen, Quader und Würfel, Sachrechnen |
+| 4. | Winkel, Quader und Würfelnetze | Prozent, Graphen, Mittelwert und Median, Wahrscheinlichkeit |
+
 ## Neues Modul
 
 1. In die passende Datei `module/k<Klasse>-<Sektor>.js` (oder neue Datei + Eintrag in `index.html`).
 2. Aufbau wie `modules/_vorlage.js`, Kennung mit `ck-`, Klassen z. B. `[6]` oder `[5, 6]`, Bilder über `ZZ.plot`, Hilfen über `ZZ.ckHilfen`.
 3. Antworten ohne Tausender-Abstand (`antwortKomma`), Anzeige mit `ZZ.plot.fmt`/`komma`.
-4. Lösungsweg: `weg: { art, … }` und die Art in `daten/loesungswege-k<Klasse>.js` anmelden. Rechenschritte als „x op y = z“ mit ganzen Zahlen.
-5. `tests/codeknacker.test.js` prüft automatisch alle Module (gültige Aufgaben, Auswahl enthält die Antwort, Sektoren je Klasse) und rechnet jeden Lösungsweg nach.
+4. Lösungsweg: `weg: { art, … }` (nur Zahlen und Texte – Listen als Text „4 7 9“) und die Art in `daten/loesungswege-k<Klasse>.js` anmelden. Rechenschritte als „x op y = z“ mit ganzen Zahlen.
+5. Startquartal in `daten/lehrplan.js` eintragen (fehlt der Eintrag: ab 1. Quartal).
+6. `tests/codeknacker.test.js` prüft automatisch alle Module (gültige Aufgaben, Auswahl enthält die Antwort, Sektoren je Klasse) und rechnet jeden Lösungsweg nach.
 
 ## Noch offen
 
-Plus-Lernzeiten (Sperre) im Codeknacker, Codeknacker-Module im Elternportal, Offline-App (Service Worker), weitere Themen (negative Zahlen, Potenzen, Terme, Kreis, Prozent vertieft), interaktive Grafiken (Punkte selbst setzen), Boss-Tresor.
+Plus-Lernzeiten (Sperre) im Codeknacker, Codeknacker-Module im Elternportal, Offline-App (Service Worker), interaktive Grafiken (Punkte selbst setzen), Boss-Tresor.

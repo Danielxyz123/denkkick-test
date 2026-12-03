@@ -31,4 +31,45 @@
         erklaerung: k + ' von ' + n + ' Feldern sind pink: ' + k + '/' + n + (richtig !== k + '/' + n ? ' = ' + richtig : ''), weg: { art: 'wahrscheinlichkeit', k, n } };
     }
   });
+  /* ---------------- Mittelwert, Median, Spannweite ---------------- */
+  const LISTEN = [['Sprungweiten (dm)', 'dm'], ['Tore pro Spiel', ''], ['Punkte im Test', ''], ['Minuten Lesezeit', 'min']];
+  /* k Werte mit ganzzahligem Mittelwert m (Abweichungen gleichen sich aus) */
+  function mitMittel(h, k, m) {
+    const w = []; let rest = 0;
+    for (let i = 0; i < k - 1; i++) { const d = h.zufall(-4, 4); w.push(m + d); rest -= d; }
+    w.push(m + rest);
+    return w.some(x => x < 1) ? mitMittel(h, k, m) : h.mische(w);
+  }
+  ZZ.modul({
+    id: 'ck-mittelwert', titel: 'Mittelwert und Median', klassen: [6], bereich: 'daten', thema: 'Kennwerte', stufen: 3,
+    beschreibung: '1: Mittelwert (Durchschnitt) · 2: Median (Zentralwert) · 3: Spannweite, Median bei gerader Anzahl, Mittelwert aus dem Diagramm',
+    erzeuge(stufe, { h }) {
+      const [was, e] = h.wahl(LISTEN), ein = e ? ' ' + e : '';
+      if (stufe === 1) {
+        const k = h.zufall(3, 5), w = mitMittel(h, k, h.zufall(5, 20)), m = w.reduce((a, b) => a + b, 0) / k;
+        return { frage: was + ': ' + w.join(', ') + '. Wie groß ist der <b>Mittelwert</b>?', einheit: e || undefined, antwort: m, erklaerung: 'Alles addieren und durch ' + k + ' teilen: ' + m + ein, weg: { art: 'mittel', w: w.join(' ') } };
+      }
+      if (stufe === 2) {
+        const k = h.wahl([5, 7]), w = []; while (w.length < k) w.push(h.zufall(2, 30));
+        const s = w.slice().sort((a, b) => a - b), med = s[(k - 1) / 2];
+        return { frage: was + ': ' + w.join(', ') + '. Wie groß ist der <b>Median</b>?', einheit: e || undefined, antwort: med, hinweis: 'Ordne die Werte der Größe nach.', erklaerung: 'Sortiert: ' + s.join(', ') + ' – in der Mitte steht ' + med + '.', weg: { art: 'median', w: w.join(' ') } };
+      }
+      const t = h.zufall(0, 2);
+      if (t === 0) {
+        const w = []; while (w.length < 6) w.push(h.zufall(3, 40));
+        const sp = Math.max.apply(null, w) - Math.min.apply(null, w);
+        return { frage: was + ': ' + w.join(', ') + '. Wie groß ist die <b>Spannweite</b>?', einheit: e || undefined, antwort: sp, erklaerung: 'Größter minus kleinster Wert: ' + sp + ein, weg: { art: 'spannweite', max: Math.max.apply(null, w), min: Math.min.apply(null, w) } };
+      }
+      if (t === 1) {
+        const w = []; while (w.length < 6) w.push(h.zufall(2, 30));
+        const s = w.slice().sort((a, b) => a - b);
+        if ((s[2] + s[3]) % 2) return this.erzeuge(stufe, { h });
+        return { frage: was + ': ' + w.join(', ') + '. Wie groß ist der <b>Median</b>?', einheit: e || undefined, antwort: (s[2] + s[3]) / 2, hinweis: 'Bei gerader Anzahl: Mitte zwischen den beiden mittleren Werten.',
+          erklaerung: 'Sortiert: ' + s.join(', ') + '; (' + s[2] + ' + ' + s[3] + ') : 2 = ' + (s[2] + s[3]) / 2, weg: { art: 'median', w: w.join(' ') } };
+      }
+      const tage = ['Mo', 'Di', 'Mi', 'Do', 'Fr'], k = h.zufall(4, 5), w = mitMittel(h, k, h.zufall(5, 8)).map(v => 2 * v), m = w.reduce((a, b) => a + b, 0) / k;   // gerade Werte: genau ablesbar im 2er-Raster
+      return { frage: 'Wie viele Minuten wurde im Durchschnitt pro Tag gelesen?', einheit: 'min', antwort: m, bild: P.saeulen(w.map((v, i) => ({ name: tage[i], wert: v })), { schritt: 2, einheit: 'min' }),
+        erklaerung: 'Werte ablesen, addieren, durch ' + k + ' teilen: ' + m + ' min', weg: { art: 'mittel', w: w.join(' ') } };
+    }
+  });
 })();

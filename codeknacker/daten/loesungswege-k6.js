@@ -74,4 +74,51 @@
       kurz(w.k, w.n) === w.k + '/' + w.n ? 'Kürzen geht nicht.' : 'Gekürzt: ' + kurz(w.k, w.n)]
   };
   Object.keys(ARTEN).forEach(k => L.art(k, ARTEN[k]));
+  /* ---------- Ergänzung Lehrplan: ggT/kgV, Dezimalzahlen, negative Zahlen, Kreis, Mittelwert ---------- */
+  const minus = n => n < 0 ? '−' + -n : String(n);
+  const liste = t => t.split(' ').map(Number);              // Werte kommen als Text „4 7 9“ (aufgabe.weg erlaubt nur Zahlen und Texte)
+  const teiler = n => { const t = []; for (let i = 1; i <= n; i++) if (n % i === 0) t.push(i); return t; };
+  const NEU = {
+    ggt: w => {
+      const ta = teiler(w.a), tb = teiler(w.b), gem = ta.filter(t => tb.indexOf(t) >= 0);
+      return ['Teiler von ' + w.a + ': ' + ta.join(', '), 'Teiler von ' + w.b + ': ' + tb.join(', '), 'Gemeinsame Teiler: ' + gem.join(', ') + ' – der größte ist ' + gem[gem.length - 1] + '.'];
+    },
+    kgv: w => {
+      const g = Math.max(w.a, w.b), k = Math.min(w.a, w.b), v = [];
+      for (let i = g; ; i += g) { v.push(i); if (i % k === 0) break; }
+      const e = v[v.length - 1];
+      return ['Gehe die Vielfachen der größeren Zahl durch: ' + v.join(', '), 'Das erste, das auch durch ' + k + ' teilbar ist: ' + e, e + ' : ' + k + ' = ' + e / k];
+    },
+    primfaktoren: w => {
+      const s = []; let n = w.n; const f = [];
+      for (let p = 2; n > 1;) { if (n % p === 0) { s.push(n + ' : ' + p + ' = ' + n / p); f.push(p); n /= p; } else p++; }
+      return ['Teile immer durch die kleinste Primzahl, die passt.'].concat(s, ['Also: ' + f.join(' · ') + ' = ' + w.n]);
+    },
+    dezRunden: w => {
+      const xi = Math.round(w.x * 1000), z = w.auf === 10 ? Math.floor(xi / 10) % 10 : xi % 10, e = Math.round(xi / (1000 / w.auf)) / w.auf;
+      return ['Gerundet wird auf ' + (w.auf === 10 ? 'Zehntel' : 'Hundertstel') + '. Schau auf die Stelle rechts daneben: ' + z + '.', z >= 5 ? 'Bei 5 bis 9 wird aufgerundet.' : 'Bei 0 bis 4 wird abgerundet.', 'Ergebnis: ' + komma(e)];
+    },
+    dezMal: w => ['Rechne erst ohne Komma.', w.a + ' · ' + w.b + ' = ' + w.a * w.b, 'Die Faktoren haben zusammen ' + w.stellen + ' Nachkommastelle' + (w.stellen > 1 ? 'n' : '') + ': ' + komma(w.a * w.b / Math.pow(10, w.stellen))],
+    dezGeteilt: w => w.z ? ['Rechne in Zehnteln: ' + komma(w.a / 10) + ' sind ' + w.a + ' Zehntel.', w.a + ' : ' + w.b + ' = ' + w.q, w.q + ' Zehntel sind ' + komma(w.q / 10) + '.']
+      : ['Verschiebe bei beiden Zahlen das Komma um eine Stelle nach rechts – das Ergebnis bleibt gleich.', 'Aus ' + komma(w.a / 10) + ' und ' + komma(w.b / 10) + ' werden ' + w.a + ' und ' + w.b + '.', w.a + ' : ' + w.b + ' = ' + w.q],
+    negStrahl: w => ['Rechts von 0 liegen die positiven, links die negativen Zahlen.', 'Der Pfeil steht ' + Math.abs(w.v) + ' Schritte ' + (w.v < 0 ? 'links' : 'rechts') + ' von 0.', 'Also: ' + minus(w.v)],
+    negVergleich: w => ['Je weiter links eine Zahl am Zahlenstrahl liegt, desto kleiner ist sie.', 'Darum ist zum Beispiel −10 kleiner als −2.', minus(w.a) + (w.a < w.b ? ' < ' : ' > ') + minus(w.b)],
+    temperatur: w => {
+      const d = Math.abs(w.bis - w.von), ueber = w.von * w.bis < 0;
+      const s = ueber ? ['Von ' + minus(w.von) + ' bis 0 sind es ' + Math.abs(w.von) + ' Grad, von 0 bis ' + minus(w.bis) + ' noch ' + Math.abs(w.bis) + ' Grad.', Math.abs(w.von) + ' + ' + Math.abs(w.bis) + ' = ' + d]
+        : [Math.max(Math.abs(w.von), Math.abs(w.bis)) + ' − ' + Math.min(Math.abs(w.von), Math.abs(w.bis)) + ' = ' + d];
+      return ['Stell dir ein Thermometer vor: wärmer = nach oben, kälter = nach unten.'].concat(s, ['Von ' + minus(w.von) + ' °C nach ' + minus(w.bis) + ' °C sind es ' + d + ' Grad.']);
+    },
+    kreisRD: w => ['Der Durchmesser geht durch den Mittelpunkt und ist doppelt so lang wie der Radius.', w.zuD ? '2 · ' + w.r + ' = ' + 2 * w.r : 2 * w.r + ' : 2 = ' + w.r],
+    messen: w => ['Lege den Mittelpunkt des Winkelmessers auf den Scheitel.', 'Ein Schenkel liegt auf 0°. Lies am anderen Schenkel ab: ' + w.g + '°.'],
+    kreisTeile: w => ['Ein voller Kreis hat 360°.', '360 : ' + w.n + ' = ' + 360 / w.n],
+    mittel: w => { const v = liste(w.w), s = v.reduce((a, b) => a + b, 0); return ['Mittelwert = Summe aller Werte : Anzahl der Werte.', v.join(' + ') + ' = ' + s, s + ' : ' + v.length + ' = ' + s / v.length]; },
+    median: w => {
+      const s = liste(w.w).sort((a, b) => a - b), k = s.length;
+      if (k % 2) return ['Ordne die Werte: ' + s.join(', '), 'Der Median steht genau in der Mitte (' + (k + 1) / 2 + '. Wert): ' + s[(k - 1) / 2]];
+      const a = s[k / 2 - 1], b = s[k / 2];
+      return ['Ordne die Werte: ' + s.join(', '), 'Bei gerader Anzahl gibt es zwei mittlere Werte: ' + a + ' und ' + b + '.', a + ' + ' + b + ' = ' + (a + b), (a + b) + ' : 2 = ' + (a + b) / 2];
+    }
+  };
+  Object.keys(NEU).forEach(k => L.art(k, NEU[k]));
 })();

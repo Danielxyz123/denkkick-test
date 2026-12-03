@@ -34,6 +34,8 @@
     <input id="e-name" class="eingabefeld" maxlength="16" autocomplete="off" placeholder="Vorname oder Spitzname">
     <span class="feldname">Klasse</span>
     <div class="wahlreihe" id="e-klasse"></div>
+    <span class="feldname">Schuljahr</span>
+    <div class="wahlreihe" id="e-quartal"></div>
     <span class="feldname">Farbe</span>
     <div class="wahlreihe" id="e-farbe"></div>
     <div class="reihe"><button class="knopf" id="e-ok">Zugang anlegen</button><button class="knopf hell" id="e-zurueck">Zurück</button></div>
@@ -69,8 +71,11 @@
       <h3>Einstellungen für <span id="el-name"></span></h3>
       <span class="feldname">Klasse</span>
       <div class="wahlreihe" id="el-klasse"></div>
+      <span class="feldname">Schuljahr</span>
+      <div class="wahlreihe" id="el-quartal"></div>
+      <p class="leise" id="el-quartal-info"></p>
       <span class="feldname">Themen</span>
-      <p class="leise">Eingeschaltete Themen kommen in den Missionen dran. Brüche sind in vielen Bundesländern erst in Klasse 6 dran – für Klasse 5 hier einschalten.</p>
+      <p class="leise">Eingeschaltete Themen kommen in den Missionen dran. Neue Themen schalten sich mit dem Schuljahr automatisch zu. Brüche sind in vielen Bundesländern erst in Klasse 6 dran – für Klasse 5 hier einschalten.</p>
       <table class="themen"><tbody id="el-themen"></tbody></table>
     </div>
     <div class="blatt" id="el-konto-blatt" hidden>
@@ -110,11 +115,16 @@
 <script src="module/_hilfen.js"></script>
 <script src="module/k5-zahlen.js"></script>
 <script src="module/k5-groessen-daten.js"></script>
+<script src="module/k5-terme.js"></script>
 <script src="module/k5-geometrie.js"></script>
+<script src="module/k5-figuren.js"></script>
 <script src="module/k6-zahlen.js"></script>
+<script src="module/k6-rechnen.js"></script>
 <script src="module/k6-zuordnungen.js"></script>
 <script src="module/k6-geometrie.js"></script>
 <script src="module/k6-daten.js"></script>
+<!-- Lehrplan: ab welchem Quartal ein Thema dran ist -->
+<script src="daten/lehrplan.js"></script>
 <!-- Lösungswege (Plus) -->
 <script src="daten/loesungswege-k5.js"></script>
 <script src="daten/loesungswege-k6.js"></script>

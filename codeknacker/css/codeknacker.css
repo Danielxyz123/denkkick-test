@@ -172,6 +172,9 @@ h3 { font-size: 1rem; color: var(--text); }
 .ck-zelle { fill: rgba(0,0,0,.4); stroke: rgba(0,229,255,.35); }
 .ck-zelle.an { fill: rgba(255,210,63,.18); stroke: var(--gelb); }
 .ck-graph { fill: none; stroke: var(--gelb); stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--gelb)); }
+.ck-messer { fill: rgba(0,229,255,.07); stroke: rgba(0,229,255,.55); stroke-width: 1.5; }
+.ck-skala { stroke: rgba(216,230,255,.7); stroke-width: 1.2; }
+.ck-kreislinie { fill: rgba(0,229,255,.06); stroke: var(--s); stroke-width: 3; filter: drop-shadow(0 0 3px var(--s)); }
 .ck-spiegel { stroke: var(--pink); stroke-width: 2.5; stroke-dasharray: 8 5; }
 .ck-flaeche.oben { fill: rgba(0,229,255,.38); } .ck-flaeche.seite { fill: rgba(0,229,255,.12); }
 .ck-gitter.hell { stroke: rgba(216,230,255,.35); fill: none; }
