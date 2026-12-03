@@ -2,9 +2,28 @@
 (function () {
   const h = ZZ.h;
 
+  /* Klasse 3: Daten und Häufigkeiten mit Strichlisten */
+  const FARBEN = ['Rot', 'Blau', 'Grün', 'Gelb'];
+  function strichliste3(stufe, ctx) {
+    if (stufe === 1) {
+      const n = h.zufall(12, 38);
+      return { frage: 'Wie viele Striche sind das?', bild: ctx.bild.strichliste(n), antwort: n, hinweis: 'Ein Bündel sind 5 Striche.', erklaerung: Math.floor(n / 5) + ' Bündel zu 5 und ' + (n % 5) + ' einzelne: ' + n };
+    }
+    const [f1, f2] = h.mische(FARBEN.slice()), a = h.zufall(8, 23);
+    let b = h.zufall(4, 22); if (b === a) b += 3;
+    const bild = ctx.bild.tabelle(['Lieblingsfarbe', 'Strichliste'], [[f1, ctx.bild.strichliste(a)], [f2, ctx.bild.strichliste(b)]]);
+    if (Math.random() < 0.5) return { frage: 'Wie viele Kinder haben ' + f1 + ' oder ' + f2 + ' gewählt?', bild: bild, antwort: a + b,
+      erklaerung: a + ' + ' + b + ' = ' + (a + b), weg: { art: 'plus', a: a, b: b } };
+    const g = Math.max(a, b), k = Math.min(a, b), fg = a > b ? f1 : f2, fk = a > b ? f2 : f1;
+    return { frage: 'Wie viele Kinder mehr haben ' + fg + ' gewählt als ' + fk + '?', bild: bild, antwort: g - k,
+      erklaerung: fg + ': ' + g + ', ' + fk + ': ' + k + '. ' + g + ' − ' + k + ' = ' + (g - k), weg: { art: 'minus', a: g, b: k } };
+  }
+
   ZZ.modul({
-    id: 'strichliste', titel: 'Strichlisten lesen', klassen: [1, 2], bereich: 'daten', thema: 'Strichliste', typ: 'eingabe', stufen: 2,
+    id: 'strichliste', titel: 'Strichlisten lesen', klassen: [1, 2, 3], bereich: 'daten', thema: 'Strichliste', typ: 'eingabe', stufen: 2,
+    beschreibung: 'Klasse 3: Stufe 1 größere Strichlisten zählen, Stufe 2 Häufigkeiten vergleichen (Wie viele mehr? Wie viele zusammen?)',
     erzeuge(stufe, ctx) {
+      if (ctx.klasse >= 3) return strichliste3(stufe, ctx);
       const n = h.zufall(stufe === 1 ? 2 : 6, stufe === 1 ? 9 : ctx.klasse < 2 ? 20 : 23);
       return { frage: 'Wie viele Striche sind das?', bild: ctx.bild.strichliste(n), antwort: n, hinweis: 'Ein Bündel sind 5 Striche.', erklaerung: Math.floor(n / 5) + ' Bündel zu 5 und ' + (n % 5) + ' einzelne: ' + n };
     }

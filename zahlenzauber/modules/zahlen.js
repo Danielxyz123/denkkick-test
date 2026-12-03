@@ -56,9 +56,27 @@
     }
   });
 
+  /* Klasse 3: Nachbarzahlen bis 1000 (Vorgänger, Nachfolger, Nachbarzehner, Nachbarhunderter) */
+  function nachbarn1000(stufe) {
+    if (stufe === 3) {
+      const n = h.zufall(101, 989); if (n % 10 === 0) return nachbarn1000(stufe);
+      const auf = Math.random() < 0.5 ? 10 : 100, unten = Math.random() < 0.5, name = auf === 10 ? 'Zehner' : 'Hunderter';
+      const u = Math.floor(n / auf) * auf, o = u + auf;
+      return { frage: 'Welcher ' + name + ' kommt ' + (unten ? 'vor ' : 'nach ') + n + '?', antwort: unten ? u : o,
+        erklaerung: 'Die Nachbar' + name.toLowerCase() + ' von ' + n + ' sind ' + u + ' und ' + o + '.' };
+    }
+    // Stufe 2: über eine Zehner- oder Hundertergrenze
+    const n = stufe === 1 ? h.zufall(101, 998) : (Math.random() < 0.5 ? h.zufall(1, 9) * 100 : h.zufall(10, 99) * 10) + h.wahl([0, -1]);
+    const vor = Math.random() < 0.5;
+    return { frage: vor ? '☐ , ' + n + ' , ' + (n + 1) : (n - 1) + ' , ' + n + ' , ☐', hinweis: vor ? 'Welche Zahl kommt davor (Vorgänger)?' : 'Welche Zahl kommt danach (Nachfolger)?',
+      antwort: vor ? n - 1 : n + 1, erklaerung: (n - 1) + ', ' + n + ', ' + (n + 1) };
+  }
+
   ZZ.modul({
-    id: 'nachbarzahlen', titel: 'Nachbarzahlen', klassen: [1, 2], bereich: 'zahlen', thema: 'Zahlenraum', typ: 'eingabe', stufen: 3,
+    id: 'nachbarzahlen', titel: 'Nachbarzahlen', klassen: [1, 2, 3], bereich: 'zahlen', thema: 'Zahlenraum', typ: 'eingabe', stufen: 3,
+    beschreibung: 'Klasse 3 bis 1000: Stufe 1 Vorgänger/Nachfolger, Stufe 2 über Zehner- und Hundertergrenzen, Stufe 3 Nachbarzehner und Nachbarhunderter',
     erzeuge(stufe, ctx) {
+      if (ctx.klasse >= 3) return nachbarn1000(stufe);
       const max = ctx.klasse >= 2 ? 100 : stufe === 1 ? 10 : 20;
       if (stufe === 3) {
         const n = h.zufall(11, ctx.klasse >= 2 ? 99 : 19); if (n % 10 === 0) return this.erzeuge(stufe, ctx);

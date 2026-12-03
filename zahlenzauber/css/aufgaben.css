@@ -9,6 +9,8 @@
 .zz-tabelle th, .zz-tabelle td { padding: 8px 14px; border: 2px solid var(--linie); text-align: center; font-variant-numeric: tabular-nums; }
 .zz-tabelle th { background: #e3dcff; color: var(--tinte); font-weight: 600; }
 .zz-tabelle td { color: var(--tinte); }
+.zz-tabelle td .aufgabenbild { height: 40px; max-height: none !important; width: auto; display: block; }
+.option .ordnen { font-size: clamp(.95rem, 3.6vw, 1.2rem); line-height: 1.3; }
 
 /* Bilder als Antwortknöpfe (Symmetrie, Würfelnetze) */
 .option .aufgabenbild { max-width: 100%; }

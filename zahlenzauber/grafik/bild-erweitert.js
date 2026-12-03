@@ -59,6 +59,35 @@
     return svg(x0 + breite + 26, 100, s, 120);
   }
 
+  /* Tausenderstreifen 0–1000: 100 Zehnerkästchen, Hunderter abwechselnd gefärbt.
+     o = { zeilen: 1|2, beschriftung: 'alle'|'enden', gefuellt: Zahl (blau bis dahin), pfeil: Zahl, marken: [{wert, name}] } */
+  function tausenderstreifen(o) {
+    o = o || {};
+    const zeilen = o.zeilen || 1, proZeile = 1000 / zeilen, x0 = 24, breite = 600, k = breite / proZeile, zh = 34, rh = 100, oben = 42;
+    const zeileVon = v => Math.min(zeilen - 1, Math.floor(v / proZeile));
+    let s = '';
+    for (let r = 0; r < zeilen; r++) {
+      const y = oben + r * rh, von = r * proZeile;
+      for (let v = von; v < von + proZeile; v += 10) {
+        const hu = Math.floor(v / 100) % 2, blau = o.gefuellt !== undefined && v < o.gefuellt;
+        const f = blau ? (hu ? '#3f7be0' : '#6fa0ff') : (hu ? '#ffd9a0' : '#fff4dc');
+        s += '<rect x="' + (x0 + (v - von) * k) + '" y="' + y + '" width="' + 10 * k + '" height="' + zh + '" fill="' + f + '" stroke="' + LINIE + '" stroke-width=".7"/>';
+      }
+      for (let v = von; v <= von + proZeile; v += 50) {
+        const x = x0 + (v - von) * k, hundert = v % 100 === 0;
+        s += '<line x1="' + x + '" y1="' + (hundert ? y - 4 : y) + '" x2="' + x + '" y2="' + (y + zh + (hundert ? 6 : 0)) + '" stroke="' + LINIE + '" stroke-width="' + (hundert ? 3 : 1.6) + '"/>';
+        if (hundert && (o.beschriftung === 'alle' || v % 500 === 0)) s += txt(x, y + zh + 22, tsd(v), 15);
+      }
+    }
+    const marke = (v, text, farbe) => {
+      const r = v >= 1000 ? zeilen - 1 : zeileVon(v), x = x0 + (v - r * proZeile) * k, y = oben + r * rh - 6;
+      return '<path d="M' + x + ' ' + y + ' L' + (x - 10) + ' ' + (y - 16) + ' L' + (x + 10) + ' ' + (y - 16) + ' Z" fill="' + farbe + '"/>' + txt(x, y - 19, text, 22, farbe, 'middle', DISPLAY);
+    };
+    if (o.pfeil !== undefined && o.pfeil !== null) s += marke(o.pfeil, '?', '#ff5d73');
+    (o.marken || []).forEach(m => { s += marke(m.wert, m.name, '#7b4dff'); });
+    return svg(x0 + breite + 24, oben + zeilen * rh - 26, s, zeilen * 110);
+  }
+
   /* Zahlenmauer: reihen[0] = unterste Reihe … letzte = Spitze; null = Lücke */
   function zahlenmauer(reihen) {
     const k = reihen[0].length, bw = 84, bh = 40, w = k * bw + 8, h = reihen.length * bh + 8;
@@ -232,5 +261,5 @@
       '<tbody>' + zeilen.map(z => '<tr>' + z.map((t, i) => zelle(t, i === 0 && !kopf ? 'th' : 'td')).join('') + '</tr>').join('') + '</tbody></table>';
   }
 
-  Object.assign(B, { wuerfel, zahlenhaus, zahlenstrahl, zahlenmauer, stellentafel, schriftlich, kaestchen, symbolInnen, koerper, wuerfelgebaeude, urne, messbecher, saeulenSkala, tabelle, tsd });
+  Object.assign(B, { wuerfel, zahlenhaus, zahlenstrahl, tausenderstreifen, zahlenmauer, stellentafel, schriftlich, kaestchen, symbolInnen, koerper, wuerfelgebaeude, urne, messbecher, saeulenSkala, tabelle, tsd });
 })(ZZ.bild);

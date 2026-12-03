@@ -138,4 +138,71 @@
         erklaerung: (links ? links + ' = ' + tsd(a) + '. ' : '') + 'Vergleiche von der größten Stelle an: ' + tsd(a) + ' ' + ant + ' ' + tsd(b) };
     }
   });
+  ZZ.modul({
+    id: 'tausenderstreifen', titel: 'Tausenderstreifen', klassen: [3], bereich: 'zahlen', thema: 'Zahlenraum', typ: 'eingabe', stufen: 3,
+    beschreibung: 'Stufe 1 Hunderter und Fünfziger ablesen, Stufe 2 Zehner ablesen oder Zahl finden, Stufe 3 gefärbten Teil bestimmen und bis 1000 ergänzen',
+    erzeuge(stufe, ctx) {
+      if (stufe === 1) {
+        const v = Math.random() < 0.7 ? h.zufall(1, 9) * 100 : h.zufall(0, 9) * 100 + 50;
+        return { frage: 'Welche Zahl zeigt der Pfeil?', bild: ctx.bild.tausenderstreifen({ pfeil: v }), antwort: v,
+          hinweis: 'Ein Farbblock sind 100.', erklaerung: 'Zähle die Hunderterblöcke bis zum Pfeil: ' + v + '.' };
+      }
+      if (stufe === 2) {
+        let v = h.zufall(1, 98) * 10; if (v % 100 === 0) v += 10 * h.zufall(1, 9);
+        if (Math.random() < 0.6) {
+          return { frage: 'Welche Zahl zeigt der Pfeil?', bild: ctx.bild.tausenderstreifen({ zeilen: 2, beschriftung: 'alle', pfeil: v }), antwort: v,
+            hinweis: 'Ein Kästchen sind 10.', erklaerung: 'Von ' + Math.floor(v / 100) * 100 + ' noch ' + (v % 100) / 10 + ' Zehner weiter: ' + v + '.' };
+        }
+        // Wo liegt die Zahl? Ablenker: Ziffern vertauscht oder 100 daneben
+        const hu = Math.floor(v / 100), ze = (v % 100) / 10, kandidaten = [ze * 100 + hu * 10, v + 100, v - 100, v + 50, v - 50];
+        const werte = [v];
+        h.mische(kandidaten).forEach(w => { if (werte.length < 3 && w > 0 && w < 1000 && werte.every(x => Math.abs(x - w) >= 40)) werte.push(w); });
+        if (werte.length < 3) return this.erzeuge(stufe, ctx);
+        const sortiert = werte.slice().sort((a, b) => a - b), namen = ['A', 'B', 'C'];
+        const marken = sortiert.map((w, i) => ({ wert: w, name: namen[i] }));
+        return { typ: 'auswahl', frage: 'Wo liegt ' + v + '?', bild: ctx.bild.tausenderstreifen({ zeilen: 2, beschriftung: 'alle', marken: marken }),
+          optionen: namen, antwort: namen[sortiert.indexOf(v)], erklaerung: v + ' = ' + hu + ' Hunderter und ' + ze + ' Zehner. Das ist ' + namen[sortiert.indexOf(v)] + '.' };
+      }
+      const n = h.zufall(11, 99) * 10, rest = Math.random() < 0.5;
+      const bild = ctx.bild.tausenderstreifen({ zeilen: 2, beschriftung: 'enden', gefuellt: n });
+      if (rest) return { frage: 'Wie viele fehlen noch bis 1000?', bild: bild, antwort: 1000 - n, hinweis: 'Blau sind ' + n + '.',
+        erklaerung: n + ' + ' + (1000 - n) + ' = 1000', weg: { art: 'ergaenzen', a: n, c: 1000 } };
+      return { frage: 'Wie viel ist blau gefärbt?', bild: bild, antwort: n, hinweis: 'Ein Farbblock sind 100, ein Kästchen 10.',
+        erklaerung: Math.floor(n / 100) + ' Hunderter und ' + (n % 100) / 10 + ' Zehner: ' + n + '.' };
+    }
+  });
+
+  ZZ.modul({
+    id: 'zahlen-ordnen', skaliert: true, titel: 'Zahlen ordnen', klassen: [3, 4], bereich: 'zahlen', thema: 'Zahlvergleich', typ: 'auswahl', stufen: 3,
+    beschreibung: 'Stufe 1 größte oder kleinste Zahl finden, Stufe 2 vier Zahlen mit denselben Ziffern ordnen, Stufe 3 fünf Zahlen, auch von groß nach klein',
+    erzeuge(stufe, ctx) {
+      const k = kl(ctx, 3, 4), stellen = k === 3 ? 3 : h.zufall(4, 6);
+      if (stufe === 1) {
+        const max = k === 3 ? 999 : 999999, zahlen = [];
+        while (zahlen.length < 4) { const z = h.zufall(10, max); if (zahlen.indexOf(z) < 0) zahlen.push(z); }
+        const gross = Math.random() < 0.5, ziel = gross ? Math.max.apply(null, zahlen) : Math.min.apply(null, zahlen);
+        return { frage: 'Welche Zahl ist am ' + (gross ? 'größten' : 'kleinsten') + '?', optionen: zahlen.map(z => ({ wert: String(z), anzeige: tsd(z) })), antwort: String(ziel),
+          erklaerung: 'Vergleiche zuerst die Anzahl der Stellen, dann von vorne Stelle für Stelle: ' + tsd(ziel) + '.' };
+      }
+      // Zahlendreher: alle Zahlen aus denselben Ziffern
+      const anzahl = stufe === 2 ? 4 : 5, ziffern = h.mische([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, stellen);
+      const zahlen = [];
+      for (let v = 0; v < 200 && zahlen.length < anzahl; v++) {
+        const f = h.mische(ziffern.slice()); if (f[0] === 0) continue;
+        const z = Number(f.join('')); if (zahlen.indexOf(z) < 0) zahlen.push(z);
+      }
+      if (zahlen.length < anzahl) return this.erzeuge(stufe, ctx);
+      const ab = stufe === 3 && Math.random() < 0.5, zeichen = ab ? ' > ' : ' < ';
+      const richtig = zahlen.slice().sort((a, b) => ab ? b - a : a - b);
+      const reihen = [richtig];
+      h.mische(richtig.slice(0, -1).map((x, i) => i)).forEach(i => {
+        if (reihen.length > 2) return;
+        const r = richtig.slice(); r[i] = richtig[i + 1]; r[i + 1] = richtig[i]; reihen.push(r);
+      });
+      const text = r => r.map(tsd).join(zeichen);
+      return { frage: '<span class="fragetext">' + zahlen.map(tsd).join(', ') + '</span>', hinweis: 'Welche Reihe ist richtig ' + (ab ? 'von groß nach klein' : 'von klein nach groß') + ' geordnet?',
+        untereinander: true, optionen: h.mische(reihen.map(r => ({ wert: r.join('-'), anzeige: '<span class="ordnen">' + text(r) + '</span>' }))), antwort: richtig.join('-'),
+        erklaerung: 'Vergleiche von vorne Stelle für Stelle: ' + text(richtig) };
+    }
+  });
 })();

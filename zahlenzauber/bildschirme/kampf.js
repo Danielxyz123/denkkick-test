@@ -79,7 +79,7 @@
     if (a.typ === 'auswahl') {
       // Lesefreie Aufgaben mit Bild-Antworten: Bilder untereinander und groß (Kinderfinger, Längen vergleichen)
       const bildAntworten = a.modul.lesefrei && a.optionen.some(o => typeof o === 'object');
-      html += '<div class="optionen' + (bildAntworten ? ' bilder' : '') + '">' + a.optionen.map((o, i) => {
+      html += '<div class="optionen' + (bildAntworten ? ' bilder' : '') + (a.untereinander ? ' untereinander' : '') + '">' + a.optionen.map((o, i) => {
         const w = typeof o === 'object' ? o.wert : o, z = typeof o === 'object' ? o.anzeige : esc(o);
         return '<button class="option" data-wert="' + esc(w) + '">' + z + '</button>';
       }).join('') + '</div>';

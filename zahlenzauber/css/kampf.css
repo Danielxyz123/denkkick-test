@@ -112,4 +112,6 @@
 /* Bild-Antworten (lesefreie Aufgaben): untereinander, volle Breite, große Bilder */
 .optionen.bilder { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
 .optionen.bilder .option { padding: 8px 14px; min-height: 0; }
+.optionen.untereinander { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+.optionen.untereinander .option { min-height: 54px; }
 .optionen.bilder .aufgabenbild { max-height: 120px; }
