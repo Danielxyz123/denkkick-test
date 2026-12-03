@@ -16,10 +16,11 @@
     planen: { name: 'Vorausplanen', text: 'Den Weg erst im Kopf durchgehen und dann den kürzesten finden.' },
     schleifen: { name: 'Muster & Schleifen', text: 'Wiederholungen erkennen und zusammenfassen.' },
     orientierung: { name: 'Räumliches Denken', text: 'Links und rechts aus Sicht des Roboters, auch wenn er auf dich zuschaut.' },
-    fehlersuche: { name: 'Fehler finden', text: 'Ein Programm prüfen, den Fehler entdecken und reparieren.' }
+    fehlersuche: { name: 'Fehler finden', text: 'Ein Programm prüfen, den Fehler entdecken und reparieren.' },
+    reihenfolge: { name: 'Reihenfolge & Zwischenschritte', text: 'Erkennen, was zuerst aus dem Weg muss, und Teile geschickt zwischenparken.' }
   };
   /* Spiele mit Namen (für Anzeigen außerhalb von games/, z. B. Elternportal) */
-  const SPIELE = { 'robo-labor': 'Robo-Labor' };
+  const SPIELE = { 'robo-labor': 'Robo-Labor', greifarm: 'Greifarm-Werkstatt' };
 
   const istObjekt = x => !!x && typeof x === 'object' && !Array.isArray(x);
   const speicher = dk => { if (!istObjekt(dk.faehigkeiten)) dk.faehigkeiten = {}; return dk.faehigkeiten; };

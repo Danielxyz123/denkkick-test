@@ -201,25 +201,10 @@
       if (schleife.length) zeilen.push('Stark: Mit ×-Blöcken arbeitest du wie ein echter Programmierer. „' + NAME[schleife[0].c] + ' ×' + schleife[0].n + '“ spart ' + (schleife[0].n - 1) + ' Blöcke.');
       else if (labor.mal) zeilen.push('Profi-Tipp: Wiederholst du einen Befehl, fasse ihn mit ×2, ×3 oder ×4 zusammen.');
       if (st < 3) zeilen.push('Für 3 Sterne: Gibt es einen kürzeren Weg? Plane erst, dann programmiere.');
-      if (fokus) { const w = DK.profil(ID)[fokus].wert; zeilen.push('🎯 Training ' + DK.FAEHIGKEITEN[fokus].name + (w === null ? ': noch ein paar Runden, dann gibt es deinen Wert.' : ': dein Wert ist jetzt ' + w + ' von 100.')); }
+      if (fokus) zeilen.push(DK.trainingZeile(ID, fokus));
       if (labor.kaputt) zeilen.push('🔧 Fehler gefunden und repariert – genau das machen Programmierer jeden Tag.');
       if (wechsel > 0) zeilen.push('🚀 Stufe aufgestiegen! Jetzt Stufe ' + DK.stand(ID).stufe + '.');
-      const o = document.createElement('div');
-      o.className = 'erfolg';
-      o.innerHTML = '<div class="panel" role="dialog" aria-label="Geschafft"><h2>Alle Kristalle gesammelt!</h2>' +
-        '<div class="sterne">' + [1, 2, 3].map(n => '<span class="' + (n <= st ? 'an' : 'aus') + '">★</span>').join('') + '</div>' +
-        '<div class="tagebuch">' + zeilen.map(z => '<p>' + z + '</p>').join('') + '</div>' +
-        '<div class="knoepfe" style="justify-content:center">' + (tages ? '' : '<button class="knopf" data-e="weiter">Nächstes Labor</button>') +
-        '<button class="knopf zweit" data-e="nochmal">Nochmal versuchen</button><button class="knopf zweit" data-e="menue">Menü</button></div></div>';
-      o.onclick = e => {
-        const b = e.target.closest('button'); if (!b) return;
-        o.remove();
-        if (b.dataset.e === 'weiter') neuesLabor();
-        else if (b.dataset.e === 'nochmal') vonVorn();
-        else zurueck();
-      };
-      document.body.appendChild(o);
-      const erster = o.querySelector('button'); if (erster) erster.focus();
+      DK.erfolg({ titel: 'Alle Kristalle gesammelt!', sterne: st, zeilen, weiterText: 'Nächstes Labor', weiter: tages ? null : neuesLabor, nochmal: vonVorn, menue: zurueck });
     }
 
     neuesLabor();

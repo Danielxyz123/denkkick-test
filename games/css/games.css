@@ -104,13 +104,24 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-
 .roboter.wackeln svg { animation: wackeln .45s ease; }
 @keyframes wackeln { 20% { transform: rotate(-12deg); } 60% { transform: rotate(10deg); } }
 
+/* Greifarm-Werkstatt: Werkbank (SVG, festes Seitenverhältnis 420 × 290 auch in Safari 15) und Bauplan */
+.werkstatt { border-radius: 16px; padding: 10px; background: #0a1028; border: 1px solid rgba(54, 226, 255, .3);
+  box-shadow: inset 0 0 40px rgba(54, 226, 255, .08), 0 0 30px rgba(54, 226, 255, .12); }
+.werkstatt.rums .szene-box { animation: rums .45s ease; }
+.szene-box { position: relative; width: 100%; padding-top: 69.05%; }
+.szene-box .szene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 6px rgba(54, 226, 255, .25)); }
+.bauplan { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; padding: 6px 12px; border-radius: 12px;
+  background: rgba(255, 210, 63, .06); border: 1px dashed rgba(255, 210, 63, .45); }
+.bauplan b { color: var(--gelb); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.bauplan svg { display: block; max-width: 100%; }
+
 /* Programm */
 .programm-kopf { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .programm-kopf b { letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; color: var(--leise); }
 .programm { min-height: 64px; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-radius: 14px; background: rgba(0, 0, 0, .25); border: 1px dashed var(--rand); margin-bottom: 12px; }
 .programm .leer { color: var(--leise); font-size: .9rem; align-self: center; }
 .block { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; font-weight: 800; color: #071026; }
-.block.v { background: var(--cyan); } .block.l { background: var(--magenta); } .block.r { background: var(--gelb); }
+.block.v { background: var(--cyan); } .block.l { background: var(--magenta); } .block.r { background: var(--gelb); } .block.g { background: var(--gruen); }
 .block .mal { background: rgba(0, 0, 0, .35); color: #fff; border-radius: 6px; padding: 0 5px; font-size: .85rem; }
 .block.aktiv { outline: 3px solid #fff; box-shadow: 0 0 18px rgba(255, 255, 255, .6); }
 .block.fehler { outline: 3px solid var(--rot); }

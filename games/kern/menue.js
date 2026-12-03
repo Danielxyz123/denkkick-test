@@ -8,6 +8,7 @@
 
   /* Geplante Spiele (Konzept), noch ohne Umsetzung */
   const BALD = [
+    ['Robo-Fabrik', 'Technik', 'Stelle Förderbänder und Weichen so, dass jede Kiste am richtigen Ziel ankommt.'],
     ['Zahlenschloss', 'Logik', 'Knacke den Code aus kniffligen Hinweisen.'],
     ['Spiegelkammer', 'Technik', 'Lenke den Laserstrahl mit Spiegeln zu allen Kristallen.'],
     ['Schaltwerk', 'Technik', 'Baue Schaltungen aus UND, ODER und NICHT, bis die Lampe leuchtet.'],
