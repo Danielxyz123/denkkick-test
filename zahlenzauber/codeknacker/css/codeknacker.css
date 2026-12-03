@@ -22,7 +22,7 @@ body {
   background-image: linear-gradient(var(--linie) 1px, transparent 1px), linear-gradient(90deg, var(--linie) 1px, transparent 1px);
   background-size: 44px 44px; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.7), transparent 75%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.7), transparent 75%); }
 .screen { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
-.cyan { --s: var(--cyan); } .pink { --s: var(--pink); } .gruen { --s: var(--gruen); } .gelb { --s: var(--gelb); }
+.lila { --s: var(--lila); } .cyan { --s: var(--cyan); } .pink { --s: var(--pink); } .gruen { --s: var(--gruen); } .gelb { --s: var(--gelb); }
 a { color: var(--cyan); }
 h2, h3 { font-family: var(--mono); letter-spacing: .04em; margin: .6em 0 .4em; }
 h2 { font-size: 1.25rem; color: var(--cyan); text-transform: uppercase; }
@@ -125,6 +125,9 @@ h3 { font-size: 1rem; color: var(--text); }
 .hinweis { font: .85rem var(--mono); color: var(--gelb); margin-bottom: 8px; }
 .frage { font-size: 1.35rem; font-weight: 600; margin: 6px 0 12px; overflow-wrap: anywhere; }
 .frage b { color: var(--s); }
+.frage b.pink { color: var(--pink); }
+.bruch { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-family: var(--mono); line-height: 1.1; margin: 0 .1em; }
+.bruch span:first-child { border-bottom: 2px solid currentColor; padding: 0 .2em; }
 .bild { display: flex; justify-content: center; margin: 8px 0 14px; overflow-x: auto; }
 .antwortfeld { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0; }
 .eingabe { min-width: 180px; font: 800 1.8rem var(--mono); text-align: right; color: var(--s); background: rgba(0,0,0,.55); border: 1.5px solid var(--s); border-radius: 10px; padding: 6px 14px; text-shadow: 0 0 8px var(--s); }
@@ -168,8 +171,20 @@ h3 { font-size: 1rem; color: var(--text); }
 .ck-marke { fill: var(--gelb); filter: drop-shadow(0 0 4px var(--gelb)); }
 .ck-zelle { fill: rgba(0,0,0,.4); stroke: rgba(0,229,255,.35); }
 .ck-zelle.an { fill: rgba(255,210,63,.18); stroke: var(--gelb); }
+.ck-graph { fill: none; stroke: var(--gelb); stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--gelb)); }
+.ck-spiegel { stroke: var(--pink); stroke-width: 2.5; stroke-dasharray: 8 5; }
+.ck-flaeche.oben { fill: rgba(0,229,255,.38); } .ck-flaeche.seite { fill: rgba(0,229,255,.12); }
+.ck-gitter.hell { stroke: rgba(216,230,255,.35); fill: none; }
+.ck-stueck { stroke: var(--bg); stroke-width: 2; } .ck-stueck.f0 { fill: var(--cyan); } .ck-stueck.f1 { fill: var(--pink); } .ck-stueck.f2 { fill: var(--gelb); } .ck-stueck.f3 { fill: var(--gruen); }
+.ck-text.dunkel { fill: var(--bg); font-weight: 800; }
+.option .ck-svg { display: block; margin: 0 auto; }
+.wertetabelle { border-collapse: collapse; margin: 10px auto 0; font: 700 1.05rem var(--mono); }
+.wertetabelle td, .wertetabelle th { border: 1px solid var(--s); padding: 6px 12px; text-align: center; white-space: nowrap; }
+.wertetabelle th { color: var(--leise); font-size: .85rem; text-align: left; }
+.wertetabelle .luecke { color: var(--gelb); }
 .ck-text { fill: var(--text); font: 600 15px var(--mono); }
 .ck-text.klein { font-size: 12px; fill: var(--leise); }
+.ck-text.mini { font-size: 9px; fill: var(--leise); }
 .ck-text.gross { font-size: 26px; font-weight: 800; fill: var(--cyan); }
 .ck-text.marke { fill: var(--gelb); font-weight: 800; }
 .ck-text.marke.zwei { fill: var(--pink); }
@@ -210,5 +225,8 @@ h3 { font-size: 1rem; color: var(--text); }
   .schloss { width: 38px; height: 48px; font-size: 1.25rem; }
   .sektor { grid-template-columns: 44px 1fr; padding: 14px; }
   .s-icon { width: 44px; height: 44px; }
+  .wertetabelle { font-size: .9rem; }
+  .wertetabelle td, .wertetabelle th { padding: 5px 7px; }
+  .wertetabelle th { font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -39,7 +39,7 @@
         tb.insertAdjacentHTML('beforeend', '<tr class="gruppe"><th colspan="3">' + esc(s.name) + '</th></tr>');
         mods.forEach(m => {
           const an = ZZ.modulAktiv(P, m), st = P.stand[m.id];
-          const tr = el('tr', '', '<td>' + esc(m.titel) + (m.optional ? ' <small>(optional)</small>' : '') + '<br><small>' + esc(m.beschreibung) + '</small></td>' +
+          const tr = el('tr', '', '<td>' + esc(m.titel) + (m.optional && m.klassen.indexOf(P.klasse) < 0 ? ' <small>(optional)</small>' : '') + '<br><small>' + esc(m.beschreibung) + '</small></td>' +
             '<td class="zahl">' + (st ? 'Stufe ' + st.stufe + ' / ' + ZZ.maxStufe(m, P) + '<br><small>' + st.richtig + ' ✓ · ' + st.falsch + ' ✗</small>' : '–') + '</td>' +
             '<td><label class="schalter"><input type="checkbox"' + (an ? ' checked' : '') + '><span></span></label></td>');
           tr.querySelector('input').onchange = e => {

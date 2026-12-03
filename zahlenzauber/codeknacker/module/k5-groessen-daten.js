@@ -15,7 +15,7 @@
   const komma = x => String(x).replace('.', ',');
 
   ZZ.modul({
-    id: 'ck-einheiten', titel: 'Größen umrechnen', klassen: [5], bereich: 'groessen', thema: 'Einheiten', stufen: 3,
+    id: 'ck-einheiten', titel: 'Größen umrechnen', klassen: [5, 6], bereich: 'groessen', thema: 'Einheiten', stufen: 3,
     beschreibung: '1: groß → klein · 2: gemischte Angaben (3 km 250 m) · 3: Kommazahlen und klein → groß',
     erzeuge(stufe, { h }) {
       const art = h.wahl(Object.keys(EINHEITEN)), e = h.wahl(EINHEITEN[art]), [gross, klein, f] = e;
@@ -38,7 +38,7 @@
   });
 
   ZZ.modul({
-    id: 'ck-sachrechnen', titel: 'Sachaufgaben mit Größen', klassen: [5], bereich: 'groessen', thema: 'Sachaufgaben', stufen: 3,
+    id: 'ck-sachrechnen', titel: 'Sachaufgaben mit Größen', klassen: [5, 6], bereich: 'groessen', thema: 'Sachaufgaben', stufen: 3,
     beschreibung: '1: Zeitspannen · 2: Preise und Mengen · 3: Maßstab',
     erzeuge(stufe, { h }) {
       if (stufe === 1) {
@@ -64,7 +64,7 @@
   const KANAELE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
   ZZ.modul({
-    id: 'ck-diagramme', titel: 'Diagramme lesen', klassen: [5], bereich: 'daten', thema: 'Diagramme', stufen: 3,
+    id: 'ck-diagramme', titel: 'Diagramme lesen', klassen: [5, 6], bereich: 'daten', thema: 'Diagramme', stufen: 3,
     beschreibung: '1: Wert ablesen · 2: Unterschiede und Summen · 3: Mittelwert und große Skalen',
     erzeuge(stufe, { h }) {
       const n = stufe === 1 ? 4 : 5, schritt = stufe === 3 ? h.wahl([50, 100, 500]) : h.wahl([2, 5, 10]);

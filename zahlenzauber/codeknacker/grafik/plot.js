@@ -15,7 +15,7 @@
   const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
   /* Koordinatensystem (1. Quadrant)
-     o = { max: 10, punkte: [{ x, y, name }], vieleck: [[x,y],…], strecken: [[[x,y],[x,y]],…] } */
+     o = { max: 10, punkte: [{ x, y, name }], vieleck: [[x,y],…], strecken: [[[x,y],[x,y]],…], achse: { x } | { y } (Spiegelachse) } */
   function koordinaten(o) {
     const max = o.max || 10, k = max > 12 ? 20 : 26, rand = 28;
     const B = rand + max * k + 16, H = rand + max * k + 16;
@@ -29,6 +29,7 @@
     s += '<path class="ck-achse-pfeil" d="M' + (px(max) + 12) + ' ' + py(0) + 'l-8 -4v8z M' + px(0) + ' ' + (py(max) - 12) + 'l-4 8h8z"/>';
     s += text(px(max) + 6, py(0) - 8, 'x', 'ck-text klein') + text(px(0) + 10, py(max) - 6, 'y', 'ck-text klein');
     s += text(px(0) - 9, py(0) + 16, '0', 'ck-text klein', 'end');
+    if (o.achse) s += o.achse.x !== undefined ? linie(px(o.achse.x), py(0) + 6, px(o.achse.x), py(max) - 6, 'ck-spiegel') : linie(px(0) - 6, py(o.achse.y), px(max) + 6, py(o.achse.y), 'ck-spiegel');
     if (o.vieleck) s += '<polygon class="ck-flaeche" points="' + o.vieleck.map(p => r(px(p[0])) + ',' + r(py(p[1]))).join(' ') + '"/>';
     (o.strecken || []).forEach(st => { s += linie(px(st[0][0]), py(st[0][1]), px(st[1][0]), py(st[1][1]), 'ck-linie'); });
     (o.punkte || []).forEach(p => {
@@ -111,9 +112,9 @@
     const px = v => rand + (v - von) / schritt * w;
     let s = linie(rand - 10, y, B - rand + 16, y, 'ck-achse') + '<path class="ck-achse-pfeil" d="M' + (B - rand + 20) + ' ' + y + 'l-8 -4v8z"/>';
     for (let i = 0; i <= n; i++) {
-      const v = von + i * schritt, gross = o.beschrift && Math.round((v - von) / o.beschrift) * o.beschrift === v - von;
+      const v = Math.round((von + i * schritt) * 1e6) / 1e6, gross = o.beschrift && Math.abs(Math.round((v - von) / o.beschrift) * o.beschrift - (v - von)) < 1e-9;
       s += linie(px(v), y - (gross ? 10 : 6), px(v), y + (gross ? 10 : 6), 'ck-achse');
-      if (gross) s += text(px(v), y + 28, fmt(v), 'ck-text klein');
+      if (gross) s += text(px(v), y + 28, komma(v), 'ck-text klein');
     }
     if (o.marke !== undefined) s += '<path class="ck-marke" d="M' + r(px(o.marke)) + ' ' + (y - 8) + 'l-7 -16h14z"/>' + (o.name ? text(px(o.marke), y - 30, o.name, 'ck-text marke') : '');
     return svg(B, H, s, 'Zahlenstrahl');
@@ -152,6 +153,87 @@
     return svg(B, H, s, 'Stellenwerttafel');
   }
 
+  /* ---------- Klasse 6 ---------- */
+  const komma = x => fmt(String(Math.round(x * 1000) / 1000)).replace('.', ',');
+
+  /* Graph einer Zuordnung. o = { xmax, ymax, xs, ys (Schrittweite der Gitterlinien), xname, yname,
+       linien: [[[x,y],…], …], punkte: [{ x, y, name }], klein: true (für Antwort-Knöpfe) } */
+  function graph(o) {
+    const nx = Math.round(o.xmax / o.xs), ny = Math.round(o.ymax / o.ys);
+    const k = o.klein ? Math.min(16, 150 / Math.max(nx, ny)) : Math.min(30, 300 / Math.max(nx, ny)), rand = o.klein ? 18 : 44;
+    const B = rand + nx * k + (o.klein ? 10 : 40), H = rand + ny * k + (o.klein ? 10 : 34);
+    const px = x => rand + x / o.xs * k, py = y => H - rand - y / o.ys * k;
+    let s = '';
+    for (let i = 0; i <= nx; i++) { s += linie(px(i * o.xs), py(0), px(i * o.xs), py(o.ymax), 'ck-gitter'); if (!o.klein && i) s += text(px(i * o.xs), py(0) + 16, komma(i * o.xs), 'ck-text klein'); }
+    for (let j = 0; j <= ny; j++) { s += linie(px(0), py(j * o.ys), px(o.xmax), py(j * o.ys), 'ck-gitter'); if (!o.klein && j) s += text(px(0) - 7, py(j * o.ys) + 4, komma(j * o.ys), 'ck-text klein', 'end'); }
+    s += linie(px(0), py(0), px(o.xmax) + 8, py(0), 'ck-achse') + linie(px(0), py(0), px(0), py(o.ymax) - 8, 'ck-achse');
+    if (o.klein) s += text(px(o.xmax), py(0) + 9, komma(o.xmax), 'ck-text mini') + text(px(0) - 2, py(o.ymax) + 3, komma(o.ymax), 'ck-text mini', 'end');
+    else {
+      s += text(px(0) - 7, py(0) + 16, '0', 'ck-text klein', 'end');
+      if (o.xname) s += text(px(o.xmax) + 6, py(0) + 30, o.xname, 'ck-text klein', 'end');
+      if (o.yname) s += text(px(0) - 4, py(o.ymax) - 14, o.yname, 'ck-text klein', 'start');
+    }
+    (o.linien || []).forEach(l => { s += '<polyline class="ck-graph" points="' + l.map(p => r(px(p[0])) + ',' + r(py(p[1]))).join(' ') + '"/>'; });
+    (o.punkte || []).forEach(p => {
+      s += '<circle class="ck-punkt" cx="' + r(px(p.x)) + '" cy="' + r(py(p.y)) + '" r="' + (o.klein ? 3 : 5) + '"/>';
+      if (p.name) s += text(px(p.x) + 8, py(p.y) - 8, p.name, 'ck-text marke', 'start');
+    });
+    return svg(B, H, s, 'Graph');
+  }
+
+  /* Hunderterfeld: n von 100 Feldern gefärbt (Prozent) */
+  function hundert(n) {
+    const k = 17; let s = '';
+    for (let i = 0; i < 100; i++) s += '<rect class="' + (i < n ? 'ck-flaeche voll' : 'ck-leer') + '" x="' + (2 + (i % 10) * k) + '" y="' + (2 + Math.floor(i / 10) * k) + '" width="' + k + '" height="' + k + '"/>';
+    return svg(10 * k + 4, 10 * k + 4, s, 'Hunderterfeld');
+  }
+
+  /* Quader aus Einheitswürfeln (schräg von vorn): a breit, b tief, c hoch; masse = Beschriftung */
+  function quader(a, b, c, masse) {
+    const k = Math.min(26, 200 / Math.max(a + b * 0.6, c + b * 0.5)), dx = k * 0.6, dy = k * 0.5;
+    const ox = 30, oy = 20 + b * dy, B = ox + a * k + b * dx + 50, H = oy + c * k + 34;
+    const P = (x, y, z) => r(ox + x * k + z * dx) + ',' + r(oy + (c - y) * k - z * dy);    // x breit, y hoch, z tief
+    let s = '';
+    s += '<polygon class="ck-flaeche" points="' + [P(0, 0, 0), P(a, 0, 0), P(a, c, 0), P(0, c, 0)].join(' ') + '"/>';
+    s += '<polygon class="ck-flaeche oben" points="' + [P(0, c, 0), P(a, c, 0), P(a, c, b), P(0, c, b)].join(' ') + '"/>';
+    s += '<polygon class="ck-flaeche seite" points="' + [P(a, 0, 0), P(a, 0, b), P(a, c, b), P(a, c, 0)].join(' ') + '"/>';
+    const l = (p, q) => '<polyline class="ck-gitter hell" points="' + p + ' ' + q + '"/>';
+    for (let i = 1; i < a; i++) s += l(P(i, 0, 0), P(i, c, 0)) + l(P(i, c, 0), P(i, c, b));
+    for (let j = 1; j < c; j++) s += l(P(0, j, 0), P(a, j, 0)) + l(P(a, j, 0), P(a, j, b));
+    for (let z = 1; z < b; z++) s += l(P(0, c, z), P(a, c, z)) + l(P(a, c, z), P(a, 0, z));
+    if (masse) {
+      const m = masse;
+      s += text(ox + a * k / 2, oy + c * k + 20, m[0], 'ck-text marke');
+      s += text(ox + a * k + b * dx / 2 + 14, oy + c * k - b * dy / 2 + 12, m[1], 'ck-text marke', 'start');
+      s += text(ox - 8, oy + c * k / 2 + 5, m[2], 'ck-text marke', 'end');
+    }
+    return svg(B, H, s, 'Quader');
+  }
+
+  /* Netz aus Quadraten: zellen = [[x,y],…] (Kästchen-Koordinaten) */
+  function netz(zellen, klein) {
+    const k = klein ? 18 : 30, mx = Math.max.apply(null, zellen.map(z => z[0])) + 1, my = Math.max.apply(null, zellen.map(z => z[1])) + 1;
+    let s = '';
+    zellen.forEach(z => { s += '<rect class="ck-flaeche" x="' + (3 + z[0] * k) + '" y="' + (3 + z[1] * k) + '" width="' + k + '" height="' + k + '"/>'; });
+    return svg(mx * k + 6, my * k + 6, s, 'Netz');
+  }
+
+  /* Kreisdiagramm / Glücksrad: teile = [{ wert, name }] (Anteile beliebiger Größe) */
+  function kreis(teile, o) {
+    o = o || {};
+    const sum = teile.reduce((a, t) => a + t.wert, 0), c = 90, R = 78;
+    let s = '', w = -Math.PI / 2;
+    teile.forEach((t, i) => {
+      const d = t.wert / sum * 2 * Math.PI, w2 = w + d;
+      s += '<path class="ck-stueck f' + (t.farbe === undefined ? i % 4 : t.farbe) + '" d="M' + c + ' ' + c + ' L' + r(c + R * Math.cos(w)) + ' ' + r(c + R * Math.sin(w)) +
+        ' A' + R + ' ' + R + ' 0 ' + (d > Math.PI ? 1 : 0) + ' 1 ' + r(c + R * Math.cos(w2)) + ' ' + r(c + R * Math.sin(w2)) + 'Z"/>';
+      if (t.name && !o.ohneNamen) s += text(c + R * 0.62 * Math.cos(w + d / 2), c + R * 0.62 * Math.sin(w + d / 2) + 5, t.name, 'ck-text dunkel');
+      w = w2;
+    });
+    if (o.zeiger) s += '<path class="ck-marke" d="M' + c + ' 4 l-8 -2 l8 16 l8 -16z"/>';
+    return svg(2 * c, 2 * c, s, 'Kreisdiagramm');
+  }
+
   window.ZZ = window.ZZ || {};
-  ZZ.plot = { koordinaten, winkel, nebenwinkel, kaestchen, saeulen, zahlenstrahl, bruch, stellentafel, fmt };
+  ZZ.plot = { koordinaten, winkel, nebenwinkel, kaestchen, saeulen, zahlenstrahl, bruch, stellentafel, graph, hundert, quader, netz, kreis, fmt, komma };
 })();

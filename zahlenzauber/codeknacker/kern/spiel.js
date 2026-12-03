@@ -17,7 +17,9 @@
 
   ZZ.schema.feld('ck', { typ: 'objekt', ergaenzen: true, standard: () => ({ xp: 0, missionen: 0, sektoren: {}, farbe: 'cyan' }), text: 'Codeknacker: Erfahrung, Missionen je Sektor, Agentenfarbe' });
 
-  /* ---------- Sektoren der Zentrale (Missionsgebiete) ---------- */
+  /* ---------- Sektoren der Zentrale (Missionsgebiete) ----------
+     Neuer Sektor: Eintrag hier (bereiche = Engine-Bereiche, farbe = CSS-Klasse). Die Zentrale zeigt nur
+     Sektoren, in denen für das Kind Themen aktiv sind (z. B. Signal-Labor erst ab Klasse 6). */
   const SEKTOREN = [
     { id: 'zahlen', name: 'Zahlen-Tresor', text: 'Große Zahlen, Rechengesetze, Teilbarkeit', bereiche: ['zahlen'], farbe: 'cyan',
       icon: '<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="5"/><path d="M24 9v5M24 34v5M9 24h5M34 24h5"/>' },
@@ -25,6 +27,8 @@
       icon: '<path d="M8 34l26-26 6 6-26 26z"/><path d="M14 28l3 3M19 23l3 3M24 18l3 3M29 13l3 3"/>' },
     { id: 'raum', name: 'Geo-Radar', text: 'Koordinaten, Winkel, Flächen', bereiche: ['raum'], farbe: 'gruen',
       icon: '<circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><path d="M24 24l11-11"/><circle cx="30" cy="30" r="2"/>' },
+    { id: 'signal', name: 'Signal-Labor', text: 'Zuordnungen, Tabellen, Graphen', bereiche: ['muster'], farbe: 'lila',
+      icon: '<path d="M6 40L18 26l8 6 16-22"/><path d="M6 8v32h36"/><circle cx="18" cy="26" r="2"/><circle cx="26" cy="32" r="2"/>' },
     { id: 'daten', name: 'Daten-Archiv', text: 'Diagramme, Häufigkeiten, Mittelwert', bereiche: ['daten'], farbe: 'pink',
       icon: '<path d="M10 38V22M19 38V12M28 38V26M37 38V17"/><path d="M6 38h36"/>' }
   ];
@@ -42,6 +46,8 @@
     return { i, name: RAENGE[i].name, xp, naechster: naechster || null, anteil: naechster ? (xp - RAENGE[i].ab) / (naechster.ab - RAENGE[i].ab) : 1 };
   }
   function sektorStand(p, id) { const s = p.ck.sektoren[id] = p.ck.sektoren[id] || { missionen: 0, best: 0 }; return s; }
+  /* aktive Themen eines Sektors (ZZ.aktiveModule liefert ohne Treffer alle – hier nicht gewollt) */
+  const sektorModule = (p, s) => ZZ.aktiveModule(p, s.bereiche).filter(m => s.bereiche.indexOf(m.bereich) >= 0);
   const sicherheitsstufe = s => 1 + Math.floor(s.missionen / MISSION.stufeAlle);
 
   function neuesProfil(name, klasse, farbe) {
@@ -100,7 +106,7 @@
   const heute = () => new Date().toISOString().slice(0, 10);
   Object.assign(G, {
     KLASSEN, SEKTOREN, RAENGE, FARBEN, MISSION, $, el, esc, zeige, overlay, schliesseOverlay, sprechToast, vorlesen, emblem,
-    rang, sektorStand, sicherheitsstufe, neuesProfil, istAgent, heute,
+    rang, sektorStand, sektorModule, sicherheitsstufe, neuesProfil, istAgent, heute,
     migriere: p => ZZ.schema.aktualisieren(p),
     spielzeiten: { regelFuer }
   });

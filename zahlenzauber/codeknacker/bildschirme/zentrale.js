@@ -79,12 +79,11 @@
     if (faellig) $('#lagebericht').insertAdjacentHTML('beforeend', '<span class="w-hinweis">🔁 ' + faellig + ' Thema' + (faellig > 1 ? 'en' : '') + ' zur Wiederholung fällig – sie kommen in den Missionen dran.</span>');
     const box = $('#sektoren'); box.innerHTML = '';
     G.SEKTOREN.forEach(s => {
-      const st = G.sektorStand(Z.P, s.id), module = ZZ.aktiveModule(Z.P, s.bereiche).filter(m => s.bereiche.indexOf(m.bereich) >= 0);
+      const st = G.sektorStand(Z.P, s.id), module = G.sektorModule(Z.P, s);
       const k = el('button', 'sektor ' + s.farbe, '<svg class="s-icon" viewBox="0 0 48 48" aria-hidden="true">' + s.icon + '</svg>' +
         '<span class="s-name">' + esc(s.name) + '</span><span class="s-text">' + esc(s.text) + '</span>' +
         '<span class="s-stand">Sicherheitsstufe ' + G.sicherheitsstufe(st) + ' · ' + st.missionen + ' Tresor' + (st.missionen === 1 ? '' : 'e') + ' geknackt</span>');
-      k.disabled = !module.length;
-      if (!module.length) k.insertAdjacentHTML('beforeend', '<span class="s-stand">Keine Themen eingeschaltet</span>');
+      if (!module.length) return;                     // keine Themen für diese Klasse / ausgeschaltet
       k.onclick = () => G.missionStart(s);
       box.appendChild(k);
     });
