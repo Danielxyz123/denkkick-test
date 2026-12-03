@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="de">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zahlenzauber</title>
+<!-- Installierbar als App (Home-Bildschirm auf iPhone und Android) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5b3fd0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zahlenzauber">
+<link rel="apple-touch-icon" href="bilder/symbol-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="bilder/symbol-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/basis.css">
+<link rel="stylesheet" href="css/profil.css">
+<link rel="stylesheet" href="css/karte.css">
+<link rel="stylesheet" href="css/kampf.css">
+<link rel="stylesheet" href="css/laden.css">
+<link rel="stylesheet" href="css/zauberbuch.css">
+<link rel="stylesheet" href="css/tiere.css">
+<link rel="stylesheet" href="css/wesen.css">
+<link rel="stylesheet" href="css/events.css">
+<link rel="stylesheet" href="css/eltern.css">
+<link rel="stylesheet" href="css/aufgaben.css">
+</head>
+<body>
+<script>
+/* Startschutz (bewusst altes JavaScript, läuft auch auf alten Geräten):
+   Startet das Spiel nicht, zeigt die Seite die Fehlermeldung statt einer leeren Seite,
+   damit Eltern sie melden können. */
+(function () {
+  var fehler = [], gestartet = false, leiste = null;
+  /* Nach dem Start: Fehler als schmale Leiste unten zeigen, mit Link zum Melden */
+  function melden(text) {
+    if (!gestartet || !document.body) return;
+    var voll = text + '\n\nGerät: ' + navigator.userAgent;
+    if (!leiste) {
+      leiste = document.createElement('div');
+      leiste.setAttribute('style', 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fff1f3;color:#7a1630;border:2px solid #ff8fa3;border-radius:12px;padding:8px 12px;font:13px/1.35 sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2)');
+      document.body.appendChild(leiste);
+    }
+    leiste.innerHTML = '<b>Fehler im Spiel:</b> <span></span><br><a href="#" id="zz-melden">Melden</a> · <a href="#" id="zz-zu">Schließen</a>';
+    leiste.querySelector('span').textContent = text;
+    leiste.querySelector('#zz-melden').href = 'mailto:mathe.zahlenzauber@gmx.de?subject=' + encodeURIComponent('Zahlenzauber: Fehler') + '&body=' + encodeURIComponent(voll);
+    leiste.querySelector('#zz-zu').onclick = function (ev) { ev.preventDefault(); leiste.parentNode.removeChild(leiste); leiste = null; };
+  }
+  window.addEventListener('error', function (e) {
+    var ort = e.filename ? ' (' + String(e.filename).split('/').pop() + ':' + e.lineno + ')' : '';
+    var text = (e.message || 'Fehler') + ort;
+    if (fehler.length < 8) fehler.push(text);
+    // „Script error.“ ohne Datei kommt aus fremden Skripten (Inhaltsblocker, Übersetzung, Erweiterungen) –
+    // nicht vom Spiel und ohne Information. Nur beim Startfehler mit anzeigen, nicht als Leiste im Spiel.
+    if (!e.filename && /^script error\.?$/i.test(String(e.message || '').trim())) return;
+    melden(text);
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason, text = 'Promise: ' + (r && (r.message || r.name) || String(r));
+    if (fehler.length < 8) fehler.push(text);
+    melden(text);
+  });
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var sichtbar = document.querySelectorAll('.screen:not([hidden])').length;
+      if (sichtbar && window.ZZ) {
+        gestartet = true;
+        // Fehler, die schon beim Laden passiert sind (z. B. eine Datei, die dieser Browser nicht versteht), gleich zeigen
+        if (fehler.length) melden(fehler.join(' | '));
+        return;
+      }
+      var text = (fehler.join('\n') || 'Kein Fehlertext (Spiel wurde nicht geladen)') + '\n\nGerät: ' + navigator.userAgent;
+      var box = document.createElement('div');
+      box.setAttribute('style', 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:#2b2350;padding:24px;font:16px/1.45 sans-serif;overflow:auto');
+      box.innerHTML = '<h2 style="margin:0 0 8px">Zahlenzauber konnte nicht starten</h2><p>Bitte diese Meldung an <b>mathe.zahlenzauber@gmx.de</b> schicken (Foto oder Text genügt):</p><pre style="white-space:pre-wrap;background:#f3efff;padding:12px;border-radius:10px;font-size:13px"></pre><p><a id="zz-mail" href="#">Per E-Mail senden</a></p>';
+      box.querySelector('pre').textContent = text;
+      box.querySelector('#zz-mail').href = 'mailto:mathe.zahlenzauber@gmx.de?subject=' + encodeURIComponent('Zahlenzauber startet nicht') + '&body=' + encodeURIComponent(text);
+      document.body.appendChild(box);
+    }, 2000);
+  });
+})();
+</script>
+
+<div class="app">
+
+  <!-- Profilwahl -->
+  <section class="screen" id="s-profile" hidden>
+    <div class="logo"><h1>Zahlenzauber</h1><p>Wer spielt heute?</p></div>
+    <div class="profilliste" id="profilliste"></div>
+    <button class="knopf gruen" id="p-datei" style="display:block;margin:24px auto 0" hidden>Speicherdatei öffnen</button>
+    <button class="knopf hell" id="p-konto" style="display:block;margin:18px auto 0" hidden>Mit Elternkonto anmelden</button>
+    <button class="textlink" id="p-import">Spielstand aus Datei laden</button>
+  </section>
+
+  <!-- Erstellen -->
+  <section class="screen" id="s-erstellen" hidden>
+    <div class="titelzeile"><h2 id="e-titel">Erschaffe deinen Zauberer</h2><button class="zurueck" id="e-zurueck">Zurück</button></div>
+    <div class="blatt erstellen">
+      <div class="vorschau" id="e-vorschau"></div>
+      <div>
+        <label class="feldgruppe"><span>Name</span><input class="feld" id="e-name" maxlength="16" autocomplete="off"></label>
+        <div class="feldgruppe klassenwahl"><span>In welche Klasse gehst du?</span><div class="wahlen" id="e-klasse"></div><small class="pflicht">Bitte wähle deine Klasse aus.</small></div>
+        <div class="feldgruppe"><span>Welches Quartal im Schuljahr?</span><div class="wahlen" id="e-quartal"></div><small class="anleitung">Automatisch: Das Spiel geht mit dem Kalender mit (Aug–Okt 1., Nov–Jan 2., Feb–Apr 3., Mai–Jul 4. Quartal).</small></div>
+        <div class="feldgruppe aussehen" id="e-aussehen"></div>
+        <button class="knopf gold" id="e-fertig">Los geht's!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Karte -->
+  <section class="screen" id="s-karte" hidden>
+    <div class="kopf" id="kopf"></div>
+    <button class="event-banner" id="event-banner" hidden></button>
+    <div class="quest" id="quest"></div>
+    <div class="gebiete" id="gebiete"></div>
+  </section>
+
+  <!-- Kampf -->
+  <section class="screen" id="s-kampf" hidden>
+    <div class="kampfleiste"><button class="zurueck" id="k-flucht">Zurück zur Karte</button></div>
+    <div class="arena" id="arena"></div>
+    <div class="aufgabe" id="aufgabe" aria-live="polite"></div>
+  </section>
+
+  <!-- Ausrüstung -->
+  <section class="screen" id="s-ausruestung" hidden>
+    <div class="kopf" id="kopf-a"></div>
+    <div class="blatt ausruestung">
+      <div class="vorschau"><div id="a-vorschau"></div><button class="knopf hell" id="a-bearbeiten">Aussehen ändern</button></div>
+      <div id="a-shop"></div>
+    </div>
+  </section>
+
+  <!-- Zauberbuch -->
+  <section class="screen" id="s-buch" hidden>
+    <div class="kopf" id="kopf-b"></div>
+    <div class="blatt rangkarte" id="b-rang"></div>
+    <div class="statgrid" id="b-stats"></div>
+    <div class="blatt"><h3>Deine Woche</h3><p class="legende"><i class="l-richtig"></i>richtig <i class="l-alle"></i>gelöst</p><div class="woche" id="b-woche"></div></div>
+    <div class="blatt"><h3>Deine Zauberkünste</h3><div class="kuenste" id="b-kuenste"></div></div>
+    <div class="blatt"><h3>Abzeichen <span class="zaehler" id="b-abz-zahl"></span></h3><div class="abzeichen" id="b-abz"></div></div>
+  </section>
+
+  <!-- Tiere -->
+  <section class="screen" id="s-tiere" hidden>
+    <div class="kopf" id="kopf-t"></div>
+    <div class="blatt" id="t-wesen-blatt"><div class="abschnitt-kopf"><h3>Zauberwesen</h3><span class="zaehler" id="w-zahl"></span></div><div id="w-inhalt"></div></div>
+    <div class="blatt"><div class="abschnitt-kopf"><h3>Deine Tiere</h3><span class="zaehler" id="t-futter"></span></div><div class="haustiere" id="t-meine"></div></div>
+    <div class="blatt"><div class="abschnitt-kopf"><h3>Neue Tiere</h3><span class="zaehler">Eier und Tierbabys</span></div><div class="eier" id="t-eier"></div></div>
+    <div class="blatt"><div class="abschnitt-kopf"><h3>Monster-Album</h3><span class="zaehler" id="t-zahl"></span></div><div class="tierliste" id="t-liste"></div></div>
+  </section>
+
+  <!-- Eltern -->
+  <section class="screen" id="s-eltern" hidden>
+    <div class="titelzeile"><h2>Elternbereich: <span id="el-name"></span></h2></div>
+    <div class="blatt">
+      <div class="feldgruppe"><span>Aussehen</span><div class="el-aussehen" id="el-aussehen"></div><small class="anleitung">Ist Ihr Kind mit seinem Zauberer nicht zufrieden? Hier lässt sich das Aussehen jederzeit ändern. Hüte, Brillen und Muster bleiben, wie sie sind.</small></div>
+      <div class="feldgruppe"><span>Klasse</span><div class="wahlen" id="el-klasse"></div></div>
+      <div class="feldgruppe"><span>Quartal im Schuljahr</span><div class="wahlen" id="el-quartal"></div><small class="anleitung" id="el-quartal-info"></small></div>
+      <div class="elternsumme" id="el-summe"></div>
+      <div class="fehlerbox" id="el-fehler" hidden></div>
+      <div id="el-module"></div>
+    </div>
+    <div class="blatt">
+      <h3>Einstellungen</h3>
+      <div class="feldgruppe" style="margin-top:12px"><span>Aufgaben vorlesen</span><div class="wahlen" id="el-vorlesen"></div><small class="anleitung">Für Kinder, die noch nicht sicher lesen: Jede Aufgabe wird automatisch vorgelesen. „Automatisch“ = in Klasse 1 an.</small></div>
+      <div class="feldgruppe" style="margin-top:12px"><span>Jahreszeiten-Event (zum Ausprobieren)</span><div class="wahlen" id="el-event"></div><small class="anleitung" id="el-event-info"></small></div>
+      <div class="reihe" style="justify-content:flex-start;margin-top:10px">
+        <button class="knopf hell" id="el-ton">Ton</button>
+        <button class="knopf hell" id="el-reset">Lernstand zurücksetzen</button>
+        <button class="knopf rot" id="el-loeschen">Profil löschen</button>
+      </div>
+    </div>
+    <div class="blatt" id="el-konto-blatt" hidden>
+      <h3>Elternkonto</h3>
+      <p class="anleitung">Mit einem Elternkonto sind alle Kinder-Profile auf jedem Gerät und in jedem Browser dabei – einfach dort anmelden. Gespeichert werden nur die E-Mail-Adresse und der Spielstand. <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p>
+      <div class="sicherung-status" id="el-konto-status"></div>
+      <div class="reihe" style="justify-content:flex-start;margin-top:12px">
+        <button class="knopf gruen" id="el-konto-an">Anmelden</button>
+        <button class="knopf hell" id="el-konto-neu">Konto anlegen</button>
+        <button class="knopf" id="el-konto-sync" hidden>Jetzt abgleichen</button>
+        <button class="knopf hell" id="el-konto-ab" hidden>Abmelden</button>
+        <a class="knopf" id="el-konto-portal" href="eltern.html" target="_blank" rel="noopener" hidden>Elternportal öffnen</a>
+        <button class="knopf rot" id="el-konto-loeschen" hidden>Konto löschen</button>
+      </div>
+    </div>
+    <div class="blatt">
+      <h3>Rückmeldungen</h3>
+      <p class="anleitung">Hier landen Aufgaben, die als <b>„Zu schwer“</b> markiert wurden. Schicken Sie uns die Liste gern per E-Mail – so können wir die Aufgaben verbessern. Namen werden nicht mitgeschickt.</p>
+      <div id="el-feedback"></div>
+      <textarea id="el-feedback-text" class="feld" rows="3" placeholder="Eigene Anmerkungen (freiwillig): Was ist zu leicht, zu schwer oder unklar?"></textarea>
+      <div class="reihe" style="justify-content:flex-start;margin-top:12px">
+        <button class="knopf gruen" id="el-feedback-senden">Per E-Mail senden</button>
+        <button class="knopf hell" id="el-feedback-leeren">Liste leeren</button>
+      </div>
+    </div>
+    <div class="blatt">
+      <h3>Spielstand dauerhaft behalten</h3>
+      <p class="anleitung" id="el-datei-text">Mit einer Speicherdatei landet jeder Fortschritt sofort in einer Datei auf dem Computer. Bei einer neuen Version des Spiels einfach auf dem Startbildschirm <b>Speicherdatei öffnen</b> wählen – und es geht genau dort weiter.</p>
+      <div class="sicherung-status" id="el-datei-status"></div>
+      <div class="reihe" style="justify-content:flex-start;margin-top:12px">
+        <button class="knopf gruen" id="el-datei-neu">Speicherdatei anlegen</button>
+        <button class="knopf hell" id="el-datei-oeffnen">Speicherdatei öffnen</button>
+        <button class="knopf" id="el-datei-erlauben" hidden>Speichern erlauben</button>
+      </div>
+    </div>
+    <div class="blatt">
+      <h3>Spielstand sichern</h3>
+      <p class="anleitung">Der Spielstand liegt nur in diesem Browser auf diesem Gerät. Sichere ihn ab und zu als Datei – damit kannst du ihn wiederherstellen oder auf ein anderes Gerät mitnehmen. Gesichert werden <b>alle</b> Profile.</p>
+      <div class="sicherung-status" id="el-sicherung-status"></div>
+      <div class="fehlerbox" id="el-speicherfehler" hidden>Der Spielstand konnte zuletzt <b>nicht gespeichert</b> werden (Speicher voll oder gesperrt, z. B. im privaten Fenster). Bitte jetzt sichern und ein normales Browserfenster verwenden.</div>
+      <div class="reihe" style="justify-content:flex-start;margin-top:12px">
+        <button class="knopf gruen" id="el-export">Spielstand sichern</button>
+        <button class="knopf hell" id="el-import">Spielstand laden</button>
+      </div>
+    </div>
+    <div class="blatt anleitung">
+      <h3>So funktioniert die Auswahl</h3>
+      <p>Module, deren Klassen zur eingestellten Klasse passen, sind automatisch aktiv. Mit dem Häkchen schaltest du einzelne Module zusätzlich an oder aus. Jedes Modul hat eigene Schwierigkeitsstufen: Nach 4 richtigen Antworten in Folge geht es eine Stufe hoch, nach 2 Fehlern in Folge eine zurück. Module mit vielen Fehlern kommen häufiger dran.</p>
+    </div>
+  </section>
+</div>
+
+<nav class="nav" id="nav">
+  <button data-nav="karte"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#9fdc7a" stroke="#3b2f7a" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="#3b2f7a" stroke-width="2"/></svg>Karte</button>
+  <button data-nav="buch"><svg viewBox="0 0 24 24"><path d="M4 4.5Q4 3 5.5 3H18v15H5.5Q4 18 4 19.5Z" fill="#5b8cff" stroke="#3b2f7a" stroke-width="2" stroke-linejoin="round"/><path d="M4 19.5Q4 21 5.5 21H18v-3" fill="#fff" stroke="#3b2f7a" stroke-width="2" stroke-linejoin="round"/><path d="M11 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6L11 13l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4Z" fill="#ffc93c"/></svg>Zauberbuch</button>
+  <button data-nav="ausruestung"><svg viewBox="0 0 24 24"><path d="M5 20 Q12 17 19 20 L14 3 Q12 1 10 3Z" fill="#8e5bea" stroke="#3b2f7a" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2" fill="#ffd23f"/></svg>Laden</button>
+  <button data-nav="tiere"><svg viewBox="0 0 24 24"><path d="M4 18 Q2 8 9 6 Q12 5 15 6 Q22 8 20 18 Q12 22 4 18Z" fill="#8fdc6a" stroke="#3b2f7a" stroke-width="2"/><circle cx="9" cy="12" r="1.8" fill="#3b2f7a"/><circle cx="15" cy="12" r="1.8" fill="#3b2f7a"/></svg>Tiere</button>
+  <button data-nav="eltern"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="#ffd23f" stroke="#3b2f7a" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#3b2f7a" stroke-width="2"/></svg>Eltern</button>
+</nav>
+
+<!-- Kern -->
+<script src="kern/engine.js"></script>
+<script src="kern/schema.js"></script>
+<script src="kern/balance.js"></script>
+<!-- Grafik -->
+<script src="grafik/bild.js"></script>
+<script src="grafik/bild-erweitert.js"></script>
+<script src="grafik/bild-objekte.js"></script>
+<script src="grafik/kunst.js"></script>
+<script src="grafik/avatar.js"></script>
+<script src="grafik/avatar-editor.js"></script>
+<script src="grafik/wesen.js"></script>
+<!-- Tiere: neue Tierart als Datei in tiere/ anlegen und hier eintragen -->
+<script src="tiere/_basis.js"></script>
+<script src="tiere/dino.js"></script>
+<script src="tiere/pferd.js"></script>
+<script src="tiere/spinne.js"></script>
+<script src="tiere/drache.js"></script>
+<script src="tiere/katze.js"></script>
+<script src="tiere/hund.js"></script>
+<script src="tiere/hai.js"></script>
+<script src="tiere/eule.js"></script>
+<!-- Spieldaten -->
+<script src="daten/welten/_basis.js"></script>
+<script src="daten/welten/wiese.js"></script>
+<script src="daten/welten/wald.js"></script>
+<script src="daten/welten/markt.js"></script>
+<script src="daten/welten/wolken.js"></script>
+<script src="daten/welten/hoehle.js"></script>
+<script src="daten/welten/riff.js"></script>
+<script src="daten/welten/vulkan.js"></script>
+<script src="daten/welten/sterne.js"></script>
+<script src="daten/laden.js"></script>
+<script src="daten/raenge.js"></script>
+<script src="daten/abzeichen.js"></script>
+<script src="daten/wesen.js"></script>
+<script src="daten/kontakt.js"></script>
+<script src="daten/lehrplan.js"></script>
+<script src="daten/server.js"></script>
+<!-- Event-System -->
+<script src="kern/ereignisse.js"></script>
+<!-- Aufgabenmodule: neue Datei in modules/ anlegen und hier eintragen -->
+<script src="modules/zahlen.js"></script>
+<script src="modules/groessen.js"></script>
+<script src="modules/formen-muster.js"></script>
+<script src="modules/daten-sach.js"></script>
+<script src="modules/zahlen-start.js"></script>
+<script src="modules/zahlenraum.js"></script>
+<script src="modules/rechnen-gross.js"></script>
+<script src="modules/groessen-mehr.js"></script>
+<script src="modules/geometrie.js"></script>
+<script src="modules/muster-daten.js"></script>
+<script src="modules/sachaufgaben-gross.js"></script>
+<script src="modules/lesefrei.js"></script>
+<!-- Jahreszeiten-Events: neue Datei in events/ anlegen und hier eintragen -->
+<script src="events/herbst.js"></script>
+<script src="events/winter.js"></script>
+<!-- Extras -->
+<script src="extras/ueberraschungen.js"></script>
+<script src="extras/zauberwesen.js"></script>
+<script src="extras/meisterpruefung.js"></script>
+<!-- Spiel: gemeinsamer Zustand, Oberfläche, Bildschirme, Start -->
+<!-- Lernstand: Wochenprotokoll und Auswertung (Plus) -->
+<script src="kern/lernprotokoll.js"></script>
+<script src="kern/lernstand.js"></script>
+<script src="kern/spielstand.js"></script>
+<script src="kern/oberflaeche.js"></script>
+<script src="kern/sicherung.js"></script>
+<script src="kern/konto.js"></script>
+<script src="bildschirme/profil.js"></script>
+<script src="bildschirme/karte.js"></script>
+<script src="bildschirme/kampf.js"></script>
+<script src="bildschirme/laden.js"></script>
+<script src="bildschirme/zauberbuch.js"></script>
+<script src="bildschirme/tiere.js"></script>
+<script src="bildschirme/eltern.js"></script>
+<script src="kern/spielzeiten.js"></script>
+<script src="kern/training.js"></script>
+<script src="kern/wiederholen.js"></script>
+<script src="kern/loesungswege.js"></script>
+<script src="daten/loesungswege-mathe.js"></script>
+<script src="kern/start.js"></script>
+<script src="kern/umzug.js"></script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:#e8590c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92">TESTVERSION</div></body></html>

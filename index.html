@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Denkkick – Lernspiele für Kinder</title>
+<meta name="description" content="Denkkick: Lernspiele ohne Werbung und ohne Tracking. Zahlenzauber – das Mathe-Abenteuer für die Grundschule (Klasse 1–4).">
+<link rel="icon" href="zahlenzauber/bilder/symbol-192.png">
+<link rel="apple-touch-icon" href="zahlenzauber/bilder/symbol-180.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #241c4a; background: #f4f1ff; }
+  .kopf { position: relative; background: linear-gradient(135deg, #3b2a8f, #5b3fd0 60%, #7a5cf0); color: #fff; padding: 56px 20px 72px; text-align: center; }
+  .marke { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  .marke span { color: #ffd166; }
+  @media (max-width: 480px) { .kopf { padding-top: 64px; } }   /* Platz für „Für Eltern“ */
+  .kopf p { margin: 10px auto 0; max-width: 560px; font-size: 1.1rem; opacity: .92; }
+  main { position: relative; z-index: 1; max-width: 920px; margin: -40px auto 0; padding: 0 20px 40px; }   /* Karten über dem Kopf */
+  .spiele { display: flex; flex-wrap: wrap; gap: 20px; }
+  .spiel { flex: 1 1 300px; background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(43, 30, 110, .12); display: flex; flex-direction: column; }
+  .spiel img { width: 72px; height: 72px; border-radius: 18px; }
+  .spiel h2 { margin: 14px 0 2px; font-size: 1.45rem; }
+  .stufe { align-self: flex-start; font-size: .85rem; font-weight: 700; color: #5b3fd0; background: #ece7ff; border-radius: 999px; padding: 2px 10px; }
+  .spiel p { margin: 12px 0 18px; color: #4a4370; flex: 1 1 auto; }
+  .knopf { display: inline-block; text-align: center; background: #5b3fd0; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 14px; }
+  .knopf:hover, .knopf:focus { background: #4a30bd; }
+  .eltern-link { position: absolute; top: 16px; right: 16px; color: #fff; text-decoration: none; font-weight: 700; font-size: .95rem; background: rgba(255, 255, 255, .16); border-radius: 999px; padding: 6px 14px; }
+  .eltern-link:hover, .eltern-link:focus { background: rgba(255, 255, 255, .28); }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+  .knopf.zweit { background: #ece7ff; color: #3b2a8f; }
+  .knopf.zweit:hover, .knopf.zweit:focus { background: #ddd4ff; }
+  .bald { opacity: .75; }
+  .bald .platzhalterbild { width: 72px; height: 72px; border-radius: 18px; background: #e4def9; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+  .bald .knopf { background: #c9c0ea; cursor: default; }
+  .werte { margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 0; list-style: none; }
+  .werte li { background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: .95rem; box-shadow: 0 2px 8px rgba(43, 30, 110, .08); }
+  footer { text-align: center; padding: 24px 20px 40px; font-size: .9rem; color: #6b6290; }
+  footer a { color: #4a30bd; margin: 0 8px; }
+</style>
+</head>
+<body>
+<header class="kopf">
+  <a class="eltern-link" href="zahlenzauber/eltern.html">👪 Für Eltern</a>
+  <h1 class="marke">Denk<span>kick</span></h1>
+  <p>Lernspiele, die Kinder gerne spielen – ohne Werbung, ohne Tracking.</p>
+</header>
+<main>
+  <div class="spiele">
+    <section class="spiel">
+      <img src="zahlenzauber/bilder/symbol-192.png" alt="">
+      <h2>Zahlenzauber</h2>
+      <span class="stufe">Mathe · Klasse 1–4</span>
+      <p>Ein Mathe-Abenteuer mit Zauberwesen, Welten und Meisterprüfungen. Die Aufgaben passen sich dem Kind an und folgen dem Lehrplan.</p>
+      <div class="knoepfe">
+        <a class="knopf" href="zahlenzauber/">Jetzt spielen</a>
+        <a class="knopf zweit" href="zahlenzauber/eltern.html">Elternportal</a>
+      </div>
+    </section>
+    <section class="spiel bald">
+      <div class="platzhalterbild" aria-hidden="true">🔐</div>
+      <h2>Codeknacker</h2>
+      <span class="stufe">ab Klasse 5</span>
+      <p>Knobeln, Logik und Mathe für Ältere. In Arbeit.</p>
+      <span class="knopf" aria-disabled="true">Kommt bald</span>
+    </section>
+  </div>
+  <ul class="werte">
+    <li>✓ keine Werbung</li><li>✓ kein Tracking</li><li>✓ läuft im Browser und offline</li><li>✓ Elternbereich</li>
+  </ul>
+</main>
+<footer>
+  <a href="zahlenzauber/eltern.html">Elternportal</a>·<a href="impressum.html">Impressum</a>·<a href="zahlenzauber/datenschutz.html">Datenschutz</a>
+</footer>
+<div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:#e8590c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92">TESTVERSION</div></body>
+</html>
