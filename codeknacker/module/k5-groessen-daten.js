@@ -74,7 +74,7 @@
       const w = daten.map(d => d.wert);
       if (stufe === 1) {
         const d = h.wahl(daten);
-        return { frage: 'Wie viele Signale wurden bei <b>' + d.name + '</b> abgefangen?', antwort: d.wert, bild, erklaerung: 'Die Säule ' + d.name + ' reicht bis ' + d.wert + '.' };
+        return { frage: 'Wie viele Signale wurden bei <b>' + d.name + '</b> abgefangen?', antwort: d.wert, bild, erklaerung: 'Die Säule ' + d.name + ' reicht bis ' + d.wert + '.', weg: { art: 'ablesen', name: d.name, w: d.wert, schritt } };
       }
       if (stufe === 2) {
         if (h.zufall(0, 1)) {
@@ -101,12 +101,12 @@
       if (stufe === 1) {
         const n = h.zufall(7, 23), fuenfer = Math.floor(n / 5), rest = n % 5;
         const striche = Array(fuenfer).fill('<span class="fuenfer">||||</span>').join(' ') + ' ' + '|'.repeat(rest);
-        return { frage: 'Wie viele Striche sind es?<div class="strichliste">' + striche + '</div>', antwort: n, erklaerung: fuenfer + ' Fünferbündel und ' + rest + ' Striche: ' + fuenfer + ' · 5 + ' + rest + ' = ' + n };
+        return { frage: 'Wie viele Striche sind es?<div class="strichliste">' + striche + '</div>', antwort: n, erklaerung: fuenfer + ' Fünferbündel und ' + rest + ' Striche: ' + fuenfer + ' · 5 + ' + rest + ' = ' + n, weg: { art: 'strichZaehlen', n } };
       }
       const zeichen = ['▲', '●', '■'], z = h.wahl(zeichen), roh = [];
       for (let i = 0; i < h.zufall(14, 20); i++) roh.push(h.wahl(zeichen));
       const anz = roh.filter(x => x === z).length;
-      return { frage: 'Wie oft kommt <b>' + z + '</b> im abgefangenen Code vor?<div class="rohdaten">' + roh.join(' ') + '</div>', antwort: anz, erklaerung: z + ' kommt ' + anz + '-mal vor. Tipp: Beim Zählen abhaken!' };
+      return { frage: 'Wie oft kommt <b>' + z + '</b> im abgefangenen Code vor?<div class="rohdaten">' + roh.join(' ') + '</div>', antwort: anz, erklaerung: z + ' kommt ' + anz + '-mal vor. Tipp: Beim Zählen abhaken!', weg: { art: 'haeufigkeit', z, anz } };
     }
   });
 })();

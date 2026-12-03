@@ -23,7 +23,7 @@
         return {
           frage: 'Welche Ziffer steht bei den <b>' + BEI[pos] + '</b>?',
           hinweis: 'Zahl: ' + fmt(zahl), bild: P.stellentafel(zahl, { stellen }), antwort: ziffer,
-          erklaerung: 'In der Stellenwerttafel steht unter „' + ST[pos] + '“ die ' + ziffer + '.'
+          erklaerung: 'In der Stellenwerttafel steht unter „' + ST[pos] + '“ die ' + ziffer + '.', weg: { art: 'stelle', z: zahl, pos }
         };
       }
       const teile = [], namen = [[1e9, 'Milliarde', 'Milliarden'], [1e6, 'Million', 'Millionen'], [1e3, 'Tausend', 'Tausend'], [1, '', '']];
@@ -135,7 +135,7 @@
       }
       const prim = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97], nicht = [21, 27, 33, 39, 49, 51, 57, 63, 69, 77, 81, 87, 91, 93];
       const p = h.wahl(prim), opt = h.mische([p].concat(h.mische(nicht).slice(0, 3)));
-      return { frage: 'Welche Zahl ist eine <b>Primzahl</b>?', typ: 'auswahl', optionen: opt, antwort: p, erklaerung: p + ' hat nur die Teiler 1 und ' + p + '.' };
+      return { frage: 'Welche Zahl ist eine <b>Primzahl</b>?', typ: 'auswahl', optionen: opt, antwort: p, erklaerung: p + ' hat nur die Teiler 1 und ' + p + '.', weg: { art: 'primzahl', p, andere: opt.filter(x => x !== p).join(' ') } };
     }
   });
 
@@ -147,14 +147,14 @@
       if (stufe === 1) {
         const n = h.wahl([2, 3, 4, 5, 6, 8]), z = h.zufall(1, n - 1), opt = new Set([z + '/' + n]);
         while (opt.size < 4) opt.add(h.zufall(1, 7) + '/' + h.wahl([2, 3, 4, 5, 6, 8]));
-        return { frage: 'Welcher Bruchteil ist gefärbt?', typ: 'auswahl', optionen: h.mische(Array.from(opt)), antwort: z + '/' + n, bild: P.bruch(n, z, h.wahl(['kreis', 'streifen'])), erklaerung: z + ' von ' + n + ' gleich großen Teilen = ' + z + '/' + n };
+        return { frage: 'Welcher Bruchteil ist gefärbt?', typ: 'auswahl', optionen: h.mische(Array.from(opt)), antwort: z + '/' + n, bild: P.bruch(n, z, h.wahl(['kreis', 'streifen'])), erklaerung: z + ' von ' + n + ' gleich großen Teilen = ' + z + '/' + n, weg: { art: 'bruchAblesen', z, n } };
       }
       if (stufe === 2) {
         const n = h.wahl([2, 3, 4, 5, 10]), z = h.zufall(1, n - 1), g = n * h.zufall(2, 12) * h.wahl([1, 10]);
         return { frage: z + '/' + n + ' von ' + g + ' m = ☐', einheit: 'm', antwort: g / n * z, erklaerung: g + ' : ' + n + ' = ' + g / n + ', mal ' + z + ' = ' + g / n * z, weg: { art: 'anteil', z, n, g } };
       }
       const n = h.wahl([2, 3, 4, 5]), z = h.zufall(1, n - 1), k = h.zufall(2, 6);
-      return { frage: 'Kürze: ' + z * k + '/' + n * k + ' = ☐/' + n, antwort: z, erklaerung: 'Zähler und Nenner durch ' + k + ' teilen: ' + z + '/' + n };
+      return { frage: 'Kürze: ' + z * k + '/' + n * k + ' = ☐/' + n, antwort: z, erklaerung: 'Zähler und Nenner durch ' + k + ' teilen: ' + z + '/' + n, weg: { art: 'kuerzen', z, n, k } };
     }
   });
 })();

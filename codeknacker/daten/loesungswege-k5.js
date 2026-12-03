@@ -128,7 +128,26 @@
     lage: w => ['Parallel: überall gleicher Abstand, sie schneiden sich nie.', 'Senkrecht: Sie schneiden sich im rechten Winkel – prüfe mit dem Geodreieck.', 'Hier: ' + w.l + '.'],
     abstand: w => ['Der Abstand ist der kürzeste Weg von P zur Geraden – er steht senkrecht auf g.', 'Zähle die Kästchen: ' + Math.max(w.p, w.g) + ' − ' + Math.min(w.p, w.g) + ' = ' + Math.abs(w.p - w.g), 'Also ' + Math.abs(w.p - w.g) + ' cm.'],
     viereck: w => ['Prüfe: Sind alle Seiten gleich lang? Gibt es rechte Winkel? Wie viele Paare paralleler Seiten?', VIERECK[w.n]],
-    achsen: w => ['Eine Symmetrieachse teilt die Figur in zwei Hälften, die beim Falten genau aufeinanderpassen.', ACHSE[w.n], 'Also ' + w.z + ' Symmetrieachse' + (w.z === 1 ? '' : 'n') + '.']
+    achsen: w => ['Eine Symmetrieachse teilt die Figur in zwei Hälften, die beim Falten genau aufeinanderpassen.', ACHSE[w.n], 'Also ' + w.z + ' Symmetrieachse' + (w.z === 1 ? '' : 'n') + '.'],
+    /* ältere Aufgabenarten, die bisher keinen Lösungsweg hatten */
+    stelle: w => {
+      const ziffer = Math.floor(w.z / Math.pow(10, w.pos)) % 10;
+      return ['Trage die Zahl von rechts in die Stellenwerttafel ein: Einer, Zehner, Hunderter, Tausender, …', 'Die ' + ST[w.pos] + ' sind die ' + (w.pos + 1) + '. Stelle von rechts.', 'Dort steht die ' + ziffer + '.'];
+    },
+    primzahl: w => {
+      const zerlegt = w.andere.split(' ').map(Number).map(n => { let d = 2; while (n % d) d++; return d + ' · ' + n / d + ' = ' + n + ' – also keine Primzahl.'; });
+      return ['Eine Primzahl hat genau zwei Teiler: 1 und sich selbst. Suche bei jeder Zahl einen kleineren Teiler.'].concat(zerlegt, [w.p + ' lässt sich nicht so zerlegen: Primzahl.']);
+    },
+    bruchAblesen: w => ['Zähle alle gleich großen Teile: ' + w.n + '. Das ist der Nenner (unten).', 'Zähle die gefärbten Teile: ' + w.z + '. Das ist der Zähler (oben).', 'Bruch: ' + w.z + '/' + w.n],
+    kuerzen: w => ['Kürzen heißt: Zähler und Nenner durch dieselbe Zahl teilen. Hier passt ' + w.k + '.', w.z * w.k + ' : ' + w.k + ' = ' + w.z, w.n * w.k + ' : ' + w.k + ' = ' + w.n, 'Gekürzt: ' + w.z + '/' + w.n],
+    ablesen: w => ['Suche die Säule ' + w.name + '. Ein Kästchen an der Achse sind ' + w.schritt + '.', 'Gehe von der oberen Kante waagerecht nach links zur Achse und lies ab: ' + w.w + '.'],
+    strichZaehlen: w => {
+      const f = Math.floor(w.n / 5), r = w.n % 5;
+      return ['Ein Bündel (4 Striche und ein Querstrich) sind 5.', f + ' · 5 = ' + 5 * f].concat(r ? [5 * f + ' + ' + r + ' = ' + w.n] : ['Keine einzelnen Striche übrig: ' + w.n]);
+    },
+    haeufigkeit: w => ['Gehe den Code Zeichen für Zeichen durch und mache für jedes ' + w.z + ' einen Strich.', 'Gezählte Zeichen abhaken – so zählst du nichts doppelt.', 'Ergebnis: ' + w.anz + '-mal ' + w.z + '.'],
+    rechteckEcke: w => ['Die Seiten des Rechtecks liegen parallel zu den Achsen.', 'Die fehlende Ecke hat dieselbe x-Koordinate wie die Ecke darüber oder darunter und dieselbe y-Koordinate wie die Ecke daneben.',
+      w.name + '(' + w.x + '|' + w.y + '): Die ' + w.achse + '-Koordinate ist ' + w[w.achse] + '.']
   };
   Object.keys(NEU).forEach(k => L.art(k, NEU[k]));
 })();

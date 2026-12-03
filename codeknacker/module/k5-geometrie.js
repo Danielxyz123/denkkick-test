@@ -36,7 +36,7 @@
       const ecken = [{ x: x1, y: y1, name: 'A' }, { x: x2, y: y1, name: 'B' }, { x: x2, y: y2, name: 'C' }, { x: x1, y: y2, name: 'D' }];
       const fehlt = h.zufall(0, 3), sichtbar = ecken.filter((e, i) => i !== fehlt), d = ecken[fehlt], achse = h.wahl(['x', 'y']);
       return { frage: 'ABCD soll ein <b>Rechteck</b> werden. Welche <b>' + achse + '-Koordinate</b> hat ' + d.name + '?', antwort: d[achse],
-        bild: P.koordinaten({ max: 10, punkte: sichtbar }), erklaerung: d.name + koord(d) + ': Gegenüberliegende Seiten sind gleich lang und parallel.' };
+        bild: P.koordinaten({ max: 10, punkte: sichtbar }), erklaerung: d.name + koord(d) + ': Gegenüberliegende Seiten sind gleich lang und parallel.', weg: { art: 'rechteckEcke', name: d.name, x: d.x, y: d.y, achse } };
     }
   });
 
