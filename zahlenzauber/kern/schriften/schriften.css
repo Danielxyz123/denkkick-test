@@ -1,12 +1,12 @@
 /* =====================================================================
    DENKKICK – Schriften (gemeinsamer Kern) – nur selbst ausgeliefert, keine externen Quellen
    Fredoka (Titel Zauberwelt, Labor „jung“) und Nunito (Text), beide SIL Open Font License 1.1.
-   Erwartete Dateien in diesem Ordner (variable Schnitte, Untermengen Latin + Latin-Ext + Kyrillisch):
+   Erwartete Dateien in diesem Ordner (variable Schnitte, Untermenge Latin + Mathe-Zeichen):
      fredoka.woff2   Gewichte 300–700
      nunito.woff2    Gewichte 200–1000
      OFL.txt         Lizenztext (Pflicht bei Weitergabe)
-   Beschaffung und Ablage: Leitstand/betrieb (Entscheidung des Nutzers 04.12.2026, F1). Erst dann diese Datei
-   neben kern/rahmen.css einbinden – vorher würde der Browser nach fehlenden Dateien fragen.
+   Beschafft am 04.12.2026 (Entscheidung des Nutzers, F1); eingebunden in Zahlenzauber (index.html). Weitere Produkte binden diese Datei
+   bei der Umstellung auf den Design-Rahmen (Etappe 2/3) neben kern/rahmen.css ein.
    Fehlt eine Datei trotzdem, greifen die Systemschriften aus --dk-schrift-* (font-display: swap: Text sofort sichtbar).
    ===================================================================== */
 @font-face {

@@ -5,7 +5,7 @@
    Version, ohne Internet die zuletzt geladene. Der Spielstand (localStorage)
    wird hier nicht angefasst und bleibt bei Updates erhalten.
    ===================================================================== */
-const CACHE = 'zahlenzauber-v2';
+const CACHE = 'zahlenzauber-v3';   // v3: Schriften lokal (alter Zwischenspeicher mit Google-Fonts-Antworten wird gelöscht)
 const START = ['./', './index.html', './manifest.webmanifest', './bilder/symbol-192.png', './bilder/symbol-512.png'];
 
 self.addEventListener('install', e => {
@@ -23,13 +23,12 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const eigen = url.origin === self.location.origin;
-  const schrift = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if (!eigen && !schrift) return;
+  if (!eigen) return;                    // nur eigene Dateien (keine externen Quellen)
   // Eigene Dateien immer beim Server nachfragen (kein veralteter Browser-Zwischenspeicher nach Updates)
-  const frisch = eigen ? fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })) : fetch(req);
+  const frisch = fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
   e.respondWith(
     frisch.then(antwort => {
-      if (antwort && (antwort.ok || antwort.type === 'opaque')) {
+      if (antwort && antwort.ok) {
         const kopie = antwort.clone();
         caches.open(CACHE).then(c => c.put(req, kopie));
       }
