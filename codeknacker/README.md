@@ -11,7 +11,7 @@ Live auf **www.denkkick.de/codeknacker/** (seit 2026-12-03), Testversion auf tes
 | `kern/spiel.js` | Zustand, Profile, Ränge, Sektoren, Plus-Erkennung, Schnittstelle `ZZ.spiel` für den gemeinsamen Kern |
 | `kern/start.js` | Start: letzter Agent oder Auswahl |
 | `bildschirme/` | `zentrale.js` (Agentenwahl, neuer Agent, Zentrale), `mission.js` (Tresor), `eltern.js` (Elternbereich) |
-| `module/_hilfen.js` | gemeinsame Hilfen für Module (`ZZ.ckHilfen`: ggT, kürzen, Bruch-HTML, Wertetabelle, `antwortKomma`) |
+| `module/_hilfen.js` | gemeinsame Hilfen für Module (`ZZ.ckHilfen`: ggT, kürzen, Bruch-HTML, **`formelAufgabe`/`feld`/`zahl`/`op`** für Formeln mit echtem Feld, Wertetabelle, `antwortKomma`) |
 | `module/k5-*.js`, `module/k6-*.js` | Aufgaben je Klasse und Sektor (`ck-…`). „Brüche erkennen“ (Klasse 6) ist für Klasse 5 im Elternbereich zuschaltbar (`optional: true`, Hinweis „für Klasse 5 freiwillig einschaltbar“) |
 | `grafik/plot.js` | Visualisierung als SVG (`ZZ.plot`): Koordinatensystem (+ Spiegelachse), Winkel, Nebenwinkel, Kästchenpapier, Säulen- und Kreisdiagramm/Glücksrad, Zahlenstrahl (auch Dezimal), Brüche, Stellentafel, **Graphen von Zuordnungen**, Hunderterfeld, Quader, Würfelnetze, Strecke/Strahl/Gerade, Winkelmesser, Kreis mit Radius |
 | `daten/sektor-texte.js` | Texte der Missionsgebiete je Klasse (`ZZ.ckSektorText`), z. B. Kl. 6 Zahlen-Tresor: Brüche, Dezimalzahlen … |
@@ -52,16 +52,25 @@ Lehrplan: Q1 gleichnamig, Q2 ungleichnamig, Q3 mal und geteilt. „Brüche erken
   „x von 6 Schlössern geknackt“.
 - Tastatur: sichtbarer Fokusrahmen (gelb), nach jeder neuen Aufgabe liegt der Fokus in der Aufgabe (erste Antwort bzw.
   Aufgabenfeld); Enter auf einem Knopf löst nur diesen aus (nicht zusätzlich das Seiten-Kürzel).
+- **Lücken als echtes Feld (DK.formel 1.0.0):** Aufgaben mit Lücke liefern `formel` (eine Zeile oder mehrere, z. B.
+  `x + 5 = 12` und darunter `x = ☐`) mit genau einem Feld `antwort`. Brüche stehen als Zähler über Nenner, die Lücke
+  sitzt an ihrer Stelle (Zähler, Hochzahl, Basis …). Tastenfeld und Tastatur schreiben ins Feld, Tippen ins Feld geht
+  auch (Punkt → Komma, nur erlaubte Zeichen); Enter prüft, Tab geht weiter. Auf Touch-Geräten bleibt die
+  Bildschirmtastatur zu (`inputmode=none`), weil das Tastenfeld schon da ist. Vorlesen: `DK.formel.sprich`
+  („3 Viertel gleich Lücke Achtel“) bzw. `sprich` der Aufgabe. `frage` bleibt Klartext („3/4 = ☐/8“) für
+  Lernprotokoll und Elternbereich. Ausnahme: Lücke in einer Wertetabelle (keine Formel) bleibt ☐.
 - Bilder in `.bild` brechen um (zwei Bruchstreifen untereinander unter ~640 px) und werden nie breiter als die Aufgabe.
 
 ## Neues Modul
 
 1. In die passende Datei `module/k<Klasse>-<Sektor>.js` (oder neue Datei + Eintrag in `index.html`).
 2. Aufbau wie `modules/_vorlage.js`, Kennung mit `ck-`, Klassen z. B. `[6]` oder `[5, 6]`, Bilder über `ZZ.plot`, Hilfen über `ZZ.ckHilfen`.
-3. Antworten ohne Tausender-Abstand (`antwortKomma`), Anzeige mit `ZZ.plot.fmt`/`komma`.
-4. Lösungsweg: `weg: { art, … }` (nur Zahlen und Texte – Listen als Text „4 7 9“) und die Art in `daten/loesungswege-k<Klasse>.js` anmelden. Rechenschritte als „x op y = z“ mit ganzen Zahlen.
-5. Startquartal in `daten/lehrplan.js` eintragen (fehlt der Eintrag: ab 1. Quartal).
-6. `tests/codeknacker.test.js` prüft automatisch alle Module (gültige Aufgaben, Auswahl enthält die Antwort, Sektoren je Klasse) und rechnet jeden Lösungsweg nach.
+3. Lücke in einer Rechnung: `...formelAufgabe('Kürze:', F.reihe(F.bruch(6, 8), F.gleich, F.bruch(feld(3), 4)))` (F = `DK.formel`),
+   nie „☐“ als Text – `tests/codeknacker.test.js` prüft das für alle Module.
+4. Antworten ohne Tausender-Abstand (`antwortKomma`), Anzeige mit `ZZ.plot.fmt`/`komma`.
+5. Lösungsweg: `weg: { art, … }` (nur Zahlen und Texte – Listen als Text „4 7 9“) und die Art in `daten/loesungswege-k<Klasse>.js` anmelden. Rechenschritte als „x op y = z“ mit ganzen Zahlen.
+6. Startquartal in `daten/lehrplan.js` eintragen (fehlt der Eintrag: ab 1. Quartal).
+7. `tests/codeknacker.test.js` prüft automatisch alle Module (gültige Aufgaben, Auswahl enthält die Antwort, Sektoren je Klasse) und rechnet jeden Lösungsweg nach.
 
 ## Noch offen
 

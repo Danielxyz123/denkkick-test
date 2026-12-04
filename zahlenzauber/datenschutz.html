@@ -16,27 +16,31 @@
   .kasten { background: #f3f0ff; border-radius: 12px; padding: 12px 16px; margin: 16px 0; }
   .entwurf { background: #fff3c2; border-radius: 12px; padding: 10px 16px; margin: 12px 0; }
   small { color: #6b6290; } ul { padding-left: 1.3em; } li { margin: 3px 0; }
+  main { overflow-wrap: break-word; }
+  @media (max-width: 480px) { main { padding: 16px 16px 40px; } h1 { font-size: 1.45rem; } h2 { margin-top: 24px; } }
 </style>
 </head>
 <body>
 <main>
 <a class="zurueck" href="../">← Zurück zu Denkkick</a>
 <h1>Datenschutzerklärung</h1>
-<small>Stand: Dezember 2026</small>
+<small>Fassung 2 vom 4. Dezember 2026 · Einwilligungstext <span id="fassung">konto-2026-12</span></small>
 <p class="entwurf"><b>Entwurf.</b> Dieser Text wird vor der Veröffentlichung rechtlich geprüft. Markierte Stellen <span class="platzhalter">[…]</span> werden noch ergänzt.</p>
 
 <h2>Auf einen Blick</h2>
 <ul>
   <li>Denkkick (Zahlenzauber, Codeknacker, Denkkick Labor und Elternportal) kommt <b>ohne Werbung, ohne Tracking und ohne Analyse-Dienste</b> aus. Wir geben keine Daten weiter und verkaufen keine Daten.</li>
-  <li><b>Ohne Elternkonto</b> bleibt der Spielstand nur im Browser Ihres Geräts. Wir erhalten ihn nicht.</li>
-  <li><b>Mit Elternkonto (freiwillig)</b> speichern wir Ihre E-Mail-Adresse, Ihr Passwort (nur verschlüsselt) und den Spielstand der Familie auf einem Server in der EU, damit er auf allen Geräten da ist.</li>
+  <li>Ihr Kind kann <b>sofort ohne Anmeldung</b> spielen. <b>Ohne Elternkonto</b> bleibt der Spielstand nur im Browser Ihres Geräts; wir erhalten ihn nicht.</li>
+  <li><b>Mit Elternkonto (freiwillig, nur mit Ihrer Einwilligung)</b> speichern wir Ihre E-Mail-Adresse, Ihr Passwort (nur verschlüsselt) und den Spielstand der Familie auf einem Server in der EU, damit er auf allen Geräten da ist.</li>
+  <li>Die Geräte Ihres Kindes verbinden Sie mit einem <b>Code zum Eintippen</b>. Das Kind braucht kein Passwort und keine E-Mail-Adresse.</li>
   <li>Daten von Kindern geben wir <b>nicht an KI-Dienste</b> weiter. Für Kinder genügt ein Spitzname.</li>
-  <li>Sie können das Konto jederzeit selbst löschen.</li>
+  <li>Ihre Einwilligung können Sie jederzeit widerrufen: Dann löschen wir das Konto (<a href="#widerruf">Abschnitt 12</a>).</li>
 </ul>
 
 <div class="kasten">
   <b>Für Kinder erklärt:</b> Dein Spielstand – also dein Spitzname, wie weit du bist und was du gesammelt hast – wird auf deinem Gerät gespeichert.
   Nur wenn deine Eltern ein Elternkonto haben, liegt er auch auf unserem Computer im Internet, damit du auf jedem Gerät weiterspielen kannst.
+  Deine Eltern können dein Gerät mit ihrem Konto verbinden. Dafür tippst du einen Code ein, den sie dir zeigen. Sag den Code niemand anderem.
   Niemand bekommt deine Daten für Werbung. Schreib deinen echten Namen nicht ins Spiel – ein Spitzname reicht.
 </div>
 
@@ -56,38 +60,56 @@ GitHub ist unter dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). 
 <p>Damit Ihr Kind lernen und spielen kann, speichert Denkkick im Browser-Speicher Ihres Geräts (localStorage, IndexedDB und für die Offline-Nutzung der Cache des Browsers):</p>
 <ul>
   <li>je Kind: Spitzname, Aussehen der Spielfigur, Klasse, Schulform und Quartal, Lernstand je Aufgabenbereich, Denkprofil, Spielfortschritt (z. B. Münzen, Tiere, Abzeichen), Einstellungen und Spielzeiten,</li>
-  <li>Einstellungen des Geräts (z. B. Ton), eine zufällige Gerätekennung (für den Abgleich mit dem Elternkonto) und, wenn Sie angemeldet sind, Ihre Anmeldung.</li>
+  <li>Einstellungen des Geräts (z. B. Ton) und, ob und wann der Hinweis „Fortschritt sichern“ gezeigt wurde,</li>
+  <li>nur mit Elternkonto: Ihre Anmeldung bzw. die Anmeldung des verbundenen Geräts (Abschnitt 4a) und eine zufällige Gerätekennung für den Abgleich,</li>
+  <li>nur beim Anlegen eines Kontos: Ihre E-Mail-Adresse und die Fassung des Einwilligungstextes, bis Sie die E-Mail bestätigt haben (damit wir Sie danach nicht noch einmal fragen müssen). Mit der Bestätigung wird dieser Eintrag gelöscht.</li>
 </ul>
-<p>Diese Daten werden ohne Elternkonto <b>nicht an uns übertragen</b>. Die Speicherung ist für den von Ihnen gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); eine Einwilligung ist dafür nicht nötig.
+<p>Ohne Konto nimmt Denkkick <b>keinen Kontakt zu unserem Server</b> auf; die Daten werden nicht an uns übertragen. Wir zählen Geräte ohne Konto nicht.
+Nach einigen Spieltagen zeigt das Spiel höchstens einmal pro Woche den Hinweis, den Fortschritt zu sichern; das Kind wird dabei nie nach Daten gefragt, sondern gebeten, die Eltern zu holen. Die Speicherung ist für den von Ihnen gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); eine Einwilligung ist dafür nicht nötig.
 Sie können die Daten jederzeit löschen, indem Sie die Website-Daten im Browser löschen oder ein Profil im Elternbereich entfernen.</p>
 <p><b>Wichtig:</b> Browser können diese Daten selbst löschen (z. B. Safari nach sieben Tagen ohne Besuch, beim Bereinigen oder im privaten Fenster).
 Sichern Sie den Spielstand deshalb im Elternbereich als Datei oder nutzen Sie ein Elternkonto. Die Sicherungsdatei wird nur auf Ihrem Gerät gespeichert.</p>
 
-<h2>4. Elternkonto (freiwillig)</h2>
+<h2 id="konto">4. Elternkonto (freiwillig, mit Einwilligung)</h2>
 <p>Ein Elternkonto dürfen nur volljährige Erziehungsberechtigte anlegen. Dafür verarbeiten wir:</p>
 <ul>
   <li><b>Ihre E-Mail-Adresse</b> und Ihr <b>Passwort</b> (nur als Hash gespeichert, nie im Klartext),</li>
   <li>den <b>Spielstand der Familie</b> mit den in Abschnitt 3 genannten Daten aller Kinder-Profile sowie den Zeitpunkt des letzten Abgleichs und die Gerätekennung,</li>
   <li>Ihre <b>Elterneinstellungen</b> (z. B. Zeiten, Sperren, Freischaltungen je Kind) und, falls freigeschaltet, den <b>Plus-Status</b> (Laufzeit, interne Notiz),</li>
+  <li>den <b>Nachweis Ihrer Einwilligung</b>: welche Fassung des Textes Sie wann erteilt haben – ohne IP-Adresse oder Geräteangaben,</li>
   <li><b>Anmeldedaten</b> beim Dienstleister: Zeitpunkte von Registrierung und Anmeldung, IP-Adresse und Browser-Kennung in dessen Server-Protokollen.</li>
 </ul>
-<p><b>Zweck:</b> Konto bereitstellen, Spielstand zwischen Geräten abgleichen, Elternportal und Elterneinstellungen anbieten.
-<b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. b DSGVO (Nutzungsvertrag nach unseren <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>); für die Server-Protokolle Art. 6 Abs. 1 lit. f DSGVO (Sicherheit).
-Ohne E-Mail-Adresse und Passwort kann kein Konto angelegt werden; ohne Konto ist Denkkick trotzdem vollständig nutzbar.</p>
+<p><b>Zweck:</b> Konto bereitstellen, Spielstand zwischen Geräten abgleichen, Geräte Ihrer Kinder verbinden (Abschnitt 4a), Elternportal und Elterneinstellungen anbieten.</p>
+<p><b>Rechtsgrundlage:</b> Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), für Kinder unter 16 Jahren als Einwilligung der Eltern (Art. 8 DSGVO). Sie geben sie beim Anlegen des Kontos mit einem eigenen Haken, getrennt von den <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>; wirksam wird sie, wenn Sie Ihre E-Mail-Adresse bestätigt haben.
+Die Einwilligung ist freiwillig; ohne sie können Sie Denkkick vollständig ohne Konto nutzen. Sie können sie jederzeit widerrufen (<a href="#widerruf">Abschnitt 12</a>); dann löschen wir Ihr Konto, die Spielstände Ihrer Kinder auf dem Server und alle Geräteverbindungen. Die bis dahin erfolgte Verarbeitung bleibt rechtmäßig; die Spielstände auf Ihren Geräten bleiben erhalten.
+Den Einwilligungsnachweis speichern wir, solange Ihr Konto besteht (Art. 6 Abs. 1 lit. c i. V. m. Art. 7 Abs. 1 DSGVO). Für die Server-Protokolle unseres Dienstleisters und den Schutz vor Missbrauch gilt Art. 6 Abs. 1 lit. f DSGVO (Sicherheit).</p>
+<p>Konten, die vor dieser Fassung angelegt wurden, fragen wir beim nächsten Anmelden nach der Einwilligung; ohne sie findet kein Abgleich statt. Konten ohne Einwilligung löschen wir frühestens drei Monate nach der Umstellung <span class="platzhalter">[Stichtag wird ergänzt]</span>.</p>
 <p>Beim Anlegen des Kontos und für „Passwort vergessen“ erhalten Sie eine E-Mail mit einem Bestätigungslink. Diese E-Mails versendet unser Dienstleister Supabase (Abschnitt 6).</p>
 <p>Bitte geben Sie für Kinder nur Spitznamen an und keine weiteren Angaben, die ein Kind erkennbar machen.</p>
 
+<h2 id="geraete">4a. Geräte Ihres Kindes verbinden</h2>
+<p>Im Elternportal können Sie ein Gerät mit dem Profil eines Kindes verbinden. Ihr Gerät zeigt dafür einen zufälligen <b>Einmal-Code mit 8 Ziffern</b>; er enthält keine Namen und keine Kontodaten, gilt 10 Minuten und nur einmal. Einen QR-Code oder die Kamera nutzen wir nicht.
+Auf dem Gerät des Kindes wird der Code eingetippt, zusammen mit einem Namen für das Gerät (Vorschlag nach Bildschirmgröße, z. B. „Tablet“; bitte nicht den Namen des Kindes). Das Gerät erhält dann eine eigene, anonyme Anmeldung ohne E-Mail-Adresse und Passwort.
+Beide Geräte zeigen dasselbe Prüfzeichen (ein Tier und eine Zahl); erst wenn Sie die Verbindung auf Ihrem Gerät bestätigen, wird der Spielstand dieses Kindes abgeglichen. Ein Gerät wartet höchstens 10 Minuten auf Ihre Bestätigung.
+Solange ein Code offen ist oder ein Gerät wartet, fragen beide Geräte etwa alle 2 Sekunden beim Server nach dem Stand. Sie können ein Gerät, auf dem Sie angemeldet sind, auch direkt einem Kind geben („Dieses Gerät einem Kind geben“); dann wird Ihre Anmeldung dort beendet.</p>
+<p>Wir speichern dafür: den Code nur als Hash bis zur Einlösung, höchstens 24 Stunden; zum Schutz vor Erraten die Zahl der Fehlversuche je Geräte-Anmeldung, höchstens 24 Stunden, und eine stündliche Gesamtzahl aller Fehlversuche ohne Personenbezug, 7 Tage;
+je Gerät den Namen, den Zeitpunkt der Verbindung und den Tag der letzten Nutzung. Ein verbundenes Gerät sieht nur den Spielstand und die Spielregeln (Zeiten, Sperren) seines Kindes – nicht Ihre E-Mail-Adresse, nicht andere Kinder und keine Elterneinstellungen.
+Unser Dienstleister Supabase verarbeitet dabei wie bei jeder Anmeldung die IP-Adresse und Browser-Kennung des Geräts in seinen Server-Protokollen <span class="platzhalter">[Frist laut Supabase wird ergänzt]</span>.</p>
+<p><b>Rechtsgrundlage:</b> Ihre Einwilligung (Abschnitt 4); Fehlversuche und Server-Protokolle Art. 6 Abs. 1 lit. f DSGVO (Schutz vor Missbrauch).
+Sie sehen alle verbundenen Geräte im Elternportal und können jedes einzeln trennen. Ein getrenntes Gerät verliert sofort den Zugang; der Spielstand auf dem Gerät bleibt erhalten, bis Sie ihn dort löschen. Geräte, die 12 Monate nicht genutzt wurden, trennen wir automatisch.</p>
+
 <h2>5. Verwaltung, Hilfe und Sicherungskopien</h2>
-<p>Zur Verwaltung sehen wir je Konto: E-Mail-Adresse, Zeitpunkt von Anlage, letzter Anmeldung und letztem Abgleich, Anzahl der Kinder-Profile, Anzahl gelöster Aufgaben (gesamt und in den letzten 7 Tagen) und den Plus-Status. Namen der Kinder und Spielinhalte gehören nicht dazu.
+<p>Zur Verwaltung sehen wir je Konto: E-Mail-Adresse, Zeitpunkt von Anlage, letzter Anmeldung und letztem Abgleich, Anzahl der Kinder-Profile, Anzahl gelöster Aufgaben (gesamt und in den letzten 7 Tagen) und den Plus-Status. Namen der Kinder und Spielinhalte gehören nicht dazu. Für die Planung sehen wir sonst nur Gesamtzahlen (z. B. Familien, Kinder-Profile, verbundene Geräte); Gruppen unter 5 Familien zeigen wir nicht einzeln, verbundene Geräte und Geräte ohne Konto nie einzeln.
 Auf Spielstände greifen wir nur zu, wenn Sie uns um Hilfe bitten oder es für die Sicherheit erforderlich ist. Änderungen in der Verwaltung (z. B. Plus setzen, Konto löschen) werden protokolliert (wer, wann, welches Konto, was).
 Der Verwaltungszugang ist mit zwei Faktoren geschützt.
-<b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. b und f DSGVO (Vertrag; Nachvollziehbarkeit und Sicherheit).</p>
+<b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. f DSGVO (Betrieb, Nachvollziehbarkeit und Sicherheit).</p>
 <p>Damit bei einer Störung keine Spielstände verloren gehen, sichern wir die Datenbank jede Nacht. Die Sicherungen sind stark verschlüsselt (AES-256) und liegen in einem privaten Speicher bei GitHub (siehe Abschnitt 2).
-Im aktuellen Ordner liegen die letzten 30 Sicherungen; ältere Stände bleiben jedoch in der Versionsgeschichte dieses privaten Speichers weiterhin (verschlüsselt) erhalten. Wir stellen die Sicherung so um, dass ältere Stände nach einer festen Frist endgültig gelöscht werden; bis dahin gilt keine feste Löschfrist für Sicherungen. <span class="platzhalter">[Frist nach Umbau wird ergänzt]</span>
-<b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. b und f DSGVO (Verfügbarkeit, Art. 32 DSGVO).</p>
+Wir stellen die Sicherung so um, dass jede Sicherung nach <b>30 Tagen</b> automatisch gelöscht wird. Bis die Umstellung abgeschlossen ist, können ältere verschlüsselte Stände noch länger in der Versionsgeschichte dieses privaten Speichers vorhanden sein. <span class="platzhalter">[Umstellung abgeschlossen am … – dann dieser Satz entfällt]</span>
+Auf Sicherungen greifen wir nur zur Wiederherstellung nach einer Störung zu.
+<b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. f DSGVO (Verfügbarkeit und Sicherheit, Art. 32 DSGVO).</p>
 
 <h2>6. Dienstleister (Auftragsverarbeiter)</h2>
-<p>Konten und Spielstände liegen bei <b>Supabase</b> (Supabase Inc., USA) auf Servern in der EU (Irland). Supabase verarbeitet die Daten nur in unserem Auftrag (Art. 28 DSGVO).
+<p>Konten, Spielstände und die Anmeldungen verbundener Geräte liegen bei <b>Supabase</b> (Supabase Inc., USA) auf Servern in der EU (Irland). Supabase verarbeitet die Daten nur in unserem Auftrag (Art. 28 DSGVO).
 <span class="platzhalter">[Abschluss des Vertrags zur Auftragsverarbeitung wird bestätigt]</span>
 Soweit Supabase oder seine Unterauftragnehmer Daten in Länder außerhalb der EU übermitteln (z. B. für Support oder den Versand der Bestätigungs-E-Mails), geschieht dies auf Grundlage der EU-Standardvertragsklauseln (Art. 46 DSGVO) <span class="platzhalter">[bzw. des Data Privacy Framework – wird geprüft]</span>.</p>
 <p>Für den Abruf der Website nutzen wir GitHub (Abschnitt 2).</p>
@@ -97,7 +119,7 @@ Soweit Supabase oder seine Unterauftragnehmer Daten in Länder außerhalb der EU
 Im Elternbereich können Sie Rückmeldungen zu Aufgaben senden; tritt im Spiel ein Fehler auf, können Sie ihn über „Melden“ schicken.
 Beides öffnet nur Ihr eigenes E-Mail-Programm – nichts wird automatisch gesendet. Rückmeldungen enthalten Klasse und Quartal des Kindes, Ihre freie Anmerkung, die als „zu schwer“ markierten Aufgaben mit Stufe, Datum, Frage und der Antwort des Kindes sowie Version und eine gekürzte Browser-Kennung – keinen Namen des Kindes.
 Fehlermeldungen enthalten den Fehlertext und die Browser-Kennung. Sie sehen den Text vor dem Absenden und können ihn ändern.</p>
-<p><b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. b DSGVO (Anfragen zum Konto) bzw. lit. f (Beantwortung, Verbesserung von Denkkick).
+<p><b>Rechtsgrundlage:</b> Art. 6 Abs. 1 lit. f DSGVO (Beantwortung, Verbesserung von Denkkick); bei Anfragen zu Ihren Rechten Art. 6 Abs. 1 lit. c DSGVO.
 Wir löschen E-Mails, wenn das Anliegen erledigt ist, spätestens nach <span class="platzhalter">[Frist wird ergänzt]</span>, sofern keine gesetzliche Aufbewahrungspflicht besteht.
 E-Mail-Postfach: <span class="platzhalter">[Anbieter wird ergänzt]</span>.</p>
 
@@ -113,26 +135,33 @@ E-Mail-Postfach: <span class="platzhalter">[Anbieter wird ergänzt]</span>.</p>
 </ul>
 
 <h2>10. Noch nicht aktiv</h2>
-<p>Folgende Funktionen sind geplant, aber <b>noch nicht in Betrieb</b>: automatische anonyme Fehlerberichte, Einreichen eigener Aufgaben mit Fotos, Verbinden von Geräten per QR-Code,
-Wochenbericht per E-Mail und die Bezahlung von Denkkick Plus. Bevor eine davon startet, ergänzen wir diese Erklärung.</p>
+<p>Folgende Funktionen sind geplant, aber <b>noch nicht in Betrieb</b>: automatische anonyme Fehlerberichte, Einreichen eigener Aufgaben mit Fotos,
+Wochenbericht per E-Mail und die Bezahlung von Denkkick Plus. (Das Verbinden von Geräten ist in Betrieb – per Code, siehe Abschnitt 4a; QR-Codes nutzen wir nicht.) Bevor eine davon startet, ergänzen wir diese Erklärung.</p>
 
 <h2>11. Speicherdauer und Löschung</h2>
 <ul>
   <li><b>Auf dem Gerät:</b> bis Sie die Daten im Browser oder im Elternbereich löschen.</li>
-  <li><b>Elternkonto:</b> bis Sie das Konto löschen – selbst im Elternbereich („Konto löschen“) oder per E-Mail an uns. Konto, Spielstand und Einstellungen werden dann sofort aus der Datenbank gelöscht; die Daten auf Ihrem Gerät bleiben erhalten.
-    In den verschlüsselten Sicherungskopien (Abschnitt 5) bleiben sie bis zum Umbau der Sicherung weiterhin enthalten; wir greifen darauf nur zur Wiederherstellung nach einer Störung zu.</li>
-  <li><b>Nicht genutzte Konten:</b> <span class="platzhalter">[Regel wird ergänzt]</span></li>
+  <li><b>Elternkonto und Einwilligungsnachweis:</b> bis Sie das Konto löschen bzw. Ihre Einwilligung widerrufen (beides ist dasselbe, <a href="#widerruf">Abschnitt 12</a>). Konto, Spielstände, Einstellungen, Einwilligungsnachweis und alle Geräteverbindungen werden dann sofort aus der Datenbank gelöscht; die Daten auf Ihren Geräten bleiben erhalten.
+    Aus den verschlüsselten Sicherungskopien verschwinden sie nach Abschluss der Umstellung spätestens nach 30 Tagen (Abschnitt 5).</li>
+  <li><b>Kopplungs-Codes, wartende Geräte und Fehlversuche:</b> spätestens nach 24 Stunden; abgebrochene Geräte-Anmeldungen nach 24 Stunden; Gesamtzahl der Fehlversuche nach 7 Tagen.</li>
+  <li><b>Verbundene Geräte:</b> bis Sie sie trennen, ein Kind löschen, Ihre Einwilligung widerrufen oder nach 12 Monaten ohne Nutzung.</li>
+  <li><b>Konten ohne Einwilligung</b> (vor dieser Fassung angelegt): siehe Abschnitt 4.</li>
+  <li><b>Nicht genutzte Konten mit Einwilligung:</b> <span class="platzhalter">[Regel wird ergänzt]</span></li>
   <li><b>Verwaltungsprotokoll:</b> <span class="platzhalter">[Frist wird ergänzt]</span></li>
 </ul>
 
-<h2>12. Ihre Rechte</h2>
+<h2 id="widerruf">12. Ihre Rechte und Widerruf</h2>
 <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20).
 Den Spielstand können Sie jederzeit selbst als Datei herunterladen. Diese Rechte können Sie auch für Ihr Kind ausüben.</p>
+<p><b>Widerruf der Einwilligung (Art. 7 Abs. 3 DSGVO):</b> Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, ohne Begründung –
+im Elternbereich mit dem Knopf „Konto löschen (Einwilligung widerrufen)“ oder per E-Mail an <a href="mailto:daniel.schreen@gmx.de">daniel.schreen@gmx.de</a>.
+Widerruf und Kontolöschung sind dasselbe: Ohne Ihre Einwilligung speichern wir nichts mehr auf dem Server. Vorher können Sie den Spielstand als Datei sichern.
+Mit „Kind löschen“ im Elternportal widerrufen Sie die Einwilligung für dieses Kind (sein Profil und seine Geräte werden auf dem Server gelöscht). Ein Gerät zu trennen entfernt nur die Verbindung dieses Geräts.</p>
 <p><b>Widerspruchsrecht (Art. 21 DSGVO):</b> Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen.</p>
 <p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der für uns zuständigen Landesbeauftragten für den Datenschutz Niedersachsen.</p>
 
 <h2>13. Sicherheit</h2>
-<p>Alle Verbindungen sind verschlüsselt (HTTPS). Zugriffsregeln in der Datenbank sorgen dafür, dass jedes Konto nur seinen eigenen Spielstand sieht. Passwörter werden nur als Hash gespeichert.</p>
+<p>Alle Verbindungen sind verschlüsselt (HTTPS). Zugriffsregeln in der Datenbank sorgen dafür, dass jedes Konto nur seinen eigenen Spielstand sieht; verbundene Geräte haben nur Zugriff auf den Spielstand und die Spielregeln ihres Kindes. Passwörter werden nur als Hash gespeichert.</p>
 
 <h2>14. Änderungen</h2>
 <p>Wir passen diese Erklärung an, wenn sich Denkkick oder die Rechtslage ändert. Es gilt die hier veröffentlichte Fassung.</p>
