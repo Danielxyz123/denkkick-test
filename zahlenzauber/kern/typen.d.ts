@@ -16,8 +16,12 @@ type Zeitpunkt = number | Date;
 /** Denkspiel-Daten im Kinderprofil (p.dk), gelesen über ZZ.denkprofil */
 interface DenkDaten {
   faehigkeiten?: Record<string, Record<string, number[]>>;
+  /** verschiedene Messtage je Spiel und Fähigkeit (YYYY-MM-DD) */
+  messtage?: Record<string, Record<string, string[]>>;
   [feld: string]: unknown;
 }
+
+interface KarteiEintrag { fach: number; faellig: string; seit: string; runde: { r: number; n: number }; zuletzt: string | null }
 
 /** Kinderprofil, soweit der neue Kern es liest (Aufbau: kern/schema.js) */
 interface KindProfil {
@@ -30,6 +34,8 @@ interface KindProfil {
   stand?: Record<string, unknown>;
   modulWahl?: Record<string, boolean>;
   dk?: DenkDaten;
+  /** Lernkartei (kern/wiederholen.js) */
+  wiederholen?: Record<string, KarteiEintrag>;
   [feld: string]: unknown;
 }
 
@@ -53,8 +59,8 @@ interface KindKlasse {
   klasse: number;
   schulform?: Schulform | null;
   schuljahr?: number | null;
-  /** 1–4 von Eltern fest eingestellt, sonst nach Datum */
-  quartal?: number;
+  /** 1–4 von Eltern fest eingestellt, sonst (fehlt/null) nach Datum */
+  quartal?: number | null;
 }
 interface Wechsel {
   /** Klasse jetzt (höchstens 10) */
@@ -68,6 +74,8 @@ interface Wechsel {
   schulformFehlt: boolean;
   /** Klasse 10 abgeschlossen (Klasse bleibt 10) */
   fertig: boolean;
+  /** Klasse gewechselt und Quartal war fest eingestellt → profil.quartal zurücksetzen (wieder nach Datum) */
+  quartalZuruecksetzen: boolean;
 }
 type KlasseGesetzt =
   | { ok: true; klasse: number; schulform: Schulform | null; schuljahr: number }
@@ -83,6 +91,8 @@ interface DKKlasse {
   quartal(jetzt: Zeitpunkt): Quartal;
   quartalVon(profil: Partial<KindKlasse> | null | undefined, jetzt: Zeitpunkt): Quartal;
   wechsel(profil: KindKlasse, jetzt: Zeitpunkt): Wechsel;
+  /** Wechsel anwenden (Kopie): klasse, schuljahr; quartal = null bei quartalZuruecksetzen */
+  anwenden<P extends KindKlasse>(profil: P, w: Wechsel): P;
   setzen(klasse: number, schulform: Schulform | null | undefined, jetzt: Zeitpunkt): KlasseGesetzt;
 }
 
@@ -161,6 +171,8 @@ interface FachVerzeichnis {
   module(id: string, filter: ModulFilter): FachModul[];
   zuModul(modulId: string): Fach | null;
   faellige(fach: Fach | null, filter: ModulFilter): FachModul[];
+  /** Start-Quartal laut Plan (Fach ohne Quartale: 1), null = nicht in dieser Klasse */
+  abQuartal(fach: Fach | null, modulId: string, filter: ModulFilter): number | null;
   fehler(): { id: string; fehler: string[] }[];
   neu(): FachVerzeichnis;
 }
@@ -185,20 +197,35 @@ interface SchulstoffModul {
   faellig: boolean;
   abgeschaltet: boolean;
   zuletztTage: number | null;
+  /** Start-Quartal laut Lehrplan (Fach-Plan oder ZZ.lehrplan), null = unbekannt */
+  abQuartal: number | null;
+  /** Reihenfolge im Lehrplan (Modulreihenfolge), null = unbekannt */
+  reihe: number | null;
+  /** Aufgaben / Übungstage seit dem letzten Aufstieg (null = alter Stand ohne Zähler) */
+  ohneAufstieg: number | null;
+  tageOhneAufstieg: number | null;
 }
 interface Denkfaehigkeit {
   id: string;
   name: string;
-  /** 0–100 oder null (zu wenig Messungen) */
+  /** 0–100 oder null (noch kein Urteil: zu wenige Runden oder Tage) */
   wert: number | null;
   /** 0–1 */
   sicherheit: number;
   runden: number;
+  /** verschiedene Messtage */
+  tage: number;
+  /** genug Runden an genug Tagen für ein Urteil */
+  beurteilt: boolean;
+  /** gesicherte Schwäche (absolut oder deutlich unter dem eigenen Mittel) */
+  schwach: boolean;
   trend: Trend;
   /** Labor-Fach, das sie misst */
   fach: string | null;
 }
-type HeuteDranGrund = 'auftrag' | 'schwaeche' | 'neu' | 'auffrischen' | 'ausprobieren';
+type HeuteDranGrund = 'auftrag' | 'schwaeche' | 'wiederholen' | 'weiter' | 'auffrischen' | 'neu' | 'ausprobieren';
+interface SchulstoffBeleg { aufgaben: number; ohneAufstieg: number | null; tage: number | null; text: string }
+interface DenkBeleg { runden: number; tage: number; text: string }
 interface HeuteDran {
   saeule: Saeule;
   art: 'modul' | 'faehigkeit';
@@ -206,13 +233,22 @@ interface HeuteDran {
   titel: string;
   fach: string | null;
   grund: HeuteDranGrund;
-  /** kurze Begründung (für Eltern/Kind) */
+  /** kurze Begründung für Eltern (mit Lehrplan-Hinweis) */
   text: string;
+  /** kurzer Text für das Kind */
+  kindText: string;
   /** höher = dringender */
   gewicht: number;
+  /** worauf das Urteil beruht (Aufgaben/Runden und Dauer), null = keine Daten */
+  beleg: SchulstoffBeleg | DenkBeleg | null;
+}
+/** Vorschlag vor der Platzregel (mit Sortierschlüsseln) */
+interface Kandidat extends HeuteDran {
+  abQuartal: number | null;
+  reihe: number | null;
 }
 interface Auftrag { art: 'modul' | 'faehigkeit'; id: string }
-interface NichtErfuellbar { art: 'modul' | 'faehigkeit'; id: string; grund: 'unbekannt' | 'abgeschaltet' }
+interface NichtErfuellbar { art: 'modul' | 'faehigkeit'; id: string; grund: 'unbekannt' | 'abgeschaltet' | 'zuviele' }
 interface FachZusammenfassung { id: string; name: string; faellig: number; sicher: number; ueben: number; offen: number }
 interface Bewertung {
   jetzt: number;
@@ -221,8 +257,10 @@ interface Bewertung {
   quartal: Quartal;
   schulstoff: { hatDaten: boolean; faecher: FachZusammenfassung[]; module: SchulstoffModul[] };
   denken: { hatDaten: boolean; faehigkeiten: Denkfaehigkeit[] };
-  /** Aufträge der Eltern immer zuerst (auch über anzahl hinaus) */
+  /** Platzregel: Aufträge (höchstens 2) zuerst, dann Schwäche · Wiederholung/weiter · neu/Denken */
   heuteDran: HeuteDran[];
+  /** alle Vorschläge, sortiert (Gewicht, Start-Quartal, Reihenfolge) */
+  kandidaten: Kandidat[];
   /** Aufträge, die nicht in „Heute dran“ können */
   auftraegeNichtErfuellbar: NichtErfuellbar[];
 }
@@ -235,14 +273,33 @@ interface BewertungOptionen {
   lernstand?: LernstandErgebnis;
   auftraege?: Auftrag[];
   anzahl?: number;
+  /** Lernkartei aktiv (Aufrufer: ZZ.wiederholen.aktiv(regel)); fehlt/false → keine Wiederholungen */
+  wiederholenAktiv?: boolean;
 }
 interface BewertungsGrenzen {
   heuteDran: number;
+  denkUrteilRunden: number;
+  denkUrteilTage: number;
   sicherVoll: number;
-  denkenSchwach: number;
-  trendPunkte: number;
+  denkSchwach: number;
+  denkAbstand: number;
   trendRunden: number;
+  trendFenster: number;
+  trendPunkte: number;
   vergessenTage: number;
+  wiederholen: number;
+  weiter: number;
+  auffrischen: number;
+  neu: number;
+  neuSchulstart: number;
+  ausprobieren: number;
+  /** [Monat, Tag]: Schulstart vom 1.8. bis zu diesem Tag */
+  schulstartBis: number[];
+  maxSchwaechen: number;
+  maxAuftraegeTag: number;
+  maxAuftraege: number;
+  denkTage: number;
+  denkSchwachTaeglich: number;
 }
 interface DKBewertung {
   GRENZEN: Readonly<BewertungsGrenzen>;
@@ -275,16 +332,29 @@ interface LernstandModul {
   faellig?: boolean;
   abgeschaltet?: boolean;
   zuletztTage?: number | null;
+  abQuartal?: number;
+  reihe?: number;
+  ohneAufstieg?: number | null;
+  tageOhneAufstieg?: number | null;
+  karteiFach?: number | null;
 }
 interface LernstandErgebnis { module: LernstandModul[] }
-interface ZZLernstand { analysieren(profil: KindProfil, opt?: { jetzt?: number }): LernstandErgebnis }
+interface ZZLernstand {
+  analysieren(profil: KindProfil, opt?: { jetzt?: number; wiederholenAktiv?: boolean }): LernstandErgebnis;
+  /** Dringlichkeit einer Schwäche (0 = keine) */
+  bedarf(x: LernstandModul): number;
+}
+interface ZZWiederholen { faellige(profil: KindProfil, tag?: string): string[] }
 interface ZZDenkprofil {
   FAEHIGKEITEN: Record<string, { name: string; text: string }>;
   profil(dk: DenkDaten | null | undefined, spiel?: string): Record<string, { wert: number | null; runden: number }>;
+  /** verschiedene Messtage einer Fähigkeit */
+  tage(dk: DenkDaten | null | undefined, faehigkeit: string, spiel?: string): number;
 }
 interface ZZNamensraum {
   module?: ZZModul[];
   lernstand?: ZZLernstand;
   denkprofil?: ZZDenkprofil;
+  wiederholen?: ZZWiederholen;
 }
 declare var ZZ: ZZNamensraum;

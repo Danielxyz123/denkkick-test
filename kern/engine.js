@@ -166,7 +166,8 @@ window.ZZ = (function () {
     profil.stand = profil.stand || {};
     let s = profil.stand[id];
     const m = module.find(x => x.id === id);
-    if (!s) s = profil.stand[id] = { stufe: m ? startStufe(m, profil) : 1, richtig: 0, falsch: 0, serie: 0, fehlerSerie: 0, zuletzt: 0, einstufung: true, verlauf: [] };
+    if (!s) s = profil.stand[id] = { stufe: m ? startStufe(m, profil) : 1, richtig: 0, falsch: 0, serie: 0, fehlerSerie: 0, zuletzt: 0, einstufung: true, verlauf: [],
+      seitAufstieg: { n: 0, tage: 0, tag: '', max: 0 }, hoechste: { tag: '', max: 0, probe: null, bestaetigt: false } };
     if (!Array.isArray(s.verlauf)) {      // älterer Spielstand: ergänzen und, falls kaum geübt, richtig einstufen
       s.verlauf = [];
       const n = s.richtig + s.falsch;
@@ -305,6 +306,27 @@ window.ZZ = (function () {
     return zahl.test(a) && zahl.test(e) && Math.abs(Number(a) - Number(e)) < 1e-9;
   }
 
+  /* Höchste Stufe und Probe nach 7 Tagen (Ersatz für die Lernkartei bei „sitzt sicher“, kern/lernstand.js).
+     s.hoechste = { tag, max, probe: { tag, r, n } | null, bestaetigt } · fehlt/null = alter Stand (alte Regel),
+     wird erst auf die neue Regel umgestellt, wenn unter der erreichbaren Stufe geübt wird (nichts fällt zurück).
+     richtig = null: nur Erreichen merken (Aufstieg). */
+  const PROBE = { abstandTage: 7, aufgaben: 3, richtig: 2 };   // an einem Übungstag ≥ 7 Tage später: von den ersten 3 Aufgaben 2 richtig
+  function hoechsteMerken(s, max, heute, richtig) {
+    const tagNr = t => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : null; };
+    if (!s.hoechste || typeof s.hoechste !== 'object') {
+      if (s.stufe >= max) return;                                      // alter Stand auf höchster Stufe: alte Regel behalten
+      s.hoechste = { tag: '', max: 0, probe: null, bestaetigt: false };
+    }
+    const h = s.hoechste;
+    if (s.stufe < max) return;
+    if (h.max !== max || !h.tag) { s.hoechste = { tag: heute, max, probe: null, bestaetigt: false }; return; }
+    if (richtig === null || h.bestaetigt || tagNr(heute) - tagNr(h.tag) < PROBE.abstandTage) return;
+    if (!h.probe || h.probe.tag !== heute) h.probe = { tag: heute, r: 0, n: 0 };
+    if (h.probe.n >= PROBE.aufgaben) return;
+    h.probe.n++; if (richtig) h.probe.r++;
+    if (h.probe.r >= PROBE.richtig) h.bestaetigt = true;
+  }
+
   /* Ergebnis eintragen, Stufe anpassen. Gibt 'hoch' | 'runter' | null zurück */
   function bewerte(profil, aufgabe, richtig) {
     const m = aufgabe.modul, A = ANPASSUNG;
@@ -313,10 +335,20 @@ window.ZZ = (function () {
     F.verlauf.push(richtig ? 1 : 0); while (F.verlauf.length > A.flussFenster) F.verlauf.shift();
     if (richtig) { F.serie++; F.fehler = 0; s.richtig++; } else { F.serie = 0; F.fehler++; s.falsch++; }
 
-    const aufstieg = () => { s.stufe++; s.serie = 0; s.schnell = 0; s.fehlerSerie = 0; s.verlauf = []; if (s.zurueckVon === s.stufe) s.zurueckVon = null; return 'hoch'; };
+    const heute = (d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'))(new Date(Date.now()));
+    const aufstieg = () => { s.stufe++; s.serie = 0; s.schnell = 0; s.fehlerSerie = 0; s.verlauf = []; s.seitAufstieg = { n: 0, tage: 0, tag: '', max };
+      if (s.zurueckVon === s.stufe) s.zurueckVon = null; hoechsteMerken(s, max, heute, null); return 'hoch'; };
     // Sichere Aufgaben und Wiederholungen zählen nicht für die Stufe. Eine gelöste Bonusaufgabe beweist die nächste Stufe.
     if (aufgabe.art === 'sicher' || aufgabe.art === 'wiederholung') return null;
     if (aufgabe.art === 'knifflig') return richtig && s.stufe < max ? aufstieg() : null;
+
+    // Zähler seit dem letzten Aufstieg (Aufgaben + verschiedene Übungstage) – Grundlage für „braucht Übung“/„fällt schwer“
+    // in kern/lernstand.js. Gezählt wird nur unter der erreichbaren Stufe; ändert sich die erreichbare Stufe
+    // (Quartal/Klasse), beginnt er neu. Ein Abstieg setzt ihn nicht zurück: wer zurückfällt, ist weiter ohne Aufstieg.
+    let z = s.seitAufstieg && typeof s.seitAufstieg === 'object' ? s.seitAufstieg : null;
+    if (!z || z.max !== max) z = s.seitAufstieg = { n: 0, tage: 0, tag: '', max };
+    if (s.stufe < max) { z.n++; if (z.tag !== heute) { z.tage++; z.tag = heute; } }
+    hoechsteMerken(s, max, heute, richtig);
 
     // Tempo: gleitender Mittelwert der Antwortzeit bei richtigen Antworten in diesem Modul
     const dauer = aufgabe.start ? Date.now() - aufgabe.start : 0;

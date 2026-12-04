@@ -16,7 +16,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  const VERSION = 3;
+  const VERSION = 4;
 
   const istObjekt = x => !!x && typeof x === 'object' && !Array.isArray(x);
   const TYP = {
@@ -68,7 +68,16 @@
         if (p.begleiter && !(istObjekt(p.haustiere) && p.haustiere[p.begleiter])) p.begleiter = null;
       } },
     { zu: 3, text: 'Klasse 1–10 mit Schulform (ab Kl. 5) und Schuljahr; Klasse auf ganze Zahl 1–10 gebracht',
-      fn: () => { /* Klasse bereinigt ergaenzen() über FELDER.klasse.reparieren – für alle Ladewege gleich */ } }
+      fn: () => { /* Klasse bereinigt ergaenzen() über FELDER.klasse.reparieren – für alle Ladewege gleich */ } },
+    { zu: 4, text: 'Lernstand: Zähler seit dem letzten Aufstieg (seitAufstieg) und höchste Stufe mit Probe (hoechste); bei alten Ständen unbekannt = null',
+      fn: p => {
+        if (!istObjekt(p.stand)) return;
+        Object.keys(p.stand).forEach(id => {
+          const e = p.stand[id];
+          if (istObjekt(e) && !('seitAufstieg' in e)) e.seitAufstieg = null;     // unbekannt: Tages-Regeln beginnen neu
+          if (istObjekt(e) && !('hoechste' in e)) e.hoechste = null;             // unbekannt: „sitzt sicher“ nach alter Regel
+        });
+      } }
   ];
 
   function feld(name, def) {

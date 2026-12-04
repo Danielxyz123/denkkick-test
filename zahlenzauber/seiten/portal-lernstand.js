@@ -82,7 +82,7 @@
 
   function html(p, regel) {
     if (!ZZ.lernstand) return '';
-    const A = ZZ.lernstand.analysieren(p);
+    const A = ZZ.lernstand.analysieren(p, { wiederholenAktiv: !!(ZZ.wiederholen && ZZ.wiederholen.aktiv(regel)) });   // Lernkartei an → „sicher“ nach Kartei
     const E = A.einschaetzung;
     return '<div class="lernstand"><h3 style="margin-top:6px">Lernstand</h3>' +
       '<div class="' + EINSCHAETZUNG[E.stufe] + '"><b>' + esc(E.titel) + '.</b> ' + esc(E.text) + '</div>' +

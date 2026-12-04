@@ -3,7 +3,8 @@
    Denkfähigkeiten aus den Denkspielen (games/) beurteilen. Genutzt von:
      - games/kern/faehigkeiten.js  (Messen im Spiel, Training)
      - seiten/portal-denkprofil.js (Anzeige im Elternportal)
-   Daten liegen im Kinderprofil unter p.dk.faehigkeiten = { spielId: { faehigkeit: [Werte 0–100, …] } }
+   Daten liegen im Kinderprofil unter p.dk.faehigkeiten = { spielId: { faehigkeit: [Werte 0–100, …] } },
+   Messtage unter p.dk.messtage = { spielId: { faehigkeit: ['YYYY-MM-DD', …] } } (für das Denk-Urteil in DK.bewertung).
    Wert einer Fähigkeit = Mittel der letzten FENSTER Messungen, erst ab MIN_RUNDEN Messungen.
    ===================================================================== */
 (function () {
@@ -25,16 +26,36 @@
   const istObjekt = x => !!x && typeof x === 'object' && !Array.isArray(x);
   const speicher = dk => { if (!istObjekt(dk.faehigkeiten)) dk.faehigkeiten = {}; return dk.faehigkeiten; };
 
-  /* Messwerte 0…1 einer Runde eintragen (unbekannte Fähigkeiten und ungültige Werte werden übergangen) */
-  function eintragen(dk, spiel, werte) {
+  const zwei = n => String(n).padStart(2, '0');
+  const heute = () => { const d = new Date(Date.now()); return d.getFullYear() + '-' + zwei(d.getMonth() + 1) + '-' + zwei(d.getDate()); };
+
+  /* Messwerte 0…1 einer Runde eintragen (unbekannte Fähigkeiten und ungültige Werte werden übergangen).
+     tag (YYYY-MM-DD, Ortszeit; Standard heute) kommt in dk.messtage[spiel][faehigkeit] – verschiedene Tage, höchstens FENSTER. */
+  function eintragen(dk, spiel, werte, tag) {
     const s = speicher(dk), sp = s[spiel] = istObjekt(s[spiel]) ? s[spiel] : {};
+    const t = typeof tag === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(tag) ? tag : heute();
+    if (!istObjekt(dk.messtage)) dk.messtage = {};
+    const mt = dk.messtage[spiel] = istObjekt(dk.messtage[spiel]) ? dk.messtage[spiel] : {};
     Object.keys(werte || {}).forEach(k => {
       const w = werte[k];
       if (!FAEHIGKEITEN[k] || typeof w !== 'number' || !isFinite(w)) return;
       const l = sp[k] = Array.isArray(sp[k]) ? sp[k] : [];
       l.push(Math.round(Math.max(0, Math.min(1, w)) * 100));
       if (l.length > FENSTER) l.splice(0, l.length - FENSTER);
+      const d = mt[k] = Array.isArray(mt[k]) ? mt[k] : [];
+      if (d.indexOf(t) < 0) d.push(t);
+      if (d.length > FENSTER) d.splice(0, d.length - FENSTER);
     });
+  }
+
+  /* Anzahl verschiedener Messtage einer Fähigkeit (ein Spiel oder alle). Alte Daten ohne Messtage: 0. */
+  function tage(dk, faehigkeit, spiel) {
+    const m = dk && istObjekt(dk.messtage) ? dk.messtage : {}, gesehen = {};
+    Object.keys(m).forEach(id => {
+      if ((spiel && id !== spiel) || !istObjekt(m[id]) || !Array.isArray(m[id][faehigkeit])) return;
+      m[id][faehigkeit].forEach(t => { if (typeof t === 'string') gesehen[t] = true; });
+    });
+    return Object.keys(gesehen).length;
   }
 
   /* Profil eines Spiels oder (ohne spiel) aller Spiele: { faehigkeit: { wert: 0–100 | null, runden } } */
@@ -61,5 +82,5 @@
   /* Hat das Kind schon Denkspiele gespielt? */
   const hatDaten = dk => !!dk && istObjekt(dk.faehigkeiten) && Object.keys(dk.faehigkeiten).length > 0;
 
-  ZZ.denkprofil = { FAEHIGKEITEN, SPIELE, FENSTER, MIN_RUNDEN, eintragen, profil, empfehlung, hatDaten };
+  ZZ.denkprofil = { FAEHIGKEITEN, SPIELE, FENSTER, MIN_RUNDEN, eintragen, tage, profil, empfehlung, hatDaten };
 })();

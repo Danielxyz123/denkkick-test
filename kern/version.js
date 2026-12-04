@@ -20,16 +20,16 @@
   const DK = window.DK = window.DK || /** @type {DKNamensraum} */ ({});
 
   /** Version des gesamten Kerns (steigt mit jeder Schnittstelle mit). */
-  const KERN = '1.0.0';
+  const KERN = '1.1.0';
 
   /** Versionen der einzelnen Schnittstellen. Neue Schnittstelle: hier eintragen (und in kern/typen.d.ts).
    * @type {Readonly<Record<string, string>>} */
   const SCHNITTSTELLEN = Object.freeze({
     kern: KERN,
-    fach: '1.0.0',        // DK.fach – Fächer-Vertrag (kern/fach.js)
-    klasse: '1.0.0',      // DK.klasse – Klasse, Schulform, Schuljahr (kern/klasse.js)
-    bewertung: '1.0.0',   // DK.bewertung – zwei Säulen, „Heute dran“ (kern/bewertung.js)
-    schema: '3.0.0'       // ZZ.schema – Aufbau des Kinderprofils (Hauptversion = Schema-VERSION)
+    fach: '1.1.0',        // DK.fach – Fächer-Vertrag (kern/fach.js)
+    klasse: '1.1.0',      // DK.klasse – Klasse, Schulform, Schuljahr (kern/klasse.js)
+    bewertung: '2.0.0',   // DK.bewertung – zwei Säulen, „Heute dran“ (kern/bewertung.js)
+    schema: '4.0.0'       // ZZ.schema – Aufbau des Kinderprofils (Hauptversion = Schema-VERSION)
   });
 
   /** @type {VersionsProblem[]} */

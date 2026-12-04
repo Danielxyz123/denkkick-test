@@ -81,6 +81,7 @@
   /**
    * Klassenwechsel zum 1. August ausrechnen (reine Funktion, ändert das Profil nicht).
    * Ohne bekanntes schuljahr (alter Stand) gilt die Klasse für das aktuelle Schuljahr.
+   * quartalZuruecksetzen: Klasse gewechselt und Quartal war fest eingestellt → Aufrufer setzt profil.quartal zurück.
    * Liegt das gespeicherte Schuljahr in der Zukunft (Gerätezeit verstellt), bleibt alles, wie es ist.
    * @param {KindKlasse} profil
    * @param {Zeitpunkt} jetzt  ungültig → TypeError
@@ -94,7 +95,23 @@
     const jahre = gespeichert === null ? 0 : Math.max(0, sj - gespeichert);
     const roh = alt + jahre, klasse = Math.min(10, roh);
     return { klasse, schuljahr: gespeichert !== null && gespeichert > sj ? gespeichert : sj, schulform,
-      gewechselt: klasse - alt, schulformFehlt: schulformNoetig(klasse) && !schulform, fertig: roh > 10 };
+      gewechselt: klasse - alt, schulformFehlt: schulformNoetig(klasse) && !schulform, fertig: roh > 10,
+      // fest eingestelltes Quartal gehört zur alten Klasse: nach dem Wechsel zurück auf „nach Datum“
+      quartalZuruecksetzen: klasse - alt > 0 && [1, 2, 3, 4].indexOf(/** @type {number} */ (profil.quartal)) >= 0 };
+  }
+
+  /**
+   * Ergebnis von wechsel() auf ein Profil anwenden (reine Funktion: liefert eine Kopie, das Profil bleibt unverändert).
+   * Setzt klasse und schuljahr; bei quartalZuruecksetzen wird quartal = null (wieder nach Datum).
+   * @template {KindKlasse} P
+   * @param {P} profil
+   * @param {Wechsel} w
+   * @returns {P}
+   */
+  function anwenden(profil, w) {
+    const neu = Object.assign({}, profil, { klasse: w.klasse, schuljahr: w.schuljahr });
+    if (w.quartalZuruecksetzen) neu.quartal = null;
+    return neu;
   }
 
   /**
@@ -112,5 +129,5 @@
   }
 
   DK.klasse = { KLASSEN, SCHULFORMEN, SCHULFORM_AB, gueltigeKlasse, gueltigeSchulform, schulformNoetig,
-    schuljahr, quartal, quartalVon, wechsel, setzen };
+    schuljahr, quartal, quartalVon, wechsel, anwenden, setzen };
 })();

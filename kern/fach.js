@@ -35,6 +35,8 @@
      DK.fach.module(id, { klasse, schulform, quartal })  fällige Module (ohne quartal: ganzes Schuljahr)
      DK.fach.zuModul(modulId)                        Fach, zu dem ein Modul gehört
      DK.fach.faellige(fach, { klasse, schulform, quartal })  wie module(), aber für ein Fach-Objekt
+     DK.fach.abQuartal(fach, modulId, { klasse, schulform })  Start-Quartal laut Plan oder null
+   Schulform offen (ab Kl. 5 noch nicht gewählt): nur Einträge, die für jede Schulform gelten, mit dem späteren Quartal.
      DK.fach.fehler()                                abgewiesene Anmeldungen (für Elternbereich/Tests)
      DK.fach.neu()                                   leeres, eigenes Verzeichnis (Tests, Vorschau)
    Angemeldete Fächer sind eingefroren; Abfragen liefern nur Daten, nie Oberfläche.
@@ -192,8 +194,37 @@
   const passt = (e, klasse, schulform) => e.klasse === klasse && (!e.schulform || !schulform || e.schulform === schulform);
 
   /**
+   * Ab welchem Quartal ist ein Modul für Klasse/Schulform dran? null = in dieser Klasse gar nicht.
+   * Schulform offen (ab Kl. 5 noch nicht gewählt): nur Einträge, die für jede Schulform des Fachs gelten,
+   * und zwar mit dem späteren Quartal – so wird nichts zu früh als „dran“ gemeldet.
+   * @param {FachModul} m
+   * @param {Fach} fach
+   * @param {number} kl
+   * @param {Schulform | null} sf
+   * @returns {number | null}
+   */
+  function startQuartal(m, fach, kl, sf) {
+    /** @param {Schulform | null} s */
+    const fruehestes = s => {
+      const q = m.plan.filter(e => passt(e, kl, s)).map(e => e.quartal || 1);
+      return q.length ? Math.min.apply(null, q) : null;
+    };
+    if (sf || !K().schulformNoetig(kl)) return fruehestes(sf);
+    const formen = fach.schulformen && fach.schulformen.length ? fach.schulformen : /** @type {Schulform[]} */ (Object.keys(K().SCHULFORMEN));
+    /** @type {number | null} */
+    let spaet = null;
+    for (let i = 0; i < formen.length; i++) {
+      const q = fruehestes(formen[i]);
+      if (q === null) return null;                      // gilt nicht für jede Schulform → nicht gemeinsam
+      spaet = spaet === null ? q : Math.max(spaet, q);
+    }
+    return spaet;
+  }
+
+  /**
    * Fällige Module eines Fachs für Klasse/Schulform/Quartal (ohne quartal oder ohne Quartale im Fach:
    * ganzes Schuljahr). Reine Funktion, auch für Fächer aus einem anderen Verzeichnis.
+   * Schulform offen ab Kl. 5: nur gemeinsame Einträge, jeweils mit dem späteren Quartal (startQuartal).
    * @param {Fach | null} fach
    * @param {ModulFilter} filter
    * @returns {FachModul[]}
@@ -204,7 +235,27 @@
     const sf = K().schulformNoetig(kl) && K().gueltigeSchulform(filter.schulform) ? filter.schulform : null;
     const q = filter.quartal;
     const mitQuartal = fach.quartale && (q === 1 || q === 2 || q === 3 || q === 4);
-    return fach.module.filter(m => m.plan.some(e => passt(e, kl, sf) && (!mitQuartal || e.quartal <= /** @type {number} */ (q))));
+    return fach.module.filter(m => {
+      const ab = startQuartal(m, fach, kl, sf);
+      return ab !== null && (!mitQuartal || ab <= /** @type {number} */ (q));
+    });
+  }
+
+  /**
+   * Start-Quartal eines Moduls laut Plan (für Reihenfolge und Elterntexte). null = nicht in dieser Klasse;
+   * Fach ohne Quartale → 1.
+   * @param {Fach | null} fach
+   * @param {string} modulId
+   * @param {ModulFilter} filter
+   * @returns {number | null}
+   */
+  function abQuartal(fach, modulId, filter) {
+    const kl = filter && filter.klasse;
+    const m = fach && fach.module.filter(x => x.id === modulId)[0];
+    if (!fach || !m || !K().gueltigeKlasse(kl)) return null;
+    const sf = K().schulformNoetig(kl) && K().gueltigeSchulform(filter.schulform) ? filter.schulform : null;
+    const ab = startQuartal(m, fach, kl, sf);
+    return ab === null ? null : fach.quartale ? ab : 1;
   }
 
   /**
@@ -252,6 +303,7 @@
       module,
       zuModul,
       faellige,
+      abQuartal,
       fehler: () => abgewiesen.map(a => ({ id: a.id, fehler: a.fehler.slice() })),
       neu: verzeichnis
     });

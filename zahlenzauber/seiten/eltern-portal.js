@@ -178,7 +178,7 @@
     if (plusAktiv()) {
       const sp = SZ.pruefen(regel(p.id), Date.now(), 0), r = regel(p.id);
       status += r.freiBis && r.freiBis > Date.now() ? '<span class="marke an">freigegeben</span>' : sp ? '<span class="marke aus">' + esc(sp.titel) + '</span>' : '<span class="marke an">Spielen erlaubt</span>';
-      if (ZZ.lernstand) { try { status += ' <span class="marke">' + esc(ZZ.lernstand.analysieren(p).einschaetzung.titel) + '</span>'; } catch (e) { /* ohne Einschätzung */ } }
+      if (ZZ.lernstand) { try { status += ' <span class="marke">' + esc(ZZ.lernstand.analysieren(p, { wiederholenAktiv: !!(ZZ.wiederholen && ZZ.wiederholen.aktiv(r)) }).einschaetzung.titel) + '</span>'; } catch (e) { /* ohne Einschätzung */ } }
     }
     return '<div class="karte kurz" role="button" tabindex="0" data-kind="' + esc(p.id) + '" aria-label="' + esc(p.name) + ': alles ansehen">' +
       '<div class="kindkopf">' + bild(p) + '<div class="kurz-name"><h2>' + esc(p.name) + '</h2><span class="leise">Klasse ' + esc(p.klasse) + '</span></div></div>' +

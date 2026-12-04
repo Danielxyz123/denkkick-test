@@ -5,7 +5,7 @@
    Braucht: kern/engine.js (ZZ.module, ZZ.maxStufe, ZZ.modulAktiv, ZZ.quartal, ZZ.BEREICHE),
             optional P.lernprotokoll (kern/lernprotokoll.js) für Trends.
 
-   ZZ.lernstand.analysieren(profil, { jetzt }) liefert:
+   ZZ.lernstand.analysieren(profil, { jetzt, wiederholenAktiv }) liefert   (wiederholenAktiv = ZZ.wiederholen.aktiv(regel), Standard aus):
      module[]      je geübtem oder fälligem Modul: Quote, Stufe, Status, Trend, „fällig laut Lehrplan“
      bereiche[]    je Lehrplan-Bereich (KMK) zusammengefasst
      lehrplan      wie viele der jetzt fälligen Themen sitzen / laufen / brauchen Übung / fehlen
@@ -21,17 +21,26 @@
    70 % ist also der Normalfall beim Lernen, keine Schwäche. Den Lernstand zeigt die erreichte Stufe im
    Verhältnis zur Stufe, die jetzt (Klasse + Quartal) erreichbar ist (ZZ.maxStufe). Die Quote zählt nur
    auf der aktuellen Stufe (P.stand[id].verlauf). Schwäche = trotz Übung unter der erreichbaren Stufe
-   festgefahren, oder schon auf der Einstiegsstufe unter GRENZEN.schwer.
+   festgefahren (viele Aufgaben bzw. 15 Aufgaben an 2 Tagen ohne Aufstieg), oder auf der Einstiegsstufe nach
+   15 Aufgaben an 2 Tagen unter GRENZEN.schwer. „Sitzt sicher“ zusätzlich nur mit Bestätigung der Lernkartei.
    ===================================================================== */
 (function () {
   'use strict';
+  /* Schwellen (fachlich abgestimmt mit lehrer-mathe, Bewertung 2). Zähler „seit Aufstieg“: P.stand[id].seitAufstieg
+     = { n, tage, tag } aus kern/engine.js (Aufgaben und verschiedene Übungstage seit dem letzten Aufstieg). */
   const GRENZEN = {
-    mindestAufgaben: 6,        // darunter: zu wenig Daten für ein Urteil über ein Modul
+    mindestAufgaben: 10,       // darunter: zu wenig Daten für ein Urteil (6 Aufgaben streuen bei ~75 % Ziel-Quote zu stark)
     sicher: 0.8,               // Quote auf der erreichbaren Stufe für „sitzt sicher“
+    sicherFach: 2,             // „sitzt sicher“ erst, wenn die Lernkartei das Thema mindestens 2-mal bestätigt hat (Fach ≥ 2)
     schwer: 0.6,               // Quote auf der Einstiegsstufe, unter der es „schwer fällt“
-    festgefahren: 20,          // so viele Aufgaben unter der erreichbaren Stufe, dann „braucht Übung“ statt „im Aufbau“
-    trendMindest: 8,           // Aufgaben je Zeitraum, damit ein Trend zählt
-    trendSchwelle: 0.12,       // so viel besser/schlechter (auf gleicher Stufe), damit es als Trend gilt
+    schwerAufgaben: 15,        // „fällt schwer“ erst nach so vielen Aufgaben auf der Einstiegsstufe …
+    schwerTage: 2,             // … an mindestens so vielen Tagen (ein schlechter Tag ist kein Urteil)
+    uebenJeStufe: 10,          // „braucht Übung“ ab n ≥ uebenJeStufe · (maxStufe − startStufe) + uebenGrund:
+    uebenGrund: 10,            //   wer so viele Aufgaben hat und die erreichbare Stufe nicht erreicht, steckt fest
+    festAufgaben: 15,          // oder: so viele Aufgaben ohne Aufstieg …
+    festTage: 2,               // … an mindestens so vielen Tagen → „braucht Übung“
+    trendMindest: 20,          // Aufgaben je Zeitraum, damit ein Trend zählt (weniger streut zu stark)
+    trendSchwelle: 0.15,       // so viel besser/schlechter (auf gleicher Stufe), damit es als Trend gilt
     trendTage: 14,             // „zuletzt“ = die letzten 2 Wochen, verglichen mit der Zeit davor
     vergessenTage: 21,         // so lange nicht geübt → Auffrischen empfehlen
     training: 3                // so viele Module schlägt das Training höchstens vor
@@ -70,7 +79,19 @@
     return { vorher, nachher, stufeVorher: alt[2], stufeNachher: neu[2], art: stufen ? 'stufe' : 'quote', delta };
   }
 
-  function modulAuswerten(profil, m, jetzt) {
+  /* „Sitzt sicher“ auf der erreichbaren Stufe (Quote ≥ GRENZEN.sicher und):
+       alter Stand (hoechste fehlt/null)          alte Regel, nichts mehr (damit nichts zurückfällt)
+       aktive Lernkartei, Thema in der Kartei      Kartei-Fach ≥ GRENZEN.sicherFach
+       sonst (kein Plus, Kartei aus, nicht drin)   Probe bestanden: ≥ 7 Tage nach Erreichen 2 von 3 richtig (kern/engine.js) */
+  function sicherOk(s, quote, max, karteiFach) {
+    if (!(quote >= GRENZEN.sicher)) return false;
+    const h = s && s.hoechste;
+    if (!h || typeof h !== 'object') return true;
+    if (karteiFach !== null) return karteiFach >= GRENZEN.sicherFach;
+    return !!h.bestaetigt && h.max === max;
+  }
+
+  function modulAuswerten(profil, m, jetzt, kartei) {
     const s = (profil.stand || {})[m.id] || null;
     const n = s ? (s.richtig || 0) + (s.falsch || 0) : 0;
     const max = ZZ.maxStufe ? ZZ.maxStufe(m, profil) : m.stufen || 1;               // jetzt erreichbar
@@ -81,20 +102,32 @@
     const quote = v !== null ? v : gesamt;                                          // Quote auf der aktuellen Stufe
     const abgeschaltet = (profil.modulWahl || {})[m.id] === false;
     const faellig = !!(ZZ.modulAktiv && m.klassen.indexOf(profil.klasse) >= 0 && ZZ.modulAktiv(Object.assign({}, profil, { modulWahl: {} }), m));
+    // seit dem letzten Aufstieg. Alter Stand ohne Zähler (null/fehlt): Tages-Regeln beginnen neu, dafür gilt die n-Regel.
+    // Zähler zu einer anderen erreichbaren Stufe (Quartals-/Klassenwechsel): wie 0.
+    const z = s && s.seitAufstieg && typeof s.seitAufstieg === 'object' ? s.seitAufstieg : null;
+    const zaehlt = !!z && (z.max === undefined || z.max === max);
+    const ohneAufstieg = !z ? null : zaehlt && typeof z.n === 'number' ? z.n : 0;
+    const tageOhneAufstieg = !z ? null : zaehlt && typeof z.tage === 'number' ? z.tage : 0;
+    const fest = (ohneAufstieg || 0) >= GRENZEN.festAufgaben && (tageOhneAufstieg || 0) >= GRENZEN.festTage;
+    const k = profil.wiederholen && profil.wiederholen[m.id];
+    const karteiFach = k && typeof k.fach === 'number' ? k.fach : null;
     let status;
     if (!n) status = 'offen';
     else if (n < GRENZEN.mindestAufgaben) status = 'wenig';
-    else if (stufe >= max) status = quote >= GRENZEN.sicher ? 'sicher' : 'gut';
-    else if (stufe <= start && quote < GRENZEN.schwer) status = 'schwer';
-    else if (n >= GRENZEN.festgefahren) status = 'ueben';
+    else if (stufe >= max) status = sicherOk(s, quote, max, kartei ? karteiFach : null) ? 'sicher' : 'gut';
+    else if (stufe <= start && quote < GRENZEN.schwer && (ohneAufstieg || 0) >= GRENZEN.schwerAufgaben && (tageOhneAufstieg || 0) >= GRENZEN.schwerTage) status = 'schwer';
+    else if ((!z && n >= GRENZEN.uebenJeStufe * (max - start) + GRENZEN.uebenGrund) || fest) status = 'ueben';
     else status = 'aufbau';
     const zuletztTage = s && s.zuletzt ? Math.floor((jetzt - s.zuletzt) / tag) : null;
     return { id: m.id, titel: m.titel, bereich: m.bereich, thema: m.thema || '', n, quote, gesamt, stufe, maxStufe: max, startStufe: start,
       fortschritt: max > 1 ? Math.max(0, stufe - 1) / (max - 1) : (stufe ? 1 : 0), status, statusName: STATUS[status].name,
-      faellig, abgeschaltet, zuletztTage, trend: n ? trendVon(profil, m.id, jetzt) : null };
+      faellig, abgeschaltet, zuletztTage, trend: n ? trendVon(profil, m.id, jetzt) : null,
+      abQuartal: ZZ.abQuartal ? ZZ.abQuartal(m, profil.klasse) : 1, reihe: (ZZ.module || []).indexOf(m),
+      ohneAufstieg, tageOhneAufstieg, karteiFach };
   }
 
-  /* Wie dringend sollte ein Modul geübt werden? (höher = dringender) */
+  /* Wie dringend sollte ein Modul geübt werden? (höher = dringender) – einzige Quelle der Dringlichkeit,
+     auch für „Heute dran“ (DK.bewertung). */
   function bedarf(x) {
     if (x.status !== 'schwer' && x.status !== 'ueben') return 0;
     let b = (x.maxStufe - x.stufe + 1) / x.maxStufe + (x.status === 'schwer' ? 0.5 : 0);
@@ -107,7 +140,8 @@
   function analysieren(profil, opt) {
     const jetzt = (opt && opt.jetzt) || Date.now();
     const alle = (ZZ.module || []).filter(m => m.klassen.indexOf(profil.klasse) >= 0 || ((profil.stand || {})[m.id]));
-    const module = alle.map(m => modulAuswerten(profil, m, jetzt)).filter(x => x.n > 0 || x.faellig);
+    const kartei = !!(opt && opt.wiederholenAktiv);                     // Lernkartei aktiv (Plus und eingeschaltet)
+    const module = alle.map(m => modulAuswerten(profil, m, jetzt, kartei)).filter(x => x.n > 0 || x.faellig);
 
     // Lehrplan: jetzt fällige Themen der Klasse
     const faellig = module.filter(x => x.faellig);
