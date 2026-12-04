@@ -20,7 +20,7 @@ Live auf **www.denkkick.de/codeknacker/** (seit 2026-12-03), Testversion auf tes
 
 ## Gemeinsamer Kern (eine Quelle, nicht kopiert)
 
-`index.html` lädt aus `../kern/` und `../daten/server.js`: Engine (Schwierigkeit, Themenwahl), Schema, Sicherung, **Elternkonto** (`konto.js`), Lernprotokoll, Lernstand, **Wiederholen**, **Lösungswege**. Online kopiert der Workflow diese Dateien nach `/kern/` und `/daten/`.
+`index.html` lädt aus `../kern/` (auch `server.js` + `verbindung.js`): Engine (Schwierigkeit, Themenwahl), Schema, Sicherung, **Elternkonto** (`konto.js`), Lernprotokoll, Lernstand, **Wiederholen**, **Lösungswege**. Online kopiert der Workflow diese Dateien nach `/kern/`. Plus-Regeln liest `kern/spiel.js` über `ZZ.spielzeiten.gemerkteRegel`.
 
 - **Spielstand:** derselbe Browser-Speicher (`zahlenzauber.v1`) wie Zahlenzauber. Ein Kind = ein Profil; Codeknacker zeigt Kinder mit Klasse 5–6. Eigene Daten unter `P.ck` (Schema-Feld). Lernstand je Modul in `P.stand['ck-…']`.
 - **Elternkonto:** gleiche Anmeldung und gleicher Abgleich. Erwartete Bildschirm-Kennungen: `s-profile`, `s-karte`, `s-eltern`, `el-konto-*`.
