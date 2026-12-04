@@ -33,13 +33,16 @@ Zahlen-Tresor (`zahlen`), Mess-Labor (`groessen`), Geo-Radar (`raum`), Signal-La
 
 ## Themen und Quartale
 
-Quartal automatisch nach Datum (Aug–Okt 1., Nov–Jan 2., Feb–Apr 3., Mai–Jul 4.) oder fest (Agent bearbeiten / Elternbereich). Neue Themen der eigenen Klasse starten auf Stufe 1, die höchste Stufe wächst mit der Zeit seit dem Start.
+Quartal automatisch nach Datum (Aug–Okt 1., Nov–Jan 2., Feb–Apr 3., Mai–Jul 4.) oder fest (Agent bearbeiten / Elternbereich). Neue Themen der eigenen Klasse starten auf Stufe 1, die höchste Stufe wächst mit der Zeit seit dem Start
+(3 Stufen: ab Startquartal 1, ein Quartal später 2, zwei Quartale später 3). Darum steht „Mit Brüchen rechnen“ ab Q1 im
+Lehrplan: Q1 gleichnamig, Q2 ungleichnamig, Q3 mal und geteilt. „Brüche erkennen“: Q1 ablesen, Q2 erweitern und kürzen
+(Vorgänger von ungleichnamig), Q3 Anteile von Größen.
 
 | Quartal | Klasse 5 | Klasse 6 |
 |---|---|---|
-| 1. | große Zahlen, Runden, römische Zahlen/Zweiersystem, Strichlisten, Diagramme, Strecke/Gerade/parallel/senkrecht, Koordinaten | große Zahlen, ggT/kgV/Primfaktoren, Brüche erkennen und vergleichen, Größen, Diagramme, Symmetrie |
-| 2. | Kopfrechnen, Rechengesetze, Potenzen, schriftlich rechnen, Größen, Achsensymmetrie | Bruchrechnen, Dezimalzahlen, Kreis und Winkel messen |
-| 3. | Terme und Gleichungen, Vierecke, Sachrechnen, Fläche und Umfang, Teilbarkeit | Dezimalzahlen mal/geteilt, Zuordnungen, negative Zahlen, Quader und Würfel, Sachrechnen |
+| 1. | große Zahlen, Runden, römische Zahlen/Zweiersystem, Strichlisten, Diagramme, Strecke/Gerade/parallel/senkrecht, Koordinaten | große Zahlen, ggT/kgV/Primfaktoren, Brüche erkennen und vergleichen, gleichnamige Brüche plus/minus, Größen, Diagramme, Symmetrie |
+| 2. | Kopfrechnen, Rechengesetze, Potenzen, schriftlich rechnen, Größen, Achsensymmetrie | Brüche erweitern und kürzen, ungleichnamige Brüche plus/minus, Dezimalzahlen, Kreis und Winkel messen |
+| 3. | Terme und Gleichungen, Vierecke, Sachrechnen, Fläche und Umfang, Teilbarkeit | Brüche mal/geteilt, Anteile von Größen, Dezimalzahlen mal/geteilt, Zuordnungen, negative Zahlen, Quader und Würfel, Sachrechnen |
 | 4. | Winkel, Quader und Würfelnetze | Prozent, Graphen, Mittelwert und Median, Wahrscheinlichkeit |
 
 ## Bedienung und Barrierefreiheit
