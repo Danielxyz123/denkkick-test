@@ -1,7 +1,17 @@
 {
  "version": "2026.12.2-test",
- "stand": "cda176f",
+ "stand": "48710e8",
  "eintraege": [
+  {
+   "datum": "2026-12-04",
+   "titel": "Mehr Mathe, klarere Elternkonten",
+   "punkte": [
+    "Codeknacker Klasse 6: Brüche erweitern, kürzen und mit verschiedenen Nennern rechnen.",
+    "Lücken in Aufgaben und Tabellen sind jetzt echte Eingabefelder; Brüche stehen wie im Heft untereinander.",
+    "Beim Anmelden im Elternkonto fragen wir einmal nach Ihrer Einwilligung; Widerruf geht jederzeit über „Konto löschen“.",
+    "Zahlenzauber auf dem Handy: Der Knopf „Zaubern!“ ist im Kampf immer gut erreichbar."
+   ]
+  },
   {
    "datum": "2026-12-04",
    "titel": "Neue Startseite",
