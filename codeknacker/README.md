@@ -12,8 +12,9 @@ Live auf **www.denkkick.de/codeknacker/** (seit 2026-12-03), Testversion auf tes
 | `kern/start.js` | Start: letzter Agent oder Auswahl |
 | `bildschirme/` | `zentrale.js` (Agentenwahl, neuer Agent, Zentrale), `mission.js` (Tresor), `eltern.js` (Elternbereich) |
 | `module/_hilfen.js` | gemeinsame Hilfen für Module (`ZZ.ckHilfen`: ggT, kürzen, Bruch-HTML, Wertetabelle, `antwortKomma`) |
-| `module/k5-*.js`, `module/k6-*.js` | Aufgaben je Klasse und Sektor (`ck-…`). Brüche (Klasse 6) für Klasse 5 optional |
+| `module/k5-*.js`, `module/k6-*.js` | Aufgaben je Klasse und Sektor (`ck-…`). „Brüche erkennen“ (Klasse 6) ist für Klasse 5 im Elternbereich zuschaltbar (`optional: true`, Hinweis „für Klasse 5 freiwillig einschaltbar“) |
 | `grafik/plot.js` | Visualisierung als SVG (`ZZ.plot`): Koordinatensystem (+ Spiegelachse), Winkel, Nebenwinkel, Kästchenpapier, Säulen- und Kreisdiagramm/Glücksrad, Zahlenstrahl (auch Dezimal), Brüche, Stellentafel, **Graphen von Zuordnungen**, Hunderterfeld, Quader, Würfelnetze, Strecke/Strahl/Gerade, Winkelmesser, Kreis mit Radius |
+| `daten/sektor-texte.js` | Texte der Missionsgebiete je Klasse (`ZZ.ckSektorText`), z. B. Kl. 6 Zahlen-Tresor: Brüche, Dezimalzahlen … |
 | `daten/lehrplan.js` | **Quartale:** ab welchem Quartal ein Thema je Klasse dran ist (gleiches Format wie Zahlenzauber, ausgewertet von `kern/engine.js`) |
 | `daten/loesungswege-k5.js`, `-k6.js` | Lösungswege (Plus) für den fachneutralen Kern `kern/loesungswege.js` |
 | `css/codeknacker.css` | Neon-/Terminal-Design, keine externen Schriften |
@@ -40,6 +41,15 @@ Quartal automatisch nach Datum (Aug–Okt 1., Nov–Jan 2., Feb–Apr 3., Mai–
 | 2. | Kopfrechnen, Rechengesetze, Potenzen, schriftlich rechnen, Größen, Achsensymmetrie | Bruchrechnen, Dezimalzahlen, Kreis und Winkel messen |
 | 3. | Terme und Gleichungen, Vierecke, Sachrechnen, Fläche und Umfang, Teilbarkeit | Dezimalzahlen mal/geteilt, Zuordnungen, negative Zahlen, Quader und Würfel, Sachrechnen |
 | 4. | Winkel, Quader und Würfelnetze | Prozent, Graphen, Mittelwert und Median, Wahrscheinlichkeit |
+
+## Bedienung und Barrierefreiheit
+
+- Jeder Knopf hat einen verständlichen Namen (Text oder `aria-label`): Agentenkarten, „Neuen Agenten anlegen“,
+  Missionsgebiete („Missionsgebiet …: … Sicherheitsstufe …“), Farben, Themen-Schalter im Elternbereich; der Tresor meldet
+  „x von 6 Schlössern geknackt“.
+- Tastatur: sichtbarer Fokusrahmen (gelb), nach jeder neuen Aufgabe liegt der Fokus in der Aufgabe (erste Antwort bzw.
+  Aufgabenfeld); Enter auf einem Knopf löst nur diesen aus (nicht zusätzlich das Seiten-Kürzel).
+- Bilder in `.bild` brechen um (zwei Bruchstreifen untereinander unter ~640 px) und werden nie breiter als die Aufgabe.
 
 ## Neues Modul
 

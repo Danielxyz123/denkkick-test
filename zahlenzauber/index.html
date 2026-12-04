@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-title" content="Zahlenzauber">
 <link rel="apple-touch-icon" href="bilder/symbol-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="bilder/symbol-192.png">
-<link rel="stylesheet" href="kern/schriften/index.e0d4d0b485.css">
-<link rel="stylesheet" href="css/index-2.cdfd026fe6.css">
+<link rel="stylesheet" href="kern/schriften/index.39d0bd797a.css">
+<link rel="stylesheet" href="css/index-2.bda114306f.css">
 </head>
 <body>
 <script>
@@ -90,11 +90,15 @@
     <div class="blatt erstellen">
       <div class="vorschau" id="e-vorschau"></div>
       <div>
-        <label class="feldgruppe"><span>Name</span><input class="feld" id="e-name" maxlength="16" autocomplete="off"></label>
+        <!-- Pflicht sind nur Name und Klasse; Aussehen und Schuljahr sind freiwillig und später änderbar (Testkind 04.12.) -->
+        <label class="feldgruppe"><span>Wie heißt du?</span><input class="feld" id="e-name" maxlength="16" autocomplete="off"></label>
         <div class="feldgruppe klassenwahl"><span>In welche Klasse gehst du?</span><div class="wahlen" id="e-klasse"></div><small class="pflicht">Bitte wähle deine Klasse aus.</small></div>
-        <div class="feldgruppe"><span>Welches Quartal im Schuljahr?</span><div class="wahlen" id="e-quartal"></div><small class="anleitung">Automatisch: Das Spiel geht mit dem Kalender mit (Aug–Okt 1., Nov–Jan 2., Feb–Apr 3., Mai–Jul 4. Quartal).</small></div>
-        <div class="feldgruppe aussehen" id="e-aussehen"></div>
         <button class="knopf gold" id="e-fertig">Los geht's!</button>
+        <details class="mehr" id="e-mehr">
+          <summary>Aussehen und Schuljahr <small>freiwillig – geht auch später</small></summary>
+          <div class="feldgruppe aussehen" id="e-aussehen"></div>
+          <div class="feldgruppe"><span>Welches Quartal im Schuljahr?</span><div class="wahlen" id="e-quartal"></div><small class="anleitung">Automatisch: Das Spiel geht mit dem Kalender mit (Aug–Okt 1., Nov–Jan 2., Feb–Apr 3., Mai–Jul 4. Quartal).</small></div>
+        </details>
       </div>
     </div>
   </section>
@@ -222,5 +226,5 @@
 </nav>
 
 <!-- Kern -->
-<script src="index.4a9fbc7c83.js"></script>
+<script src="index.172448f403.js"></script>
 <div style="position:fixed;left:50%;top:0;transform:translateX(-50%);-webkit-transform:translateX(-50%);z-index:2147483647;pointer-events:none;background:#e8590c;color:#fff;font:700 11px/1.2 system-ui,sans-serif;padding:2px 10px 3px;border-radius:0 0 8px 8px;opacity:.85">TESTVERSION</div></body></html>
