@@ -1,98 +1,151 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="startseite" data-welt="plattform">
 <head><meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Denkkick – Lernspiele für Kinder</title>
-<meta name="description" content="Denkkick: Lernspiele ohne Werbung und ohne Tracking. Zahlenzauber – das Mathe-Abenteuer für die Grundschule (Klasse 1–4).">
+<meta name="description" content="Denkkick: Lernspiele ohne Werbung und ohne Tracking. Zahlenzauber – das Mathe-Abenteuer für Klasse 1–4, Codeknacker – Mathe als Agenten-Mission für Klasse 5–6.">
 <link rel="icon" href="zahlenzauber/bilder/symbol-192.png">
 <link rel="apple-touch-icon" href="zahlenzauber/bilder/symbol-180.png">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #241c4a; background: #f4f1ff; }
-  .kopf { position: relative; background: linear-gradient(135deg, #3b2a8f, #5b3fd0 60%, #7a5cf0); color: #fff; padding: 56px 20px 72px; text-align: center; }
-  .marke { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
-  .marke span { color: #ffd166; }
-  @media (max-width: 480px) { .kopf { padding-top: 64px; } }   /* Platz für „Für Eltern“ */
-  .kopf p { margin: 10px auto 0; max-width: 560px; font-size: 1.1rem; opacity: .92; }
-  main { position: relative; z-index: 1; max-width: 920px; margin: -40px auto 0; padding: 0 20px 40px; }   /* Karten über dem Kopf */
-  .spiele { display: flex; flex-wrap: wrap; gap: 20px; }
-  .spiel { flex: 1 1 300px; background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(43, 30, 110, .12); display: flex; flex-direction: column; }
-  .spiel img { width: 72px; height: 72px; border-radius: 18px; }
-  .spiel h2 { margin: 14px 0 2px; font-size: 1.45rem; }
-  .stufe { align-self: flex-start; font-size: .85rem; font-weight: 700; color: #5b3fd0; background: #ece7ff; border-radius: 999px; padding: 2px 10px; }
-  .spiel p { margin: 12px 0 18px; color: #4a4370; flex: 1 1 auto; }
-  .knopf { display: inline-block; text-align: center; background: #5b3fd0; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 14px; }
-  .knopf:hover, .knopf:focus { background: #4a30bd; }
-  .eltern-link { position: absolute; top: 16px; right: 16px; color: #fff; text-decoration: none; font-weight: 700; font-size: .95rem; background: rgba(255, 255, 255, .16); border-radius: 999px; padding: 6px 14px; }
-  .eltern-link:hover, .eltern-link:focus { background: rgba(255, 255, 255, .28); }
-  .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
-  .knopf.zweit { background: #ece7ff; color: #3b2a8f; }
-  .knopf.zweit:hover, .knopf.zweit:focus { background: #ddd4ff; }
-  .bald { opacity: .75; }
-  .bald .platzhalterbild { width: 72px; height: 72px; border-radius: 18px; background: #e4def9; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
-  .bald .knopf { background: #c9c0ea; cursor: default; }
-  .werte { margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 0; list-style: none; }
-  .werte li { background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: .95rem; box-shadow: 0 2px 8px rgba(43, 30, 110, .08); }
-  footer { text-align: center; padding: 24px 20px 40px; font-size: .9rem; color: #6b6290; }
-  footer a { color: #4a30bd; margin: 0 8px; }
-</style>
+<!-- ausgeliefert liegt die Startseite in der Wurzel, Zahlenzauber samt kern/ unter zahlenzauber/ (tools/build/zusammenstellen.sh) -->
+<link rel="stylesheet" href="zahlenzauber/kern/schriften/index.4ada8b84de.css">
+<link rel="stylesheet" href="zahlenzauber/kern/index-2.4c3e8c24b0.css">
+<link rel="stylesheet" href="index-3.67537d5675.css">
 </head>
-<body>
-<header class="kopf">
-  <a class="eltern-link" href="zahlenzauber/eltern.html">👪 Für Eltern</a>
-  <h1 class="marke">Denk<span>kick</span></h1>
-  <p>Lernspiele, die Kinder gerne spielen – ohne Werbung, ohne Tracking.</p>
-</header>
-<main>
-  <div class="spiele">
-    <section class="spiel">
-      <img src="zahlenzauber/bilder/symbol-192.png" alt="">
-      <h2>Zahlenzauber</h2>
-      <span class="stufe">Mathe · Klasse 1–4</span>
-      <p>Ein Mathe-Abenteuer mit Zauberwesen, Welten und Meisterprüfungen. Die Aufgaben passen sich dem Kind an und folgen dem Lehrplan.</p>
-      <div class="knoepfe">
-        <a class="knopf" href="zahlenzauber/">Jetzt spielen</a>
-        <a class="knopf zweit" href="zahlenzauber/eltern.html">Elternportal</a>
+<body class="dk-seite">
+<a class="dk-sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="leiste">
+  <div class="huelle">
+    <a class="marke" href="./" aria-label="Denkkick – Startseite"><i aria-hidden="true">✦</i><span>Denk<b>kick</b></span></a>
+    <nav class="menue" aria-label="Hauptmenü"><a href="#welten">Fächer</a><a href="#eltern">Für Eltern</a></nav>
+    <div class="rechts">
+      <div class="dk-werkzeug" role="group" aria-label="Lesehilfen">
+        <button type="button" data-aktion="vorlesen" aria-pressed="false" aria-label="Vorlesen" title="Vorlesen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+        <button type="button" data-aktion="lesefreundlich" aria-pressed="false" title="Lesefreundliche Schrift"><span aria-hidden="true">Aa</span><span class="dk-sr">Lesefreundliche Schrift</span></button>
       </div>
+      <a class="dk-knopf dk-knopf--klein dk-knopf--zweit eltern" href="zahlenzauber/eltern.html">Eltern<span class="lang">portal</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+  <div class="huelle">
+    <section class="tore" aria-label="Welt wählen">
+      <a class="tor" data-welt="zauber" href="zahlenzauber/">
+        <span class="funkeln" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg><svg viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg><svg viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg><svg viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg></span>
+        <img class="tor-figur" src="bilder/tor-zauber.svg" alt="" width="230" height="316">
+        <span class="tor-text">
+          <span class="tor-stufe">Klasse 1–4</span>
+          <b class="dk-titel tor-titel">Zauberwelt</b>
+          <span class="tor-satz">Zahlenzauber: rechnen, Monster besiegen, Zauberwesen sammeln.</span>
+          <span class="dk-knopf dk-knopf--belohnung">Los geht’s</span>
+        </span>
+      </a>
+      <a class="tor" data-welt="agenten" href="codeknacker/" data-produkt="codeknacker">
+        <img class="tor-figur" src="bilder/tor-agenten.svg" alt="" width="230" height="316">
+        <span class="tor-text">
+          <span class="tor-stufe">&gt; Klasse 5–6</span>
+          <b class="dk-titel tor-titel">Agenten&shy;zentrale</b>
+          <span class="tor-satz">Codeknacker: Tresore knacken mit Zahlen, Geometrie, Größen und Daten.</span>
+          <span class="dk-knopf" data-wenn-da>Mission starten</span>
+          <span class="tor-bald" data-wenn-nicht-da hidden>Kommt bald</span>
+        </span>
+      </a>
     </section>
-    <section class="spiel bald" id="codeknacker">
-      <div class="platzhalterbild" aria-hidden="true">🔐</div>
-      <h2>Codeknacker</h2>
-      <span class="stufe">Mathe · ab Klasse 5</span>
-      <p>Mathe als Agenten-Mission: Tresore knacken mit großen Zahlen, Geometrie, Größen und Daten. In Arbeit.</p>
-      <span class="knopf" aria-disabled="true">Kommt bald</span>
-    </section>
-    <section class="spiel bald" id="games" hidden>
-      <div class="platzhalterbild" aria-hidden="true">🤖</div>
-      <h2>Denkkick Games</h2>
-      <span class="stufe">Logik &amp; Technik · 6–16 Jahre</span>
-      <p>Knifflige Denkspiele: Roboter programmieren, Codes knacken, Schaltungen bauen. Die Rätsel passen sich dem Kind an.</p>
-      <a class="knopf" href="games/">Jetzt knobeln</a>
+
+    <section class="intro" aria-labelledby="h-intro">
+      <div>
+        <p class="oberzeile">Für Eltern</p>
+        <h1 id="h-intro" class="dk-titel">Lernspiele nach Lehrplan, die Kinder gerne spielen.</h1>
+        <p class="lead">Mathe für Klasse 1–6. Die Aufgaben passen sich Ihrem Kind an und folgen dem Lehrplan.</p>
+      </div>
+      <ul class="haken-liste" aria-label="Unsere Grundsätze">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="haken" cx="12" cy="12" r="11"/><path class="haken-strich" d="M7 12.5l3 3 7-7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Ohne Werbung und ohne Tracking</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="haken" cx="12" cy="12" r="11"/><path class="haken-strich" d="M7 12.5l3 3 7-7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sofort spielbar, ohne Anmeldung</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="haken" cx="12" cy="12" r="11"/><path class="haken-strich" d="M7 12.5l3 3 7-7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Läuft im Browser, ohne Installation</li>
+      </ul>
     </section>
   </div>
-  <ul class="werte">
-    <li>✓ keine Werbung</li><li>✓ kein Tracking</li><li>✓ läuft im Browser und offline</li><li>✓ Elternbereich</li>
-  </ul>
+
+  <section class="block weiss" id="welten" aria-labelledby="h-welten">
+    <div class="huelle">
+      <h2 id="h-welten" class="dk-titel">Fächer und Welten</h2>
+      <p class="unter">Jedes Fach hat seine eigene Welt – passend zum Alter.</p>
+      <div class="welten">
+        <article class="weltkarte">
+          <div class="bild" data-welt="zauber"><img src="zahlenzauber/bilder/symbol-192.png" alt=""></div>
+          <div class="koerper">
+            <span class="status status--live">Klasse 1–4</span>
+            <h3 class="dk-titel">Zahlenzauber</h3>
+            <p>Ein Mathe-Abenteuer mit Zauberwesen, Welten und Meisterprüfungen. Die Aufgaben passen sich dem Kind an und folgen dem Lehrplan.</p>
+            <a class="dk-knopf" href="zahlenzauber/">Jetzt spielen</a>
+          </div>
+        </article>
+        <article class="weltkarte" data-produkt="codeknacker">
+          <div class="bild" data-welt="agenten"><span class="logo-ck" aria-hidden="true"><i>[</i>CODE<u>KNACKER</u><i>]</i></span></div>
+          <div class="koerper">
+            <span class="status status--live" data-wenn-da>Klasse 5–6</span>
+            <span class="status status--plan" data-wenn-nicht-da hidden>kommt bald</span>
+            <h3 class="dk-titel">Codeknacker</h3>
+            <p>Mathe als Agenten-Mission: Tresore knacken mit großen Zahlen, Geometrie, Größen und Daten.</p>
+            <a class="dk-knopf" href="codeknacker/" data-wenn-da>Mission starten</a>
+          </div>
+        </article>
+        <article class="weltkarte" data-produkt="labor" hidden>
+          <div class="bild" data-welt="labor"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="30" width="12" height="52" rx="5" fill="#1d2a55" stroke="#36e2ff" stroke-width="2"/><rect x="74" y="30" width="12" height="52" rx="5" fill="#1d2a55" stroke="#36e2ff" stroke-width="2"/><rect x="24" y="26" width="52" height="58" rx="14" fill="#2b6fff"/><rect x="31" y="34" width="38" height="16" rx="8" fill="#061033"/><circle cx="42" cy="42" r="4.5" fill="#3dffa2"/><circle cx="58" cy="42" r="4.5" fill="#3dffa2"/><rect x="38" y="60" width="24" height="14" rx="4" fill="#061033" opacity=".55"/><circle cx="50" cy="67" r="3" fill="#ff4fd8"/><path d="M50 4 L62 20 L38 20 Z" fill="#ffd23f"/></svg></div>
+          <div class="koerper">
+            <span class="status status--test">im Test</span>
+            <h3 class="dk-titel">Denkkick Labor</h3>
+            <p>Knifflige Denkspiele für 6–16 Jahre: Roboter programmieren, Codes knacken, Schaltungen bauen.</p>
+            <a class="dk-knopf dk-knopf--zweit" href="games/">Jetzt knobeln</a>
+          </div>
+        </article>
+        <article class="weltkarte">
+          <div class="bild"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="14" y="14" width="44" height="60" rx="6" fill="#fff" stroke="#c98a00" stroke-width="3"/><rect x="62" y="14" width="44" height="60" rx="6" fill="#fff" stroke="#c98a00" stroke-width="3"/><path d="M24 30h24M24 40h20M24 50h24M72 30h24M72 40h16M72 50h22" stroke="#5b3fd0" stroke-width="4" stroke-linecap="round"/><text x="36" y="70" text-anchor="middle" font-weight="800" font-size="12" fill="#c2264b">Aa</text></svg></div>
+          <div class="koerper">
+            <span class="status status--plan">in Planung</span>
+            <h3 class="dk-titel">Deutsch</h3>
+            <p>Lesen, Rechtschreibung, Grammatik und Textverständnis – mit Vorlesen und Hilfen für Deutsch als Zweitsprache.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="eltern" aria-labelledby="h-eltern">
+    <div class="huelle">
+      <h2 id="h-eltern" class="dk-titel">Für Eltern</h2>
+      <p class="unter">Ihr Kind spielt sofort los – der Spielstand bleibt auf dem Gerät. Mit einem Elternkonto behalten Sie den Überblick.</p>
+      <div class="eltern-raster">
+        <div class="paket paket--portal">
+          <h3 class="dk-titel">Elternportal</h3>
+          <p>Sehen Sie, was bei Ihrem Kind gut läuft und wo sich Üben lohnt.</p>
+          <a class="dk-knopf" href="zahlenzauber/eltern.html">Zum Elternportal</a>
+        </div>
+        <div class="paket">
+          <h3 class="dk-titel">Unsere Grundsätze</h3>
+          <ul class="haken-liste">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="haken" cx="12" cy="12" r="11"/><path class="haken-strich" d="M7 12.5l3 3 7-7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>keine Werbung</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="haken" cx="12" cy="12" r="11"/><path class="haken-strich" d="M7 12.5l3 3 7-7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>kein Tracking</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="haken" cx="12" cy="12" r="11"/><path class="haken-strich" d="M7 12.5l3 3 7-7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>läuft im Browser, ohne Installation</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="haken" cx="12" cy="12" r="11"/><path class="haken-strich" d="M7 12.5l3 3 7-7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Elternbereich</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>
-  <a href="zahlenzauber/eltern.html">Elternportal</a>·<a href="impressum.html">Impressum</a>·<a href="zahlenzauber/datenschutz.html">Datenschutz</a>·<a href="zahlenzauber/nutzungsbedingungen.html">Nutzungsbedingungen</a>
+
+<footer class="fuss">
+  <div class="huelle">
+    <span class="copy">© Denkkick</span>
+    <a href="zahlenzauber/eltern.html">Elternportal</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="zahlenzauber/datenschutz.html">Datenschutz</a>
+    <a href="zahlenzauber/nutzungsbedingungen.html">Nutzungsbedingungen</a>
+  </div>
 </footer>
-<script>
-/* Codeknacker freischalten, sobald er mit veröffentlicht ist (zuerst nur auf test.denkkick.de) */
-fetch('codeknacker/index.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-  if (!r.ok) return;
-  var k = document.getElementById('codeknacker');
-  k.classList.remove('bald');
-  k.querySelector('p').textContent = 'Mathe als Agenten-Mission: Tresore knacken mit großen Zahlen, Geometrie, Größen und Daten.';
-  k.querySelector('.knopf').outerHTML = '<a class="knopf" href="codeknacker/">Mission starten</a>';
-}).catch(function () {});
-/* Denkkick Games zeigen, sobald sie mit veröffentlicht sind (Prototyp zuerst nur auf test.denkkick.de) */
-fetch('games/index.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-  if (!r.ok) return;
-  var g = document.getElementById('games');
-  g.hidden = false; g.classList.remove('bald');
-}).catch(function () {});
-</script>
+<script src="index.150cb0b171.js"></script>
 <div style="position:fixed;left:50%;top:0;transform:translateX(-50%);-webkit-transform:translateX(-50%);z-index:2147483647;pointer-events:none;background:#e8590c;color:#fff;font:700 11px/1.2 system-ui,sans-serif;padding:2px 10px 3px;border-radius:0 0 8px 8px;opacity:.85">TESTVERSION</div></body>
 </html>

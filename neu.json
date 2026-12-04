@@ -1,7 +1,15 @@
 {
  "version": "2026.12.2-test",
- "stand": "7f95d20",
+ "stand": "593e841",
  "eintraege": [
+  {
+   "datum": "2026-12-04",
+   "titel": "Neue Startseite",
+   "punkte": [
+    "Die Startseite ist aufgeräumt: Jüngere Kinder gehen durch das Tor zur Zauberwelt, ab Klasse 5 in die Agentenzentrale.",
+    "Oben gibt es jetzt „Vorlesen“ und eine besonders gut lesbare Schrift."
+   ]
+  },
   {
    "datum": "2026-12-03",
    "titel": "Schneller laden, sicher aktualisieren",
