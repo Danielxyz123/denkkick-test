@@ -92,10 +92,15 @@ Fehler: Anschlag, Reichweite, ins Leere greifen, Turm voll (3 Teile).
 | Reihenfolge, Planen, Schleifen, Fehler finden | wie in der Greifarm-Werkstatt | wie dort |
 
 Suche: A* mit zulässiger Untergrenze (`regeln.untergrenze`: nötige Greifer-Befehle + Weg zum nächsten offenen Platz) – gleich kurz
-wie die Breitensuche, aber viel schneller. Der Suchaufwand je Aufgabe ist fest begrenzt (nicht zeitabhängig), damit das Rätsel des
+wie die Breitensuche, aber viel schneller. Der Erzeuger nutzt dieselbe A*-Suche mit kompakten Zuständen (`loese`, Zahlen statt
+Objekte/Zeichenketten; Ergebnis Schritt für Schritt gleich wie `DK.programm.loese`, per Test und Fingerabdruck fester Rätsel geprüft). Der Suchaufwand je Aufgabe ist fest begrenzt (nicht zeitabhängig), damit das Rätsel des
 Tages auf jedem Gerät gleich ist.
-Darstellung: `modelle.js` (Roboter, Tisch, Teile) + `ansicht.js` mit `DK.drei`; Bauplan-Fenster mit eigener, synchron
-gedrehter Kamera. Ohne WebGL zeigt das Spiel eine Ersatzansicht als Liste und bleibt spielbar.
+Darstellung: `modelle.js` (Roboter, Tisch, Teile) + `ansicht.js` mit `DK.drei`; Werkstatt (oben) und Bauplan (volle Breite
+darunter, „⤢ groß“ legt ihn über den ganzen Raum) sind zwei Fenster im selben WebGL-Kontext (`d.fenster`) mit synchron
+gedrehter Kamera. Beide Kameras werden so eingepasst, dass jeder Platz samt Nummer ganz sichtbar ist (auch nach
+Größenänderung oder Drehen des Geräts). Platznummern (von links nach rechts, ferner Ring danach) stehen in
+Werkstatt, Bauplan und Ersatzansicht gleich. Auf schmalen Bildschirmen bleibt die Szene oben stehen (Programm-Knöpfe und
+Arm gleichzeitig sichtbar). Ohne WebGL zeigt das Spiel eine Ersatzansicht als Liste und bleibt spielbar.
 
 ## Neues Spiel anlegen
 
