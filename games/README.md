@@ -99,8 +99,9 @@ Darstellung: `modelle.js` (Roboter, Tisch, Teile) + `ansicht.js` mit `DK.drei`; 
 darunter, „⤢ groß“ legt ihn über den ganzen Raum) sind zwei Fenster im selben WebGL-Kontext (`d.fenster`) mit synchron
 gedrehter Kamera. Beide Kameras werden so eingepasst, dass jeder Platz samt Nummer ganz sichtbar ist (auch nach
 Größenänderung oder Drehen des Geräts). Platznummern (von links nach rechts, ferner Ring danach) stehen in
-Werkstatt, Bauplan und Ersatzansicht gleich. Auf schmalen Bildschirmen bleibt die Szene oben stehen (Programm-Knöpfe und
-Arm gleichzeitig sichtbar). Ohne WebGL zeigt das Spiel eine Ersatzansicht als Liste und bleibt spielbar.
+Werkstatt, Bauplan und Ersatzansicht gleich (dezent, damit sie den Arm nicht verdecken). Die Szene ist höchstens so hoch wie
+der Bildschirm (auch quer); auf dem Handy ist das Pult kompakt, sodass Szene, Programm und „Start“ ohne Scrollen zu sehen
+sind (nichts klebt oben). Der Hilfetext zur Kamera steht unter der Szene. Ohne WebGL zeigt das Spiel eine Ersatzansicht als Liste und bleibt spielbar.
 
 ## Neues Spiel anlegen
 
