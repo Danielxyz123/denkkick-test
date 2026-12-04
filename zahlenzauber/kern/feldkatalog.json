@@ -1,0 +1,16 @@
+{
+  "schnittstelle": "1.0.0",
+  "bereiche": {
+    "kind": {"spalten":true,"text":"Stammdaten je Kind – Spalten der Server-Tabelle kinder, nur Eltern ändern sie","version":1},
+    "profil": {"text":"Gemeinsame Daten des Kindes über alle Welten","version":1}
+  },
+  "felder": {
+    "kind.klasse": {"alt":"klasse","art":"letzter","frei":false,"kategorie":"stamm","seit":1,"text":"Klasse 1–10; Wechsel zum 1. August (kern/klasse.js)","typ":"klasse"},
+    "kind.schulform": {"alt":"schulform","art":"letzter","frei":false,"kategorie":"stamm","seit":1,"text":"ab Klasse 5: gymnasium | real-gesamt, null = offen","typ":"schulform"},
+    "kind.schuljahr": {"alt":"schuljahr","art":"letzter","frei":false,"kategorie":"stamm","seit":1,"text":"Startjahr des Schuljahrs der Klasse (2026 = 2026/27), null = unbekannt","typ":"jahrOderLeer"},
+    "kind.spitzname": {"alt":"name","art":"letzter","frei":true,"kategorie":"stamm","seit":1,"text":"Spitzname, höchstens 16 Zeichen, kein voller Name","typ":"text"},
+    "profil.avatar": {"alt":"avatar","art":"letzter","frei":false,"kategorie":"spiel","seit":1,"text":"Aussehen der Spielfigur","typ":"objekt"},
+    "profil.quartal": {"alt":"quartal","art":"letzter","frei":false,"kategorie":"einstellung","seit":1,"text":"Eltern: Quartal im Schuljahr 1–4, null = automatisch nach Datum","typ":"quartalOderLeer"},
+    "profil.vorlesen": {"alt":"vorlesen","art":"letzter","frei":false,"kategorie":"einstellung","seit":1,"text":"Eltern: Aufgaben vorlesen auto (Klasse 1 an) | immer | nie","typ":"text"}
+  }
+}
