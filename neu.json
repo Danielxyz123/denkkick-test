@@ -1,0 +1,14 @@
+{
+ "version": "2026.12.2-test",
+ "stand": "7f95d20",
+ "eintraege": [
+  {
+   "datum": "2026-12-03",
+   "titel": "Schneller laden, sicher aktualisieren",
+   "punkte": [
+    "Denkkick lädt schneller: Das Spiel wird jetzt in wenigen Paketen statt in vielen Einzelteilen geliefert.",
+    "Neue Versionen kommen zuverlässig an – auch wenn das Spiel als App auf dem Home-Bildschirm liegt."
+   ]
+  }
+ ]
+}
