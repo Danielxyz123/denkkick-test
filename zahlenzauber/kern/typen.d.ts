@@ -378,6 +378,24 @@ interface DKSpeicher {
   zustand(): SpeicherZustand;
 }
 
+/* ---------- DK.rahmen (kern/rahmen.js, gehört zu kern/rahmen.css) ---------- */
+type RahmenWelt = 'plattform' | 'zauber' | 'agenten' | 'labor';
+interface DKRahmen {
+  readonly WELTEN: ReadonlyArray<RahmenWelt>;
+  /** data-welt setzen (Standard <html>); false = unbekannte Welt, nichts geändert */
+  welt(name: string, ziel?: Element): boolean;
+  /** data-alter="jung" setzen oder mit null entfernen; false = unbekannter Wert */
+  alter(wert: 'jung' | null, ziel?: Element): boolean;
+  /** Kl. 1–4 → 'jung', sonst null */
+  alterFuerKlasse(klasse: unknown): 'jung' | null;
+  /** kann der Browser <dialog>.showModal()? (Safari 15.0–15.3 nicht) */
+  dialogNativ(): boolean;
+  /** modal öffnen (nativ oder Ersatz mit Fokusfalle und Esc); opt.ersatz erzwingt den Ersatz */
+  oeffnen(dialog: HTMLElement, opt?: { ersatz?: boolean }): void;
+  /** schließen, Fokus zurück auf den Auslöser, Ereignis „close“ */
+  schliessen(dialog: HTMLElement): void;
+}
+
 /* ---------- Namensraum DK ---------- */
 interface DKNamensraum {
   version: DKVersion;
@@ -385,6 +403,7 @@ interface DKNamensraum {
   fach: FachVerzeichnis;
   bewertung: DKBewertung;
   speicher: DKSpeicher;
+  rahmen: DKRahmen;
 }
 declare var DK: DKNamensraum;
 

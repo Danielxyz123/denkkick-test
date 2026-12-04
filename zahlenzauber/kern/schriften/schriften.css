@@ -1,0 +1,25 @@
+/* =====================================================================
+   DENKKICK – Schriften (gemeinsamer Kern) – nur selbst ausgeliefert, keine externen Quellen
+   Fredoka (Titel Zauberwelt, Labor „jung“) und Nunito (Text), beide SIL Open Font License 1.1.
+   Erwartete Dateien in diesem Ordner (variable Schnitte, Untermengen Latin + Latin-Ext + Kyrillisch):
+     fredoka.woff2   Gewichte 300–700
+     nunito.woff2    Gewichte 200–1000
+     OFL.txt         Lizenztext (Pflicht bei Weitergabe)
+   Beschaffung und Ablage: Leitstand/betrieb (Entscheidung des Nutzers 04.12.2026, F1). Erst dann diese Datei
+   neben kern/rahmen.css einbinden – vorher würde der Browser nach fehlenden Dateien fragen.
+   Fehlt eine Datei trotzdem, greifen die Systemschriften aus --dk-schrift-* (font-display: swap: Text sofort sichtbar).
+   ===================================================================== */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('fredoka.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('nunito.woff2') format('woff2');
+}
