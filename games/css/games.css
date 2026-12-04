@@ -170,6 +170,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-
 
 /* ---------- Bildschirme, Spielerwahl, Elternbereich, Dialoge (Kern: konto.js, sicherung.js) ---------- */
 .fuss { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
+.recht-fuss { margin: 20px 0 0; text-align: center; font-size: .8rem; color: var(--leise); }
+.recht-fuss a { color: var(--leise); }
 .spielerliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
 .spielerkarte { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 12px; border-radius: 18px; background: var(--panel); border: 1px solid var(--rand); }
 .spielerkarte:hover { border-color: var(--cyan); box-shadow: 0 0 22px rgba(54, 226, 255, .2); }

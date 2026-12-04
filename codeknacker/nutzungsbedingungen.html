@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nutzungsbedingungen – Denkkick</title>
+<meta name="robots" content="noindex">
+<!-- Weiterleitung auf die gemeinsame Fassung (keine Kopie). Ausgeliefert liegt sie unter ../zahlenzauber/,
+     in der Quelle (lokal) unter ../ – erst die ausgelieferte Lage versuchen. -->
+<script>
+fetch('../zahlenzauber/nutzungsbedingungen.html', { method: 'HEAD', cache: 'no-store' })
+  .then(function (r) { return r.ok ? '../zahlenzauber/nutzungsbedingungen.html' : '../nutzungsbedingungen.html'; }, function () { return '../nutzungsbedingungen.html'; })
+  .then(function (ziel) { location.replace(ziel); });
+</script>
+</head>
+<body><p><a href="../zahlenzauber/nutzungsbedingungen.html">Zu den Nutzungsbedingungen</a></p><div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:#e8590c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.92">TESTVERSION</div></body>
+</html>

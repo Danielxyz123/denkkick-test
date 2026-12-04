@@ -95,3 +95,7 @@ ul.bereiche li > span:first-child { flex: 0 0 45%; }
 .kurz-mehr { color: var(--blau); font-weight: 700; align-self: flex-end; }
 .zurueckzeile { margin: 0 0 10px; }
 .zurueckzeile a { font-weight: 700; color: var(--blau); text-decoration: none; }
+
+/* Rechtliche Links am Seitenende */
+.recht-fuss { max-width: 960px; margin: 24px auto; padding: 0 16px; text-align: center; font-size: .85rem; color: var(--leise); }
+.recht-fuss a { color: inherit; }

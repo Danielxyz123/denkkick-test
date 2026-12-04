@@ -62,7 +62,7 @@
       return;
     }
     if (profile.length) h += '<div class="uebersicht">' + profile.map(kurzKarte).join('') + '</div>';
-    h += '<p class="leise">Neue Kinder legen Sie im Spiel an („Neues Kind“). Daten: nur E-Mail-Adresse und Spielstand, keine Werbung, kein Tracking. <a href="datenschutz.html">Datenschutz</a></p>';
+    h += '<p class="leise">Neue Kinder legen Sie im Spiel an („Neues Kind“). Daten: nur E-Mail-Adresse und Spielstand, keine Werbung, kein Tracking. <a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></p>';
     inhalt.innerHTML = h;
     inhalt.querySelectorAll('[data-kind]').forEach(k => {
       k.onclick = () => kindOeffnen(k.getAttribute('data-kind'));

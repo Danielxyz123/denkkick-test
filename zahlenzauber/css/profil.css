@@ -43,3 +43,6 @@
 /* Unauffälliger Link unter der Profilliste */
 .textlink { display: block; margin: 22px auto 0; background: none; color: rgba(255,255,255,.8); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; padding: 8px 12px; }
 .textlink:hover { color: #fff; }
+/* Rechtliche Links (Impressum, Datenschutz, Nutzungsbedingungen) – klein, gut lesbar */
+.recht-fuss { margin: 26px auto 8px; text-align: center; font-size: .85rem; color: rgba(255,255,255,.75); }
+.recht-fuss a { color: rgba(255,255,255,.9); text-underline-offset: 2px; }
