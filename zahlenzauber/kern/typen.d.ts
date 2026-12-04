@@ -307,12 +307,84 @@ interface DKBewertung {
   denkTrend(dk: DenkDaten | null | undefined, id: string): Trend;
 }
 
+/* ---------- DK.speicher (kern/speicher.js) ---------- */
+type SpeicherArtName = 'indexeddb' | 'localstorage' | 'ram';
+/** interne Speicherart (gleiche Form für IndexedDB, localStorage, RAM); Werte sind JSON-Texte */
+interface SpeicherArt {
+  art: SpeicherArtName;
+  alle(): Promise<[string, string][]>;
+  lesen(k: string): Promise<string | null>;
+  /** lesen, rechne(roh) → { neu?: Text | null (entfernen), ergebnis }, schreiben – in einem Schritt (IndexedDB: eine Transaktion) */
+  aendern(k: string, rechne: (roh: string | null) => { neu?: string | null; ergebnis: any }): Promise<any>;
+  schliessen(): void;
+}
+interface SpeicherOptionen {
+  /** Datenbank-Name (Standard „denkkick“) */
+  name?: string;
+  /** null = ohne IndexedDB */
+  idb?: IDBFactory | { open(name: string, version?: number): any } | null;
+  /** Ersatz-Speicher; null = keiner (dann RAM) */
+  ls?: Storage | any | null;
+  /** Quelle alter Stände für den Umzug */
+  alt?: Storage | any | null;
+  maxBytes?: number;
+  oeffnenMs?: number;
+  /** Zeitstempel der Einträge (Standard Date.now) */
+  uhr?: () => number;
+}
+interface SpeicherErgebnis { ok: boolean; grund?: 'voll' | 'fehler' | 'ungueltig'; wert?: unknown }
+type SpeicherLesen = { ok: true; wert: any } | { ok: false; grund: 'fehler' | 'ungueltig' };
+interface SpeicherBereich {
+  /** fehlt → { ok: true, wert: undefined }; kaputt/Lesefehler → { ok: false, grund: 'fehler' } */
+  lesen(k: string): Promise<SpeicherLesen>;
+  /** wie lesen, aber nur der Wert (fehlt oder Fehler → undefined) */
+  holen(k: string): Promise<any>;
+  setzen(k: string, wert: unknown): Promise<SpeicherErgebnis>;
+  loeschen(k: string): Promise<SpeicherErgebnis>;
+  liste(): Promise<string[]>;
+  /** lesen, fn anwenden, schreiben – am Stück (keine verlorenen Änderungen) */
+  aendern(k: string, fn: (alt: any) => unknown): Promise<SpeicherErgebnis>;
+}
+interface Umzugsergebnis {
+  art: SpeicherArtName;
+  /** Umzug abgeschlossen (aufruferUmgestellt) */
+  schon: boolean;
+  uebernommen: string[];
+  fehlerhaft: string[];
+  voll: string[];
+  /** Ziel vom Kern geändert → nicht überschrieben */
+  behalten: string[];
+}
+interface SpeicherZustand { art: SpeicherArtName | null; bytes: number | null; voll: boolean; fehler: string | null }
+interface SpeicherInstanz {
+  bereit(): Promise<SpeicherArtName>;
+  bereich(name: string): SpeicherBereich;
+  umziehen(): Promise<Umzugsergebnis>;
+  /** Aufrufer lesen/schreiben jetzt über DK.speicher: Umzug abschließen (alter Stand wird nicht mehr übernommen) */
+  aufruferUmgestellt(): Promise<SpeicherErgebnis>;
+  zustand(): SpeicherZustand;
+  schliessen(): void;
+}
+interface DKSpeicher {
+  VERSION: number;
+  GRENZEN: Readonly<{ maxBytes: number; oeffnenMs: number }>;
+  UMZUG: ReadonlyArray<{ alt: string; bereich: string; schluessel: string; json: boolean }>;
+  neu(opt?: SpeicherOptionen): SpeicherInstanz;
+  dauerhaft(): Promise<boolean>;
+  bereit(): Promise<SpeicherArtName>;
+  bereich(name: string): SpeicherBereich;
+  umziehen(): Promise<Umzugsergebnis>;
+  aufruferUmgestellt(): Promise<SpeicherErgebnis>;
+  zustand(): SpeicherZustand;
+}
+
 /* ---------- Namensraum DK ---------- */
 interface DKNamensraum {
   version: DKVersion;
   klasse: DKKlasse;
   fach: FachVerzeichnis;
   bewertung: DKBewertung;
+  speicher: DKSpeicher;
 }
 declare var DK: DKNamensraum;
 

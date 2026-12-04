@@ -20,7 +20,7 @@
   const DK = window.DK = window.DK || /** @type {DKNamensraum} */ ({});
 
   /** Version des gesamten Kerns (steigt mit jeder Schnittstelle mit). */
-  const KERN = '1.1.0';
+  const KERN = '1.2.0';
 
   /** Versionen der einzelnen Schnittstellen. Neue Schnittstelle: hier eintragen (und in kern/typen.d.ts).
    * @type {Readonly<Record<string, string>>} */
@@ -28,6 +28,7 @@
     kern: KERN,
     fach: '1.1.0',        // DK.fach – Fächer-Vertrag (kern/fach.js)
     klasse: '1.1.0',      // DK.klasse – Klasse, Schulform, Schuljahr (kern/klasse.js)
+    speicher: '1.0.0',    // DK.speicher – IndexedDB mit Ersatz, Umzug, Kontingent (kern/speicher.js)
     bewertung: '2.0.0',   // DK.bewertung – zwei Säulen, „Heute dran“ (kern/bewertung.js)
     schema: '4.0.0'       // ZZ.schema – Aufbau des Kinderprofils (Hauptversion = Schema-VERSION)
   });
