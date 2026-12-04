@@ -145,7 +145,7 @@
       setTimeout(() => {
         if (!Z.kampf) return;                                              // Kampf inzwischen verlassen („Zurück zur Karte“)
         Z.kampf.hp = Math.max(0, Z.kampf.hp - schaden);
-        if (Z.kampf.boss && !Z.kampf.wut && Z.kampf.hp > 0 && Z.kampf.hp <= Z.kampf.hpMax * B.kampf.bossWutAb) { Z.kampf.wut = true; setTimeout(() => sprechblase(Z.kampf.art.name + ' wird wütend!', 'wut'), 300); }
+        if (Z.kampf.boss && !Z.kampf.wut && Z.kampf.hp > 0 && Z.kampf.hp <= Z.kampf.hpMax * B.kampf.bossWutAb) { Z.kampf.wut = true; setTimeout(() => Z.kampf && sprechblase(Z.kampf.art.name + ' wird wütend!', 'wut'), 300); }
         funken(schaden > 1 ? 22 : 12);
         $('#gegner').classList.add('treffer'); setTimeout(() => $('#gegner') && $('#gegner').classList.remove('treffer'), 450);
         sprechblase(schaden > 1 ? 'Superzauber!' : ZZ.h.wahl(['Super!', 'Richtig!', 'Klasse!', 'Treffer!', 'Stark!']), 'gut');
