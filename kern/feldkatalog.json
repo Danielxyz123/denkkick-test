@@ -3,6 +3,7 @@
   "bereiche": {
     "ck": {"text":"Codeknacker (Mathe Klasse 5–10): Agentenwelt und Lernstand","version":1},
     "kind": {"spalten":true,"text":"Stammdaten je Kind – Spalten der Server-Tabelle kinder, nur Eltern ändern sie","version":1},
+    "labor": {"text":"Denkkick Labor (Denkspiele): Stufen je Spiel und Denkprofil","version":1},
     "profil": {"text":"Gemeinsame Daten des Kindes über alle Welten","version":1},
     "zz": {"text":"Zahlenzauber (Mathe Klasse 1–4): Spielwelt und Lernstand","version":1}
   },
@@ -22,6 +23,11 @@
     "kind.schulform": {"alt":"schulform","art":"letzter","frei":false,"kategorie":"stamm","seit":1,"text":"ab Klasse 5: gymnasium | real-gesamt, null = offen","typ":"schulform"},
     "kind.schuljahr": {"alt":"schuljahr","art":"letzter","frei":false,"kategorie":"stamm","seit":1,"text":"Startjahr des Schuljahrs der Klasse (2026 = 2026/27), null = unbekannt","typ":"jahrOderLeer"},
     "kind.spitzname": {"alt":"name","art":"letzter","frei":true,"kategorie":"stamm","seit":1,"text":"Spitzname, höchstens 16 Zeichen, kein voller Name","typ":"text"},
+    "labor.faehigkeiten": {"alt":"dk.faehigkeiten","art":"je-schluessel","frei":false,"kategorie":"lernstand","seit":1,"text":"Denkprofil: Messwerte 0–100 je Spiel und Fähigkeit { spiel: { faehigkeit: [Werte] } }, höchstens 20 (kern/denkprofil.js)","typ":"objekt","unter":{"art":"je-schluessel","typ":"objekt","unter":{"art":"ganz","typ":"liste"}}},
+    "labor.farbe": {"alt":"dk.farbe","art":"letzter","frei":false,"kategorie":"spiel","seit":1,"text":"Lieblingsfarbe des Spieler-Emblems","typ":"text"},
+    "labor.gruppe": {"alt":"dk.gruppe","art":"letzter","frei":false,"kategorie":"einstellung","seit":1,"text":"Eltern: feste Altersgruppe entdecker | knobler | strategen; fehlt/leer = automatisch aus der Klasse","typ":"textOderLeer"},
+    "labor.messtage": {"alt":"dk.messtage","art":"je-schluessel","frei":false,"kategorie":"lernstand","seit":1,"text":"Tage mit Messung je Spiel und Fähigkeit { spiel: { faehigkeit: [JJJJ-MM-TT] } }, höchstens 20 (kern/denkprofil.js)","typ":"objekt","unter":{"art":"je-schluessel","typ":"objekt","unter":{"art":"menge","typ":"liste"}}},
+    "labor.spiele": {"alt":"dk.spiele","art":"je-schluessel","frei":false,"kategorie":"spiel","seit":1,"text":"Stand je Spiel { stufe, serie, abbrueche, geloest, tages } (games/kern/rahmen.js); tages = Tag (JJJJ-MM-TT) des gelösten Tagesrätsels; bei Konflikt gewinnt je Spiel der Stand mit mehr gelösten Rätseln","typ":"objekt","unter":{"art":"ganz","typ":"objekt"}},
     "profil.avatar": {"alt":"avatar","art":"letzter","frei":false,"kategorie":"spiel","seit":1,"text":"Aussehen der Spielfigur","typ":"objekt"},
     "profil.quartal": {"alt":"quartal","art":"letzter","frei":false,"kategorie":"einstellung","seit":1,"text":"Eltern: Quartal im Schuljahr 1–4, null = automatisch nach Datum","typ":"quartalOderLeer"},
     "profil.vorlesen": {"alt":"vorlesen","art":"letzter","frei":false,"kategorie":"einstellung","seit":1,"text":"Eltern: Aufgaben vorlesen auto (Klasse 1 an) | immer | nie","typ":"text"},

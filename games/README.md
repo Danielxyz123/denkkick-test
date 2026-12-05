@@ -10,6 +10,8 @@ Status: **Prototyp**, nur auf test.denkkick.de/games/ (Workflow-Schalter `GAMES=
 games/
   index.html                 Bildschirme (s-profile, s-erstellen, s-karte, s-spiel, s-eltern), lädt Kern + Skripte
   kern/spiel.js              Anbindung an den gemeinsamen Kern: ZZ.spiel-Vertrag, Profil-Feld dk, Speicher
+  daten/bereich-labor.js     Bereich labor beim Bereichs-Schema DK.schema: Felder unter p.dk (spiele, faehigkeiten,
+                             messtage, gruppe, farbe) mit Zusammenführ-Art, Zeilen in ../kern/feldkatalog.json (ADR 0008)
   kern/start.js              erster Bildschirm (zuletzt aktives Kind oder Spielerwahl)
   bildschirme/spieler.js     Spielerwahl, neuer Spieler
   bildschirme/eltern.js      Elternbereich: Altersgruppe, Klasse, Denkprofil, Elternkonto
@@ -32,6 +34,9 @@ games/
 Jedes Spiel ist ein **eigenständiges Modul** (eigener Ordner) und spricht nur über die Kern-Schnittstellen
 `DK.spiel`, `DK.programm`, `DK.steuerpult`, `DK.drei`, `DK.erfolg`, `DK.messen` mit dem Rest. Ein Spiel hinzufügen oder
 entfernen = Ordner + Skript-Zeilen in `index.html` + Eintrag in `../kern/denkprofil.js`.
+
+Neues Feld unter `p.dk`: in `daten/bereich-labor.js` anmelden (nur ergänzen, nie umdeuten, keine Uhrzeit, kein Freitext)
+und die Zeile, die der Test nennt, in `../kern/feldkatalog.json` ergänzen – Regeln: `../doku/architektur/schnittstelle-schema.md`.
 
 Tests: `tests/games.test.js` (läuft mit allen anderen Tests über `tests/index.html` bzw. `npm test`).
 
