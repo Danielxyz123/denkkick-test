@@ -54,7 +54,7 @@ Lehrplan: Q1 gleichnamig, Q2 ungleichnamig, Q3 mal und geteilt. „Brüche erken
   Missionsgebiete („Missionsgebiet …: … Sicherheitsstufe …“), Farben, Themen-Schalter im Elternbereich; der Tresor meldet
   „x von 6 Schlössern geknackt“.
 - Tastatur: sichtbarer Fokusrahmen (gelb), nach jeder neuen Aufgabe liegt der Fokus in der Aufgabe (erste Antwort bzw.
-  Aufgabenfeld); Enter auf einem Knopf löst nur diesen aus (nicht zusätzlich das Seiten-Kürzel).
+  Aufgabenfeld); Enter auf einem Knopf löst nur diesen aus (nicht zusätzlich das Seiten-Kürzel) – außer auf einer Taste des Tastenfelds: dort knackt Enter (Maus und Tastatur gemischt).
 - **Lücken als echtes Feld (DK.formel 1.0.0):** Aufgaben mit Lücke liefern `formel` (eine Zeile oder mehrere, z. B.
   `x + 5 = 12` und darunter `x = ☐`) mit genau einem Feld `antwort`. Brüche stehen als Zähler über Nenner, die Lücke
   sitzt an ihrer Stelle (Zähler, Hochzahl, Basis …). Tastenfeld und Tastatur schreiben ins Feld, Tippen ins Feld geht
