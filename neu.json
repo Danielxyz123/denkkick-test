@@ -1,7 +1,16 @@
 {
- "version": "2026.12.6-test",
- "stand": "0e49ec9",
+ "version": "2026.12.8-test",
+ "stand": "b0f10e7",
  "eintraege": [
+  {
+   "datum": "2026-12-05",
+   "titel": "Aufgaben fachlich nachgeprüft",
+   "punkte": [
+    "Zahlenzauber: Bei einigen Aufgaben (Wochentage, Quadrat und Rechteck, Würfel und Quader) konnte eine richtige Antwort als falsch gelten – das ist behoben.",
+    "Beim Überschlagen gibt es nur noch eine passende Antwort.",
+    "Codeknacker: kleine Sprach- und Erklärfehler behoben, z. B. „eine Raute“ und „bei 4 Paketen“."
+   ]
+  },
   {
    "datum": "2026-12-05",
    "titel": "Tageslimit und Pause je Kind",
