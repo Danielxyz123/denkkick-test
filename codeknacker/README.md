@@ -24,6 +24,8 @@ Live auf **www.denkkick.de/codeknacker/** (seit 2026-12-03), Testversion auf tes
 
 `index.html` lädt aus `../kern/` (auch `server.js` + `verbindung.js`): Engine (Schwierigkeit, Themenwahl), Schema, Sicherung, **Elternkonto** (`konto.js`), Lernprotokoll, Lernstand, **Wiederholen**, **Lösungswege**. Online kopiert der Workflow diese Dateien nach `/kern/`. Plus-Regeln liest `kern/spiel.js` über `ZZ.spielzeiten.gemerkteRegel`.
 
+**Sperren, Zeiten & Labor** (Welle 3, Kern `DK.sperren`/`DK.sperrbild`, Welt „agenten“): `index.html` lädt `../kern/sperren.js`, `rahmen.js`, `sperren-ansicht.js`, `rahmen.css` und die gemeinsame Anbindung `../extras/sperren-anbindung.js` (eine Quelle mit Zahlenzauber; Antrag an kern, sie in den Kern zu übernehmen). `bildschirme/zentrale.js` ruft `ZZ.sperrenAnbinden({ welt: 'agenten', wurzel: '../', tuerNach: '#sektoren' })`. Ruhestellen: Zentrale, Missionsstart (`kampfVorher`), zwischen zwei Aufgaben (`aufgabeVorher`, erst nach dem Nachlauf von höchstens 10 Min.; die Mission endet, Hinweis „Zur Zentrale“). Agentenwahl und Elternbereich zählen nicht (`profilwahl`, `eltern`). Ansage unter dem Kopf, Labor-Tür unter den Missionsgebieten (nur wenn das Labor veröffentlicht ist). Details: README der Wurzel, „Sperren, Zeiten & Labor“.
+
 - **Spielstand:** derselbe Browser-Speicher (`zahlenzauber.v1`) wie Zahlenzauber. Ein Kind = ein Profil; Codeknacker zeigt Kinder mit Klasse 5–6. Eigene Daten unter `P.ck` (Schema-Feld). Lernstand je Modul in `P.stand['ck-…']`.
 - **Elternkonto:** gleiche Anmeldung und gleicher Abgleich. Erwartete Bildschirm-Kennungen: `s-profile`, `s-karte`, `s-eltern`, `el-konto-*`.
 - **Sektoren** fragen nur Themen ihres Bereichs ab: `ZZ.neueAufgabe(P, bereiche, letzte, { nurBereich: true })`.
@@ -80,4 +82,4 @@ Lehrplan: Q1 gleichnamig, Q2 ungleichnamig, Q3 mal und geteilt. „Brüche erken
 
 ## Noch offen
 
-Plus-Lernzeiten (Sperre) im Codeknacker, Codeknacker-Module im Elternportal, Offline-App (Service Worker), interaktive Grafiken (Punkte selbst setzen), Boss-Tresor.
+Codeknacker-Module im Elternportal, Offline-App (Service Worker), interaktive Grafiken (Punkte selbst setzen), Boss-Tresor.
