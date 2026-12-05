@@ -17,6 +17,7 @@ Live auf **www.denkkick.de/codeknacker/** (seit 2026-12-03), Testversion auf tes
 | `daten/sektor-texte.js` | Texte der Missionsgebiete je Klasse (`ZZ.ckSektorText`), z. B. Kl. 6 Zahlen-Tresor: Brüche, Dezimalzahlen … |
 | `daten/lehrplan.js` | **Quartale:** ab welchem Quartal ein Thema je Klasse dran ist (gleiches Format wie Zahlenzauber, ausgewertet von `kern/engine.js`) |
 | `daten/loesungswege-k5.js`, `-k6.js` | Lösungswege (Plus) für den fachneutralen Kern `kern/loesungswege.js` |
+| `daten/bereich-ck.js` | Bereich `ck` beim Bereichs-Schema `DK.schema` (Felder unter `P.ck` + Lernstand, Zeilen in `kern/feldkatalog.json`, ADR 0008); neues Feld → hier und im Katalog ergänzen |
 | `css/codeknacker.css` | Neon-/Terminal-Design, keine externen Schriften |
 
 ## Gemeinsamer Kern (eine Quelle, nicht kopiert)
