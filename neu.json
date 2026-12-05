@@ -1,7 +1,17 @@
 {
  "version": "2026.12.5-test",
- "stand": "4216b65",
+ "stand": "3cf1e56",
  "eintraege": [
+  {
+   "datum": "2026-12-05",
+   "titel": "Tageslimit und Pause je Kind",
+   "punkte": [
+    "Im Elternportal legen Sie für jedes Kind selbst fest, wie lange es am Tag spielen darf.",
+    "Mit „Pause jetzt“ ist sofort Pause – für 30 Minuten, bis morgen früh oder bis Sie sie wieder aufheben.",
+    "Ihr Kind bekommt 5 Minuten vorher einen freundlichen Hinweis; die angefangene Runde darf es noch zu Ende spielen.",
+    "Das gilt auf dem Gerät, auf dem Sie im Elternkonto angemeldet sind; die Minuten zählt jedes Gerät für sich."
+   ]
+  },
   {
    "datum": "2026-12-04",
    "titel": "Mehr Mathe, klarere Elternkonten",

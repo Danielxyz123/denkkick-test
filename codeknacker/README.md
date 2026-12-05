@@ -67,11 +67,15 @@ Lehrplan: Q1 gleichnamig, Q2 ungleichnamig, Q3 mal und geteilt. „Brüche erken
 - **Konto:** Die Mission meldet sich über `G.konto.beschaeftigt` als beschäftigt (`G.missionLaeuft`: Tresor läuft oder
   sein Bildschirm ist offen) – das „Verbunden“-Fenster kommt erst danach.
 - Bilder in `.bild` brechen um (zwei Bruchstreifen untereinander unter ~640 px) und werden nie breiter als die Aufgabe.
+- **Lösungsbild:** Liefert eine Aufgabe `loesungBild` (SVG), ersetzt es nach einem Fehler oder „Zu schwer“ das Aufgabenbild –
+  z. B. „Große Zahlen lesen“: Aufgabe mit leerer Stellenwerttafel, Lösung mit gefüllter Tafel und markierter Spalte.
+- **Tageszeile der Zentrale** zählt nur richtige Aufgaben („Heute: 10 Aufgaben richtig gelöst.“) – dieselbe Einheit wie
+  die Labor-Tür („Noch 14 Aufgaben“ = richtige Aufgaben bis zum Labor, Kern `DK.sperren`). Kein „x von y“, das wie ein Ziel wirkt.
 
 ## Neues Modul
 
 1. In die passende Datei `module/k<Klasse>-<Sektor>.js` (oder neue Datei + Eintrag in `index.html`).
-2. Aufbau wie `modules/_vorlage.js`, Kennung mit `ck-`, Klassen z. B. `[6]` oder `[5, 6]`, Bilder über `ZZ.plot`, Hilfen über `ZZ.ckHilfen`.
+2. Aufbau wie `modules/_vorlage.js`, Kennung mit `ck-`, Klassen z. B. `[6]` oder `[5, 6]`, Bilder über `ZZ.plot`, Hilfen über `ZZ.ckHilfen`; optional `loesungBild` (s. o.).
 3. Lücke in einer Rechnung: `...formelAufgabe('Kürze:', F.reihe(F.bruch(6, 8), F.gleich, F.bruch(feld(3), 4)))` (F = `DK.formel`),
    Lücke in einer Wertetabelle: `Object.assign(tabellenAufgabe('Ergänze die Tabelle:', ['x', 'y'], xs, ys, f), { antwort: ys[f], … })`;
    nie „☐“ als Text – `tests/codeknacker.test.js` prüft das für alle Module.
