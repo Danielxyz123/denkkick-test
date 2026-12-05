@@ -2,7 +2,7 @@
 
 Knifflige Denkspiele rund um Logik und Technik für Kinder von 6 bis 16. Spaß zuerst – gelernt wird im Spiel selbst (planen, zerlegen, Schleifen, Hypothesen prüfen). Konzept: Doc „Denkkick Games – Konzept“.
 
-Status: **Prototyp**, nur auf test.denkkick.de/games/ (Workflow-Schalter `GAMES=1` nur für Branch `test`). Gemeinsame Kinderprofile, Spielstand und Elternkonto wie Zahlenzauber/Codeknacker; Daten im Profil unter `p.dk`, Denkprofil auch im Elternportal. Spielzeiten und Plus-Sperre folgen.
+Status: **Prototyp**, nur auf test.denkkick.de/games/ (Workflow-Schalter `GAMES=1` nur für Branch `test`). Gemeinsame Kinderprofile, Spielstand und Elternkonto wie Zahlenzauber/Codeknacker; Daten im Profil unter `p.dk`, Denkprofil auch im Elternportal. Zeiten & Labor („Erst lernen, dann Labor“, Pause, Tageslimit) über `DK.sperren` – siehe unten.
 
 ## Aufbau
 
@@ -15,6 +15,7 @@ games/
   kern/start.js              erster Bildschirm (zuletzt aktives Kind oder Spielerwahl)
   bildschirme/spieler.js     Spielerwahl, neuer Spieler
   bildschirme/eltern.js      Elternbereich: Altersgruppe, Klasse, Denkprofil, Elternkonto
+  bildschirme/zeiten.js      Zeiten & Labor: Anbindung an DK.sperren/DK.sperrbild (Ruhestellen, „Zum Lernen“)
   css/games.css              Labor-Look (dunkel, Neon), nur Systemschriften
   kern/zufall.js             Zufall mit Startwert (DK.zufall), DK.heute() für das Rätsel des Tages
   kern/rahmen.js             Spiele anmelden (DK.spiel), Altersgruppen, adaptive Stufe, Speicher
@@ -39,6 +40,27 @@ Neues Feld unter `p.dk`: in `daten/bereich-labor.js` anmelden (nur ergänzen, ni
 und die Zeile, die der Test nennt, in `../kern/feldkatalog.json` ergänzen – Regeln: `../doku/architektur/schnittstelle-schema.md`.
 
 Tests: `tests/games.test.js` (läuft mit allen anderen Tests über `tests/index.html` bzw. `npm test`).
+
+## Zeiten & Labor (DK.sperren)
+
+Grundlage: `../doku/architektur/schnittstelle-sperren.md`, Entscheidungen F1–F9/G1–G3. Die Seite lädt dafür aus dem Kern
+`kern/klasse.js`, `kern/rahmen.js` + `kern/rahmen.css` (Dialog, Bausteine), `kern/sperren.js` und `kern/sperren-ansicht.js`.
+
+- **„Erst lernen, dann Labor“** gilt auf jedem Gerät, auch ohne Konto (Standard-Regel): offen nach 15 Min. Lernen **oder**
+  20 richtigen Aufgaben heute (Kl. 1–2: 10/12) in Zahlenzauber/Codeknacker. Gezählt wird je Kind (Profil-Kennung) nur auf
+  diesem Gerät. **Labor-Zeit zählt nicht als Lernen** (F3): Das Labor meldet nie `DK.sperren.richtig()`.
+- `bildschirme/zeiten.js` (`ZZ.spiel.zeiten`): `betreten()` an der Spielauswahl (Kind beginnt mit `bereich: 'labor'`,
+  `welt: 'labor'`, dann `ruhestelle('ruhe')`), `frei()` vor jedem Rätsel, `verlassen()` in Spielerwahl und Elternbereich.
+  Neue Regeln vom Server werden an der Spielauswahl sofort geprüft. **Nie mitten im Rätsel.**
+- Neue Rätsel innerhalb eines Spiels („Nächste Aufgabe“, „Nochmal“, „Neue Aufgabe“) laufen über
+  `DK.raetselWeiter(los, zurueck)` (`kern/rahmen.js`): gesperrt → zurück zur Spielauswahl, die den Hinweis zeigt.
+  Neue Spiele benutzen für jedes neue Rätsel diese Funktion.
+- Den Hinweis (Labor zu/aus/geschafft, Pause, Tageslimit, Zeitfenster, Ruhetag) zeigt der Kern (`DK.sperrbild`, Welt
+  „labor“, Kl. 1–2 „jung“). Sein einziger Knopf: Labor-Gründe → **„Zum Lernen“** in die Lernwelt zur Klasse
+  (Codeknacker ab Kl. 5, sonst Zahlenzauber; ausgeliefert `../zahlenzauber/` bzw. `../codeknacker/`, geprüft per
+  HEAD-Abfrage, sonst `../`); sonst „Zum Start“ (Spielerwahl).
+- Ankündigung „Noch 5 Minuten“ als Band oben (`[data-dk-ansage]`).
+- Tests: `tests/games.test.js` Gruppe „Zeiten & Labor“; andere Labor-Tests stellen mit `TESTHILFE.laborGelernt(w)` „heute gelernt“ her.
 
 ## Altersgruppen und Stufen
 
